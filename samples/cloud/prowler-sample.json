@@ -1,0 +1,33 @@
+[
+  {
+    "CheckID": "s3_bucket_public_access",
+    "CheckTitle": "Ensure S3 buckets are not publicly accessible",
+    "Status": "FAIL",
+    "StatusExtended": "Bucket pii-data allows public ACL",
+    "Severity": "critical",
+    "ResourceId": "pii-data",
+    "Region": "us-east-1",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Block public access on the bucket and review bucket policy."
+      }
+    }
+  },
+  {
+    "CheckID": "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22",
+    "CheckTitle": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 22",
+    "Status": "FAIL",
+    "StatusExtended": "sg-1 allows 0.0.0.0/0:22",
+    "Severity": "high",
+    "ResourceId": "sg-1",
+    "Region": "us-east-1"
+  },
+  {
+    "CheckID": "iam_root_mfa_enabled",
+    "CheckTitle": "Ensure MFA is enabled for the root account",
+    "Status": "PASS",
+    "Severity": "critical",
+    "ResourceId": "root",
+    "Region": "us-east-1"
+  }
+]

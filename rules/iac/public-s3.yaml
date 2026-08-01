@@ -1,0 +1,9 @@
+id: iac.public-s3
+severity: HIGH
+category: MISCONFIG
+patterns:
+  - "aws_s3_bucket_public_access_block"
+  - "block_public_acls\\s*=\\s*false"
+  - "\"PublicRead\""
+message: "Public or weakly blocked S3/storage exposure"
+remediation: "Enable public access block and restrict bucket policies"

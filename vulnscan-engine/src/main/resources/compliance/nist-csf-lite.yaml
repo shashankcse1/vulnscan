@@ -1,0 +1,35 @@
+id: nist-csf-lite
+name: NIST CSF (lite)
+framework: NIST-CSF
+version: "2.0-lite"
+controls:
+  - id: ID.AM
+    title: Asset management / inventory
+    severity: HIGH
+    matchAny:
+      - titleContains: inventory
+      - subCategory: AGENT_MISSING
+  - id: PR.AC
+    title: Identity and access control
+    severity: CRITICAL
+    matchAny:
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_ADMIN
+  - id: PR.DS
+    title: Data security
+    severity: CRITICAL
+    matchAny:
+      - subCategory: DSPM_PUBLIC_DATA
+      - titleContains: secret
+  - id: DE.CM
+    title: Continuous monitoring
+    severity: HIGH
+    matchAny:
+      - subCategory: AGENT_MISSING
+      - titleContains: EDR
+  - id: RS.MI
+    title: Mitigation
+    severity: HIGH
+    matchAny:
+      - titleContains: KEV
+      - titleContains: Public exposure + critical CVE

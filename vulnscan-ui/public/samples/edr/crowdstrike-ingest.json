@@ -1,0 +1,35 @@
+{
+  "resources": [
+    {
+      "hostname": "api-host",
+      "status": "online",
+      "device_id": "dev-api-001",
+      "agent_version": "7.18.0",
+      "platform_name": "Linux",
+      "product_type_desc": "Server",
+      "site_name": "us-east"
+    },
+    {
+      "hostname": "laptop-42",
+      "status": "offline",
+      "device_id": "dev-lap-042",
+      "agent_version": "",
+      "platform_name": "Windows",
+      "reduced_functionality_mode": "yes"
+    }
+  ],
+  "alerts": [
+    {
+      "name": "Credential Access",
+      "severity": "high",
+      "hostname": "api-host",
+      "description": "lsass dump sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa CVE-2024-1234 203.0.113.9"
+    },
+    {
+      "name": "Suspicious PowerShell",
+      "severity": "medium",
+      "hostname": "laptop-42",
+      "description": "encoded command sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "site": [
+    {
+      "@name": "https://app.example.com",
+      "alerts": [
+        {
+          "pluginid": "40012",
+          "alertRef": "40012",
+          "alert": "Cross Site Scripting (Reflected)",
+          "name": "Cross Site Scripting (Reflected)",
+          "riskcode": "3",
+          "riskdesc": "High (Medium)",
+          "cweid": "79",
+          "desc": "Reflected XSS in search parameter",
+          "solution": "Encode output and validate input",
+          "instances": [
+            { "uri": "https://app.example.com/search?q=1" }
+          ]
+        },
+        {
+          "pluginid": "10021",
+          "alert": "X-Content-Type-Options Header Missing",
+          "riskcode": "1",
+          "riskdesc": "Low",
+          "cweid": "693",
+          "desc": "Missing X-Content-Type-Options",
+          "solution": "Set X-Content-Type-Options: nosniff",
+          "instances": [
+            { "uri": "https://app.example.com/" }
+          ]
+        }
+      ]
+    }
+  ]
+}

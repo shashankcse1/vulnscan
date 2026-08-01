@@ -1,0 +1,35 @@
+# Wave 44 — Gitea Actions quality gate + CI decorate dry-run
+# Place under .gitea/workflows/ or .github/workflows/ on a Gitea instance.
+name: VulnScan quality gate
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run CODE scan + OPA CI pack + decorate
+        env:
+          VULNSCAN_URL: ${{ secrets.VULNSCAN_URL }}
+          VULNSCAN_API_KEY: ${{ secrets.VULNSCAN_API_KEY }}
+          GATE_POLICY: ${{ vars.VULNSCAN_GATE_POLICY || 'ci' }}
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          set -euo pipefail
+          HDR=(-H "Content-Type: application/json")
+          [[ -n "${VULNSCAN_API_KEY:-}" ]] && HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}")
+          BASE_REF="${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}"
+          SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+            -d "{\"targetType\":\"CODE\",\"target\":\".\",\"wait\":true,\"options\":{\"diffBase\":\"${BASE_REF}\"}}")
+          ID=$(echo "$SCAN" | jq -r '.id')
+          echo "scanId=$ID"
+          GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate/opa?policy=${GATE_POLICY}" "${HDR[@]}")
+          echo "$GATE" | jq -e '.passed == true' >/dev/null
+          curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate/sarif?policy=${GATE_POLICY}" "${HDR[@]}" \
+            | jq '{passed,annotatedFindings,cue}' > gate-sarif-meta.json
+          curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans/${ID}/ci/decorate" "${HDR[@]}" \
+            -d "{\"provider\":\"gitea\",\"dryRun\":true,\"policy\":\"${GATE_POLICY}\",\"ownerRepo\":\"${{ github.repository }}\",\"prNumber\":\"${{ github.event.pull_request.number }}\"}" \
+            | jq '{provider,passed,annotations:(.annotations|length),cue}'

@@ -1,0 +1,43 @@
+# AI agent workload with a shell/exec toolset and no visible auth — demonstrates
+# BuiltinAgentGapEngine's AI_AGENT_POSTURE cues (missing auth + shell tools allowed).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-ops-agent
+  namespace: ai-agents
+  labels:
+    ai.vulnscan.io/agent: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-ops-agent
+  template:
+    metadata:
+      labels:
+        app: ai-ops-agent
+        ai.vulnscan.io/agent: "true"
+    spec:
+      containers:
+        - name: agent
+          image: example/ai-ops-agent:1.4.0
+          env:
+            - name: AGENT_TOOLS
+              value: "shell,http,file-read,kubectl-exec"
+            - name: AGENT_MODE
+              value: "autonomous"
+          ports:
+            - containerPort: 8090
+              name: agent-api
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-ops-agent
+  namespace: ai-agents
+spec:
+  selector:
+    app: ai-ops-agent
+  ports:
+    - port: 8090
+      targetPort: agent-api

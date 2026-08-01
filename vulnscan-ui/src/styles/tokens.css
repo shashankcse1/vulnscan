@@ -1,0 +1,20 @@
+:root {
+  --bg: #e8eef2;
+  --bg-deep: #d5dee6;
+  --surface: rgba(255, 255, 255, 0.72);
+  --ink: #12202b;
+  --muted: #5a6d7c;
+  --line: rgba(18, 32, 43, 0.12);
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --crit: #c23b3b;
+  --high: #c2781a;
+  --med: #2f6fed;
+  --low: #4a6678;
+  --ok: #1f7a4d;
+  --font: "Sora", ui-sans-serif, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --shell-w: 240px;
+  --radius: 4px;
+  --shadow: 0 18px 50px rgba(18, 32, 43, 0.08);
+}

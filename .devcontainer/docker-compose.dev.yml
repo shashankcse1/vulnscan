@@ -1,0 +1,19 @@
+services:
+  # Java/Maven workspace. Keycloak is defined in ../docker-compose.yml (merged).
+  dev:
+    image: mcr.microsoft.com/devcontainers/java:1-17-bookworm
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    ports:
+      - "8080:8080"
+    depends_on:
+      - keycloak
+    environment:
+      VULNSCAN_OIDC_ISSUER: http://keycloak:8080/realms/vulnscan
+      VULNSCAN_OIDC_JWKS: http://keycloak:8080/realms/vulnscan/protocol/openid-connect/certs
+      VULNSCAN_OIDC_AUDIENCE: vulnscan-api
+      VULNSCAN_SAML_ENTITY_ID: urn:vulnscan:sp
+      VULNSCAN_SAML_ACS: http://localhost:8080/api/v1/auth/saml/acs
+      VULNSCAN_SAML_ALLOW_UNSIGNED: "true"
+      VULNSCAN_API_KEY: local-dev-key

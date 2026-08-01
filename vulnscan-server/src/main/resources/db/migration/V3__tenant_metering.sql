@@ -1,0 +1,13 @@
+ALTER TABLE tenants ADD COLUMN IF NOT EXISTS scan_quota INTEGER NOT NULL DEFAULT 1000;
+ALTER TABLE tenants ADD COLUMN IF NOT EXISTS scan_count BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE tenants ADD COLUMN IF NOT EXISTS meter_period_start TIMESTAMP WITH TIME ZONE;
+
+CREATE TABLE IF NOT EXISTS tenant_usage_events (
+    id UUID PRIMARY KEY,
+    tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    event_type VARCHAR(64) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    detail VARCHAR(512)
+);
+
+CREATE INDEX IF NOT EXISTS idx_tenant_usage_tenant ON tenant_usage_events(tenant_id);

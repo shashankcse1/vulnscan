@@ -1,0 +1,51 @@
+# Wave 36 — GitLab CI/CD Component (include from catalog or local path)
+# Usage in .gitlab-ci.yml:
+#   include:
+#     - component: $CI_SERVER_FQDN/group/vulnscan/vulnscan-gate@1.0.0
+#       inputs:
+#         vulnscan_url: https://vulnscan.example
+#         gate_policy: release
+#         opa_policy: release
+spec:
+  inputs:
+    vulnscan_url:
+      default: "http://localhost:8080"
+    gate_policy:
+      default: "release"
+      description: "YAML quality gate policy (release|strict)"
+    opa_policy:
+      default: "release"
+      description: "OPA/Rego gate policy (release|strict)"
+    target_type:
+      default: "CODE"
+    target:
+      default: "."
+    use_opa:
+      default: "true"
+      description: "Also evaluate OPA gate (true|false)"
+---
+vulnscan-gate:
+  image: curlimages/curl:8.5.0
+  stage: test
+  script:
+    - |
+      set -euo pipefail
+      apk add --no-cache jq >/dev/null 2>&1 || true
+      BASE="[[ inputs.vulnscan_url ]]"
+      HDR=(-H "Content-Type: application/json")
+      if [ -n "${VULNSCAN_API_KEY:-}" ]; then HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}"); fi
+      SCAN=$(curl -sS -X POST "${BASE}/api/v1/scans" "${HDR[@]}" \
+        -d "{\"targetType\":\"[[ inputs.target_type ]]\",\"target\":\"[[ inputs.target ]]\",\"wait\":true}")
+      ID=$(echo "$SCAN" | jq -r '.id')
+      echo "scanId=$ID"
+      GATE=$(curl -sS "${BASE}/api/v1/scans/${ID}/gate?policy=[[ inputs.gate_policy ]]" "${HDR[@]}")
+      echo "$GATE" | jq .
+      echo "$GATE" | jq -e '.passed == true' >/dev/null
+      if [ "[[ inputs.use_opa ]]" = "true" ]; then
+        OPA=$(curl -sS "${BASE}/api/v1/scans/${ID}/gate/opa?policy=[[ inputs.opa_policy ]]" "${HDR[@]}")
+        echo "$OPA" | jq .
+        echo "$OPA" | jq -e '.passed == true' >/dev/null
+      fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,64 @@
+# On-prem SSO lab: Keycloak (IdP) + optional VulnScan API.
+# Usage:
+#   docker compose up -d keycloak
+#   # configure VulnScan with env from deploy/keycloak/.env.sso
+#   docker compose --profile app up -d vulnscan
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.6
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    ports:
+      - "8081:8080"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_RELATIVE_PATH: /
+    volumes:
+      - ./deploy/keycloak/realm-vulnscan.json:/opt/keycloak/data/import/realm-vulnscan.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  vulnscan:
+    profiles: ["app"]
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      VULNSCAN_API_KEY: local-dev-key
+      VULNSCAN_DB_URL: jdbc:h2:file:/data/vulnscan-db;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+      VULNSCAN_OIDC_ISSUER: http://keycloak:8080/realms/vulnscan
+      VULNSCAN_OIDC_JWKS: http://keycloak:8080/realms/vulnscan/protocol/openid-connect/certs
+      VULNSCAN_OIDC_AUDIENCE: vulnscan-api
+      VULNSCAN_SAML_ENTITY_ID: urn:vulnscan:sp
+      VULNSCAN_SAML_ACS: http://localhost:8080/api/v1/auth/saml/acs
+      # Lab: unsigned SAML until you paste Keycloak realm cert into VULNSCAN_SAML_CERT_PEM
+      VULNSCAN_SAML_ALLOW_UNSIGNED: "true"
+    volumes:
+      - vulnscan-data:/data
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+  neo4j:
+    profiles: ["graph"]
+    image: neo4j:5.26-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/vulnscan-dev
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+    volumes:
+      - neo4j-data:/data
+
+volumes:
+  vulnscan-data:
+  neo4j-data:

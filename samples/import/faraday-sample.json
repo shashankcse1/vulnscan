@@ -1,0 +1,28 @@
+{
+  "vulns": [
+    {
+      "value": {
+        "_id": "faraday-vuln-1",
+        "name": "SQL Injection in login",
+        "severity": "high",
+        "desc": "Unparameterized query on /api/login",
+        "target": "https://app.example/api/login",
+        "hostnames": ["app.example"],
+        "resolution": "Use prepared statements",
+        "type": "Vulnerability",
+        "owner": "faraday"
+      }
+    },
+    {
+      "value": {
+        "_id": "faraday-vuln-2",
+        "name": "Missing security headers",
+        "severity": "med",
+        "desc": "X-Frame-Options not set",
+        "target": "https://app.example/",
+        "resolution": "Add CSP and frame-ancestors",
+        "type": "Vulnerability"
+      }
+    }
+  ]
+}

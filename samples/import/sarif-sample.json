@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": { "driver": { "name": "sample-sarif-scanner", "version": "1.0.0" } },
+      "results": [
+        {
+          "ruleId": "SEC-001",
+          "level": "error",
+          "message": { "text": "Hardcoded credential detected in configuration file." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "config/settings.py" },
+                "region": { "startLine": 12 }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "SEC-002",
+          "level": "warning",
+          "message": { "text": "Use of deprecated crypto primitive MD5." },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/crypto/hash.go" },
+                "region": { "startLine": 30 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

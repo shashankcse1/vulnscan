@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: vulnscan-cli
+  main:
+    web-application-type: none
+  shell:
+    interactive:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./data/vulnscan-cli-db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+vulnscan:
+  prefer-external: true
+  allow-builtin-fallback: true
+  security:
+    api-key:
+    require-owned-target-attestation: true
+    block-private-targets: true
+    allow-private-targets: false
+    force-secret-redaction: true
+
+logging:
+  level:
+    com.vulnscan: INFO
+    org.springframework.shell: WARN

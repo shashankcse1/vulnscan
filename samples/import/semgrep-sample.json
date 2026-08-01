@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "check_id": "python.lang.security.audit.dangerous-subprocess-use",
+      "path": "app/utils.py",
+      "start": { "line": 42, "col": 5 },
+      "end": { "line": 42, "col": 58 },
+      "extra": {
+        "message": "Subprocess call with shell=True identified — command injection risk.",
+        "severity": "ERROR"
+      }
+    },
+    {
+      "check_id": "javascript.express.security.audit.xss.direct-response-write",
+      "path": "server/routes.js",
+      "start": { "line": 17, "col": 3 },
+      "end": { "line": 17, "col": 41 },
+      "extra": {
+        "message": "Unsanitized user input flows into the HTTP response body.",
+        "severity": "WARNING"
+      }
+    }
+  ]
+}

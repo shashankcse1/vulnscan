@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "agentId": "demo-agent",
+      "appName": "vulnerable-app",
+      "eventType": "SQL_INJECTION",
+      "severity": "CRITICAL",
+      "title": "Suspicious SQL observed at runtime",
+      "location": "com.example.Dao.query",
+      "evidence": "SELECT * FROM users WHERE id='1' OR '1'='1'"
+    }
+  ]
+}

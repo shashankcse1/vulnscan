@@ -1,0 +1,22 @@
+[
+  {
+    "template-id": "http-missing-security-headers",
+    "info": {
+      "name": "HTTP Missing Security Headers",
+      "severity": "info"
+    },
+    "host": "https://app.example",
+    "matched-at": "https://app.example/",
+    "matcher-name": "x-frame-options"
+  },
+  {
+    "template-id": "cves/2021/CVE-2021-44228",
+    "info": {
+      "name": "Apache Log4j RCE",
+      "severity": "critical"
+    },
+    "host": "https://app.example:8080",
+    "matched-at": "https://app.example:8080/",
+    "matcher-name": "header"
+  }
+]

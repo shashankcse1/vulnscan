@@ -1,0 +1,38 @@
+# Example in-cluster Job that triggers a CODE scan via the VulnScan API.
+# Customize target PVC / image as needed.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vulnscan-code-scan
+  namespace: vulnscan
+spec:
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: scan
+          image: curlimages/curl:8.10.1
+          env:
+            - name: VULNSCAN_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: vulnscan-secrets
+                  key: VULNSCAN_API_KEY
+            - name: TARGET
+              value: "/workspace"
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+              readOnly: true
+          command:
+            - /bin/sh
+            - -c
+            - |
+              curl -sf -X POST "http://vulnscan-server/api/v1/scans" \
+                -H "Content-Type: application/json" \
+                -H "X-API-Key: ${VULNSCAN_API_KEY}" \
+                -d "{\"targetType\":\"CODE\",\"target\":\"${TARGET}\",\"wait\":true}"
+      volumes:
+        - name: workspace
+          emptyDir: {}

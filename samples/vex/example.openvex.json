@@ -1,0 +1,17 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://vulnscan.local/vex/example",
+  "author": "vulnscan-demo",
+  "role": "document creator",
+  "timestamp": "2026-07-30T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": { "name": "CVE-2021-23337" },
+      "products": [{ "@id": "pkg:generic/lodash@4.17.20" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "status_notes": "Sample OpenVEX waiver for Wave 31 import demo"
+    }
+  ]
+}

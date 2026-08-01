@@ -1,0 +1,43 @@
+apiVersion: vulnscan/v1
+kind: AgentCoveragePolicy
+metadata:
+  name: dev-baseline
+  description: >
+    Lightweight agent coverage pack for dev/staging clusters — Falco is
+    recommended but not required; AI agent posture is limited to the most
+    critical checks so local/dev environments do not drown in noise.
+spec:
+  agents:
+    - id: falco
+      displayName: Falco runtime
+      scope: NODE
+      match:
+        kind: DaemonSet
+        labelSelector: "app.kubernetes.io/name=falco"
+      required: false
+      severityIfMissing: MEDIUM
+      health:
+        requireReady: true
+        maxRestartsPerHour: 10
+        severityIfUnhealthy: MEDIUM
+    - id: otel-collector
+      displayName: OpenTelemetry collector
+      scope: NAMESPACE
+      match:
+        kind: Deployment
+        labelSelector: "app.kubernetes.io/name=otel-collector"
+      required: false
+      severityIfMissing: LOW
+      health:
+        requireReady: true
+        severityIfUnhealthy: LOW
+  aiAgents:
+    - id: tool-using-llm
+      displayName: Tool-using LLM / MCP agent
+      match:
+        labelSelector: "ai.vulnscan.io/agent=true"
+      rules:
+        - id: requireAuthOnAgentEndpoint
+          severity: HIGH
+        - id: noPlaintextSecretsInEnv
+          severity: CRITICAL

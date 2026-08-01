@@ -1,0 +1,33 @@
+{
+  "name": "vulnscan",
+  "displayName": "VulnScan",
+  "description": "Run VulnScan CODE/SECRETS scans and view findings from VS Code",
+  "version": "0.1.0",
+  "publisher": "vulnscan",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "activationEvents": ["onCommand:vulnscan.scanWorkspace", "onCommand:vulnscan.showFindings"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "vulnscan.scanWorkspace", "title": "VulnScan: Scan Workspace (CODE)" },
+      { "command": "vulnscan.scanSecrets", "title": "VulnScan: Scan Secrets" },
+      { "command": "vulnscan.showFindings", "title": "VulnScan: Show Last Findings" }
+    ],
+    "configuration": {
+      "title": "VulnScan",
+      "properties": {
+        "vulnscan.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "VulnScan server base URL"
+        },
+        "vulnscan.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "X-API-Key value"
+        }
+      }
+    }
+  }
+}

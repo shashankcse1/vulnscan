@@ -1,0 +1,8 @@
+id: iac.open-security-group
+severity: CRITICAL
+category: MISCONFIG
+patterns:
+  - "0\\.0\\.0\\.0/0"
+  - "::/0"
+message: "Security group / firewall open to the world"
+remediation: "Restrict CIDRs to known networks; prefer private subnets"

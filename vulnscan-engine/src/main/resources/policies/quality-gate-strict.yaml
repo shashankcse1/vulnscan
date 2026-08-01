@@ -1,0 +1,9 @@
+# Wave 31 — strict release gate (unsigned images + HIGH+)
+name: strict
+description: Fail on HIGH+, secrets, malicious packages, and unsigned images
+failAtOrAbove: HIGH
+maxCritical: 0
+failCategories:
+  - SECRET
+  - MALICIOUS_PACKAGE
+blockUnsignedImages: true

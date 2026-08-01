@@ -1,0 +1,64 @@
+id: cis-azure-foundations
+name: CIS Azure Foundations
+framework: CIS
+version: "1.5-inventory"
+controls:
+  - id: CIS-AZ-6.1
+    title: Network security groups should restrict inbound access
+    severity: HIGH
+    matchAny:
+      - titleContains: NSG open
+      - titleContains: 0.0.0.0/0
+      - subCategory: OPEN_NSG
+    assetMatchAny:
+      - provider: azure
+        assetType: nsg
+        metadataContains: "0.0.0.0/0"
+      - provider: azure
+        assetType: nsg
+        metadataContains: '"sourceAddressPrefix":"*"'
+      - provider: azure
+        assetType: nsg
+        metadataContains: Internet
+  - id: CIS-AZ-3.1
+    title: Storage accounts should not allow public blob access
+    severity: HIGH
+    matchAny:
+      - titleContains: Public Azure storage
+      - titleContains: public blob
+      - subCategory: PUBLIC_STORAGE
+    assetMatchAny:
+      - provider: azure
+        assetType: storage
+        publicExposure: true
+  - id: CIS-AZ-3.2
+    title: Storage accounts should enforce HTTPS
+    severity: HIGH
+    matchAny:
+      - titleContains: HTTPS not enforced
+      - subCategory: STORAGE_TLS
+    assetMatchAny:
+      - provider: azure
+        assetType: storage
+        metadataContains: '"enableHttpsTrafficOnly":false'
+  - id: CIS-AZ-1.2
+    title: Avoid wildcard / over-privileged role assignments
+    severity: CRITICAL
+    matchAny:
+      - titleContains: Owner
+      - titleContains: wildcard
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_ADMIN
+    assetMatchAny:
+      - provider: azure
+        assetType: entra
+        metadataContains: Owner
+      - provider: azure
+        assetType: principal
+        metadataContains: Owner
+  - id: CIS-AZ-7.1
+    title: Ensure public VMs are agent-covered
+    severity: CRITICAL
+    matchAny:
+      - titleContains: missing security agent
+      - subCategory: AGENT_MISSING

@@ -1,0 +1,32 @@
+# Wave 37 — Azure Pipelines quality + OPA gate against VulnScan
+trigger:
+  - main
+pr:
+  - main
+
+variables:
+  VULNSCAN_URL: $(VULNSCAN_URL)
+  GATE_POLICY: release
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - bash: |
+      set -euo pipefail
+      HDR=(-H "Content-Type: application/json")
+      if [ -n "${VULNSCAN_API_KEY:-}" ]; then HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}"); fi
+      SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+        -d '{"targetType":"CODE","target":".","wait":true}')
+      ID=$(echo "$SCAN" | jq -r '.id')
+      echo "scanId=$ID"
+      GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate?policy=${GATE_POLICY}" "${HDR[@]}")
+      echo "$GATE" | jq .
+      echo "$GATE" | jq -e '.passed == true' >/dev/null
+      OPA=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate/opa?policy=${GATE_POLICY}" "${HDR[@]}")
+      echo "$OPA" | jq -e '.passed == true' >/dev/null
+      curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans/${ID}/ci/decorate" "${HDR[@]}" \
+        -d '{"dryRun":true,"provider":"github","opa":true}' | jq .
+    displayName: VulnScan gate + OPA + CI decorate dry-run
+    env:
+      VULNSCAN_API_KEY: $(VULNSCAN_API_KEY)

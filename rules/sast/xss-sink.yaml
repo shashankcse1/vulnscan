@@ -1,0 +1,10 @@
+id: sast.xss-sink
+languages: [javascript, typescript, java]
+severity: HIGH
+category: SAST
+patterns:
+  - "innerHTML ="
+  - "document.write("
+  - "response.getWriter().print("
+message: "Possible XSS sink without encoding"
+remediation: "Encode output or use safe templating APIs"

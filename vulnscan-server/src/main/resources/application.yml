@@ -1,0 +1,163 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+spring:
+  application:
+    name: vulnscan-server
+  datasource:
+    url: jdbc:h2:file:./data/vulnscan-db;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: false
+  task:
+    scheduling:
+      pool:
+        size: 2
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Wave 32 — prometheus requires X-API-Key (not in ApiKeyAuthFilter allowlist)
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: never
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name:vulnscan-server}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+vulnscan:
+  prefer-external: true
+  allow-builtin-fallback: true
+  air-gap: false
+  continuous:
+    # Set to auto|crowdstrike|defender (or env VULNSCAN_CONTINUOUS_EDR) to arm continuous sync
+    edr: ${VULNSCAN_CONTINUOUS_EDR:}
+    # Continuous EDR poll interval (ms)
+    edr-ms: ${VULNSCAN_CONTINUOUS_EDR_MS:21600000}
+    # Set true (or env VULNSCAN_CONTINUOUS_SBOM=true) to rematch stored SBOMs to OSV on a timer
+    sbom: ${VULNSCAN_CONTINUOUS_SBOM:}
+    sbom-ms: ${VULNSCAN_CONTINUOUS_SBOM_MS:43200000}
+    # Set true (or env VULNSCAN_CONTINUOUS_DETECT=true) to post daily digest webhook cards
+    detect: ${VULNSCAN_CONTINUOUS_DETECT:}
+    # Continuous Detect tick interval (ms); default 24h
+    detect-ms: ${VULNSCAN_CONTINUOUS_DETECT_MS:86400000}
+  tools:
+    trivy-path: trivy
+    gitleaks-path: gitleaks
+    semgrep-path: semgrep
+    osv-scanner-path: osv-scanner
+    zap-path: zap.sh
+    cosign-path: cosign
+    nuclei-path: nuclei
+    nmap-path: nmap
+    trufflehog-path: trufflehog
+    spotbugs-path: spotbugs
+    codeql-path: codeql
+    checkov-path: checkov
+    kube-bench-path: kube-bench
+    grype-path: grype
+    syft-path: syft
+    prowler-path: prowler
+    kube-hunter-path: kube-hunter
+  builtin:
+    secrets-rules-dir: rules/secrets
+    sast-rules-dir: rules/sast
+    iac-rules-dir: rules/iac
+    license-policy: policies/licenses.yaml
+    malware-heuristics: true
+  agents:
+    policy-dir: policies/agents
+    default-pack: production-baseline
+    scan:
+    max-concurrent: 4
+  cnapp:
+    # Wave 14 unified list ceiling (documented; controllers use CnappQueryLimits.MAX=100)
+    max-list: ${VULNSCAN_CNAPP_MAX_LIST:100}
+  webhook:
+    # Prefer VULNSCAN_WEBHOOK_URL / VULNSCAN_WEBHOOK_FORMAT env overrides in production
+    url: ${VULNSCAN_WEBHOOK_URL:}
+    format: ${VULNSCAN_WEBHOOK_FORMAT:generic}
+    # Wave 33 — HMAC-SHA256 for X-VulnScan-Signature (timestamp.body)
+    secret: ${VULNSCAN_WEBHOOK_SECRET:}
+    max-retries: ${VULNSCAN_WEBHOOK_MAX_RETRIES:3}
+    retry-backoff-ms: ${VULNSCAN_WEBHOOK_RETRY_BACKOFF_MS:500}
+  ticket:
+    # Wave 17 inbound Jira/ticket webhooks — set in production
+    webhook-secret: ${VULNSCAN_TICKET_WEBHOOK_SECRET:}
+  asm:
+    # Wave 23 — keep exposure snapshots this many days (Continuous Detect prunes after capture)
+    retention-days: ${VULNSCAN_ASM_RETENTION_DAYS:365}
+  # Wave 33 — data retention (0 = disabled)
+  retention:
+    findings-days: ${VULNSCAN_RETENTION_FINDINGS_DAYS:0}
+    audit-days: ${VULNSCAN_RETENTION_AUDIT_DAYS:0}
+    completed-scans-days: ${VULNSCAN_RETENTION_SCANS_DAYS:0}
+  suppressions:
+    # Wave 33 — maker-checker for risk acceptance (recommend true in prod)
+    require-approval: ${VULNSCAN_SUPPRESSION_REQUIRE_APPROVAL:false}
+  graph:
+    neo4j:
+      # Wave 35 — optional Neo4j Cypher backend (SQL graph remains default)
+      enabled: ${VULNSCAN_NEO4J_ENABLED:false}
+      uri: ${VULNSCAN_NEO4J_URI:bolt://localhost:7687}
+      username: ${VULNSCAN_NEO4J_USER:neo4j}
+      password: ${VULNSCAN_NEO4J_PASSWORD:}
+      sync-on-enrich: ${VULNSCAN_NEO4J_SYNC_ON_ENRICH:true}
+  auth:
+    oidc-issuer: ${VULNSCAN_OIDC_ISSUER:}
+    oidc-jwks: ${VULNSCAN_OIDC_JWKS:}
+    oidc-audience: ${VULNSCAN_OIDC_AUDIENCE:}
+    # Wave 21 — browser auth-code (Keycloak client)
+    oidc-client-id: ${VULNSCAN_OIDC_CLIENT_ID:}
+    oidc-client-secret: ${VULNSCAN_OIDC_CLIENT_SECRET:}
+    oidc-redirect-uri: ${VULNSCAN_OIDC_REDIRECT_URI:http://localhost:8080/api/v1/auth/oidc/callback}
+    oidc-scopes: ${VULNSCAN_OIDC_SCOPES:openid email profile}
+    saml-entity-id: ${VULNSCAN_SAML_ENTITY_ID:urn:vulnscan:sp}
+    saml-acs: ${VULNSCAN_SAML_ACS:http://localhost:8080/api/v1/auth/saml/acs}
+    saml-cert-pem: ${VULNSCAN_SAML_CERT_PEM:}
+    saml-allow-unsigned: ${VULNSCAN_SAML_ALLOW_UNSIGNED:false}
+  security:
+    # Set VULNSCAN_API_KEY in production — when empty, API key auth is disabled (local only)
+    api-key: ${VULNSCAN_API_KEY:}
+    require-owned-target-attestation: true
+    block-private-targets: true
+    allow-private-targets: false
+    force-secret-redaction: true
+    max-scan-depth: 8
+    max-files-per-scan: 8000
+    # Wave 33 — optional API CIDR allowlist + rate limit (0 = off)
+    allowed-cidrs: ${VULNSCAN_ALLOWED_CIDRS:}
+    api-rate-limit-per-minute: ${VULNSCAN_API_RATE_LIMIT:0}
+    # Wave 35 — require ingress client cert (X-SSL-Client-Verify: SUCCESS)
+    mtls-required: ${VULNSCAN_MTLS_REQUIRED:false}
+    mtls-allowed-dns: ${VULNSCAN_MTLS_ALLOWED_DNS:}
+    # Example production lockdown:
+    # allowed-path-roots:
+    #   - /var/lib/vulnscan/workspaces
+    #   - /ci/workspace
+
+logging:
+  level:
+    com.vulnscan: INFO
+    org.springframework.web: WARN

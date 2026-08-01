@@ -1,0 +1,35 @@
+id: pci-dss-lite
+name: PCI DSS (lite)
+framework: PCI-DSS
+version: "4.0-lite"
+controls:
+  - id: PCI-1.2
+    title: Restrict inbound traffic to cardholder environment
+    severity: CRITICAL
+    matchAny:
+      - titleContains: 0.0.0.0/0
+      - subCategory: OPEN_SG
+  - id: PCI-3.4
+    title: Protect stored account data / secrets
+    severity: CRITICAL
+    matchAny:
+      - titleContains: secret
+      - subCategory: SECRET
+  - id: PCI-4.2
+    title: Strong cryptography for transmission
+    severity: HIGH
+    matchAny:
+      - titleContains: cleartext
+      - titleContains: usesCleartextTraffic
+  - id: PCI-6.3
+    title: Address high/critical vulnerabilities
+    severity: HIGH
+    matchAny:
+      - titleContains: CVE-
+      - subCategory: FIRMWARE
+  - id: PCI-7.2
+    title: Least privilege for access
+    severity: CRITICAL
+    matchAny:
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_ADMIN

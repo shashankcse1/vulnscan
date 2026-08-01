@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "agentId": "node-agent-demo",
+      "appName": "payments-api",
+      "language": "node",
+      "eventType": "SQL_INJECTION",
+      "severity": "CRITICAL",
+      "title": "Tainted SQL in Express handler",
+      "location": "routes/users.js:42",
+      "evidence": "SELECT * FROM users WHERE id=' + req.query.id"
+    },
+    {
+      "agentId": "node-agent-demo",
+      "appName": "payments-api",
+      "language": "node",
+      "eventType": "COMMAND_INJECTION",
+      "severity": "HIGH",
+      "title": "child_process.exec with user input",
+      "location": "lib/shell.js:18",
+      "evidence": "exec('ping ' + host)"
+    }
+  ]
+}

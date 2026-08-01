@@ -1,0 +1,26 @@
+{
+  "total": 2,
+  "issues": [
+    {
+      "key": "AYsonar001",
+      "rule": "java:S3649",
+      "severity": "CRITICAL",
+      "component": "com.example:app:src/main/java/App.java",
+      "project": "com.example:app",
+      "line": 42,
+      "message": "Database queries should not be vulnerable to injection attacks",
+      "type": "VULNERABILITY",
+      "effort": "30min"
+    },
+    {
+      "key": "AYsonar002",
+      "rule": "javascript:S2083",
+      "severity": "MAJOR",
+      "component": "com.example:app:src/main/js/upload.js",
+      "line": 17,
+      "message": "I/O function calls should not be vulnerable to path injection attacks",
+      "type": "VULNERABILITY",
+      "effort": "20min"
+    }
+  ]
+}

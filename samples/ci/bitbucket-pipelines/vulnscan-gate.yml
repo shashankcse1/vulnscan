@@ -1,0 +1,26 @@
+# Wave 44 — Bitbucket Pipelines quality gate + CI decorate dry-run
+# Copy into bitbucket-pipelines.yml or include as a custom pipeline step.
+image: curlimages/curl:8.5.0
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: VulnScan gate
+          script:
+            - apk add --no-cache jq >/dev/null 2>&1 || true
+            - |
+              set -euo pipefail
+              HDR=(-H "Content-Type: application/json")
+              [[ -n "${VULNSCAN_API_KEY:-}" ]] && HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}")
+              BASE_REF="${BITBUCKET_PR_DESTINATION_COMMIT:-HEAD~1}"
+              SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+                -d "{\"targetType\":\"CODE\",\"target\":\".\",\"wait\":true,\"options\":{\"diffBase\":\"${BASE_REF}\"}}")
+              ID=$(echo "$SCAN" | jq -r '.id')
+              echo "scanId=$ID"
+              GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate/opa?policy=${GATE_POLICY:-ci}" "${HDR[@]}")
+              echo "$GATE" | jq .
+              echo "$GATE" | jq -e '.passed == true' >/dev/null
+              curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans/${ID}/ci/decorate" "${HDR[@]}" \
+                -d "{\"provider\":\"bitbucket\",\"dryRun\":true,\"policy\":\"${GATE_POLICY:-ci}\",\"workspace\":\"${BITBUCKET_WORKSPACE}\",\"repoSlug\":\"${BITBUCKET_REPO_SLUG}\",\"prId\":\"${BITBUCKET_PR_ID}\"}" \
+                | jq '{provider,passed,annotations:(.annotations|length),cue}'

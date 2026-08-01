@@ -1,0 +1,107 @@
+{
+  "enrich": true,
+  "assets": [
+    {
+      "provider": "aws",
+      "type": "security-group",
+      "externalId": "sg-open-demo",
+      "name": "sg-open-demo",
+      "region": "us-east-1",
+      "accountId": "111122223333",
+      "public": false,
+      "tags": { "owner": "platform" },
+      "metadata": { "IpPermissions": [{ "FromPort": 22, "IpProtocol": "tcp", "CidrIp": "0.0.0.0/0" }] }
+    },
+    {
+      "provider": "aws",
+      "type": "ec2",
+      "externalId": "i-pub-web",
+      "name": "web-public",
+      "region": "us-east-1",
+      "accountId": "111122223333",
+      "public": true,
+      "tags": { "owner": "platform", "app": "payments" },
+      "metadata": { "PublicIpAddress": "203.0.113.10", "PrivateDnsName": "web-public.ec2.internal" }
+    },
+    {
+      "provider": "aws",
+      "type": "ec2",
+      "externalId": "i-covered",
+      "name": "api-host",
+      "region": "us-east-1",
+      "accountId": "111122223333",
+      "public": true,
+      "tags": { "owner": "secops" },
+      "metadata": { "PrivateDnsName": "api-host" }
+    },
+    {
+      "provider": "aws",
+      "type": "iam-role",
+      "externalId": "arn:aws:iam::111122223333:role/AdminRole",
+      "name": "AdminRole",
+      "region": "global",
+      "accountId": "111122223333",
+      "public": false,
+      "tags": { "owner": "identity" },
+      "metadata": {
+        "AdministratorAccess": true,
+        "PolicyDocument": {
+          "Statement": [{ "Action": "*", "Resource": "*", "Effect": "Allow" }]
+        }
+      }
+    },
+    {
+      "provider": "aws",
+      "type": "iam-role",
+      "externalId": "arn:aws:iam::111122223333:role/ReadOnly",
+      "name": "ReadOnly",
+      "region": "global",
+      "accountId": "111122223333",
+      "public": false,
+      "metadata": {
+        "PolicyDocument": {
+          "Statement": [{ "Action": "s3:GetObject", "Resource": "arn:aws:s3:::pii-demo/*", "Effect": "Allow" }]
+        }
+      }
+    },
+    {
+      "provider": "aws",
+      "type": "s3",
+      "externalId": "s3://pii-demo",
+      "name": "pii-demo",
+      "region": "us-east-1",
+      "accountId": "111122223333",
+      "public": true,
+      "tags": { "classification": ["PII"], "owner": "data" },
+      "metadata": {
+        "SSEAlgorithm": "none",
+        "PublicAccessBlockConfiguration": { "BlockPublicAcls": false },
+        "versioning": { "Status": "Suspended" }
+      }
+    },
+    {
+      "provider": "aws",
+      "type": "iam-role",
+      "externalId": "arn:aws:iam::111122223333:role/LambdaExecRole",
+      "name": "LambdaExecRole",
+      "region": "global",
+      "accountId": "111122223333",
+      "public": false,
+      "tags": { "owner": "identity" },
+      "metadata": {
+        "lastUsed": null,
+        "PolicyDocument": {
+          "Statement": [{ "Action": "s3:GetObject", "Resource": "arn:aws:s3:::pii-demo/*", "Effect": "Allow" }]
+        }
+      }
+    }
+  ],
+  "edges": [
+    { "from": "sg-open-demo", "to": "i-pub-web", "relation": "opens:tcp/22" },
+    { "from": "i-pub-web", "to": "arn:aws:iam::111122223333:role/AdminRole", "relation": "assumes" },
+    { "from": "arn:aws:iam::111122223333:role/AdminRole", "to": "s3://pii-demo", "relation": "contains-sensitive" },
+    { "from": "arn:aws:iam::111122223333:role/AdminRole", "to": "s3://pii-demo", "relation": "can-access" },
+    { "from": "i-covered", "to": "arn:aws:iam::111122223333:role/ReadOnly", "relation": "assumes" },
+    { "from": "arn:aws:iam::111122223333:role/LambdaExecRole", "to": "s3://pii-demo", "relation": "can-access" }
+  ]
+}

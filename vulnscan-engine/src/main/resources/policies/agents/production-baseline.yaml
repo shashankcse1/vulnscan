@@ -1,0 +1,60 @@
+apiVersion: vulnscan/v1
+kind: AgentCoveragePolicy
+metadata:
+  name: production-baseline
+  description: >
+    Production-grade agent coverage baseline: runtime security (Falco),
+    observability (OpenTelemetry collector), and AI/LLM agent posture rules.
+spec:
+  agents:
+    - id: falco
+      displayName: Falco runtime
+      scope: NODE          # NODE | NAMESPACE | WORKLOAD | CLUSTER
+      match:
+        kind: DaemonSet
+        labelSelector: "app.kubernetes.io/name=falco"
+      required: true
+      minVersion: "0.37.0"
+      severityIfMissing: CRITICAL
+      health:
+        requireReady: true
+        maxRestartsPerHour: 5
+        severityIfUnhealthy: CRITICAL
+      configChecks:
+        - rule: mustMountHostProc
+          severity: HIGH
+        - rule: mustNotUseDefaultServiceAccount
+          severity: MEDIUM
+        - rule: adminPortMustNotBeClusterIPOpen
+          severity: HIGH
+    - id: otel-collector
+      displayName: OpenTelemetry collector
+      scope: NAMESPACE
+      match:
+        kind: Deployment
+        labelSelector: "app.kubernetes.io/name=otel-collector"
+      required: true
+      requiredInNamespaces: ["prod", "payments"]
+      severityIfMissing: HIGH
+      minVersion: "0.96.0"
+      health:
+        requireReady: true
+        severityIfUnhealthy: HIGH
+  aiAgents:
+    - id: tool-using-llm
+      displayName: Tool-using LLM / MCP agent
+      match:
+        labelSelector: "ai.vulnscan.io/agent=true"
+      rules:
+        - id: noUnrestrictedShellTools
+          severity: HIGH
+        - id: requireAuthOnAgentEndpoint
+          severity: CRITICAL
+        - id: noPlaintextSecretsInEnv
+          severity: CRITICAL   # cross-links SECRETS scanner
+        - id: requireHumanApprovalForMutatingTools
+          severity: HIGH
+        - id: requireEgressNetworkPolicy
+          severity: MEDIUM
+        - id: requireRateLimit
+          severity: MEDIUM

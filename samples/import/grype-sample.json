@@ -1,0 +1,26 @@
+{
+  "matches": [
+    {
+      "vulnerability": {
+        "id": "CVE-2024-5678",
+        "severity": "Critical",
+        "description": "Sample Grype vulnerability used for offline IMPORT demo purposes."
+      },
+      "artifact": {
+        "name": "log4j-core",
+        "version": "2.14.1"
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2022-1111",
+        "severity": "Low",
+        "description": "Sample low-severity Grype finding."
+      },
+      "artifact": {
+        "name": "curl",
+        "version": "7.88.0"
+      }
+    }
+  ]
+}

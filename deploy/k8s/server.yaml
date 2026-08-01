@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vulnscan
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vulnscan-config
+  namespace: vulnscan
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75"
+  # Default-secure: EDR contain/RTR off until explicitly enabled
+  VULNSCAN_EDR_ACTIONS: "false"
+  # Comma-separated absolute roots for filesystem scans (required in prod)
+  VULNSCAN_ALLOWED_PATHS: "/var/lib/vulnscan/workspaces"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: vulnscan-secrets
+  namespace: vulnscan
+type: Opaque
+stringData:
+  VULNSCAN_API_KEY: "change-me"
+  VULNSCAN_DB_URL: "jdbc:postgresql://postgres:5432/vulnscan"
+  VULNSCAN_DB_USER: "vulnscan"
+  VULNSCAN_DB_PASSWORD: "change-me"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnscan-server
+  namespace: vulnscan
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vulnscan-server
+  template:
+    metadata:
+      labels:
+        app: vulnscan-server
+    spec:
+      serviceAccountName: vulnscan
+      containers:
+        - name: server
+          image: vulnscan/server:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: vulnscan-config
+            - secretRef:
+                name: vulnscan-secrets
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vulnscan-server
+  namespace: vulnscan
+spec:
+  selector:
+    app: vulnscan-server
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vulnscan
+  namespace: vulnscan
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: vulnscan-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes", "namespaces", "services", "configmaps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "daemonsets", "statefulsets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vulnscan-readonly
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: vulnscan-readonly
+subjects:
+  - kind: ServiceAccount
+    name: vulnscan
+    namespace: vulnscan

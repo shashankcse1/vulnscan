@@ -1,0 +1,23 @@
+# Wave 31 — GitLab CI quality gate against a VulnScan server
+# Include from .gitlab-ci.yml: include: [{ local: samples/ci/gitlab-ci/vulnscan-gate.yml }]
+vulnscan-gate:
+  image: curlimages/curl:8.5.0
+  stage: test
+  variables:
+    GATE_POLICY: "release"
+  script:
+    - |
+      set -euo pipefail
+      apk add --no-cache jq >/dev/null 2>&1 || true
+      HDR=(-H "Content-Type: application/json")
+      if [ -n "${VULNSCAN_API_KEY:-}" ]; then HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}"); fi
+      SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+        -d "{\"targetType\":\"CODE\",\"target\":\".\",\"wait\":true}")
+      ID=$(echo "$SCAN" | jq -r '.id')
+      echo "scanId=$ID"
+      GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate?policy=${GATE_POLICY}" "${HDR[@]}")
+      echo "$GATE" | jq .
+      echo "$GATE" | jq -e '.passed == true' >/dev/null
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

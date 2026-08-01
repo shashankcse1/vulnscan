@@ -1,0 +1,43 @@
+spring:
+  datasource:
+    url: ${VULNSCAN_DB_URL:jdbc:postgresql://localhost:5432/vulnscan}
+    username: ${VULNSCAN_DB_USER:vulnscan}
+    password: ${VULNSCAN_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  h2:
+    console:
+      enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+vulnscan:
+  security:
+    # Empty allowed with OIDC/SAML-only; ProdSecurityValidator requires API key and/or OIDC/SAML.
+    api-key: ${VULNSCAN_API_KEY:}
+    require-owned-target-attestation: true
+    block-private-targets: true
+    allow-private-targets: false
+    force-secret-redaction: true
+    # Required non-empty in prod (ProdSecurityValidator). Comma-separated OK.
+    allowed-path-roots: ${VULNSCAN_ALLOWED_PATHS:}
+  auth:
+    oidc-issuer: ${VULNSCAN_OIDC_ISSUER:}
+    oidc-jwks: ${VULNSCAN_OIDC_JWKS:}
+    oidc-audience: ${VULNSCAN_OIDC_AUDIENCE:}
+    saml-allow-unsigned: ${VULNSCAN_SAML_ALLOW_UNSIGNED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: vulnscan-server

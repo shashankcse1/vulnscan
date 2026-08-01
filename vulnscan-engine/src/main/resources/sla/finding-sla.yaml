@@ -1,0 +1,15 @@
+# Best-practice finding SLAs (calendar days from firstSeen for OPEN findings)
+defaults:
+  CRITICAL: 7
+  HIGH: 30
+  MEDIUM: 90
+  LOW: 180
+  INFO: 365
+# Public / KEV accelerate remediation
+accelerators:
+  publicDays:
+    CRITICAL: 3
+    HIGH: 14
+  kevDays:
+    CRITICAL: 2
+    HIGH: 7

@@ -1,0 +1,33 @@
+{
+  "count": 2,
+  "results": [
+    {
+      "id": 1001,
+      "title": "Hardcoded AWS access key",
+      "severity": "Critical",
+      "numerical_severity": "S0",
+      "description": "AWS access key material found in source",
+      "file_path": "config/secrets.env",
+      "line": 3,
+      "cwe": 798,
+      "mitigation": "Rotate key and use a secrets manager",
+      "active": true,
+      "verified": true,
+      "hash_code": "dd-hash-aws-key"
+    },
+    {
+      "id": 1002,
+      "title": "XSS in profile page",
+      "severity": "High",
+      "numerical_severity": "S1",
+      "description": "Reflected XSS via q parameter",
+      "file_path": "web/profile.jsp",
+      "line": 88,
+      "cwe": 79,
+      "mitigation": "Encode output and validate input",
+      "active": true,
+      "verified": false,
+      "hash_code": "dd-hash-xss"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+id: agent-coverage
+title: Restore EDR / runtime agent coverage
+matchAny:
+  - category: AGENT_GAP
+  - subCategoryContains: AGENT_MISSING
+  - subCategoryContains: EDR_MISSING
+steps:
+  - Identify uncovered host / node from inventory coverage gaps
+  - Install or re-enroll CrowdStrike / Defender / Falco agent
+  - Confirm agent online in EDR console sync
+  - Contain only if active IOA; otherwise prioritize coverage
+  - Re-run AGENT_GAP and inventory coverage
+references:
+  - NIST DE.CM-1
+  - CIS Controls 10

@@ -1,0 +1,18 @@
+<idea-plugin>
+  <id>com.vulnscan.ide</id>
+  <name>VulnScan</name>
+  <version>0.1.0</version>
+  <vendor>VulnScan</vendor>
+  <description>Run VulnScan CODE/SECRETS scans against the open project via the VulnScan API.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <actions>
+    <action id="VulnScan.ScanCode" class="com.vulnscan.ide.ScanCodeAction"
+            text="VulnScan: Scan Project (CODE)" description="Scan project with VulnScan CODE">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+    <action id="VulnScan.ScanSecrets" class="com.vulnscan.ide.ScanSecretsAction"
+            text="VulnScan: Scan Secrets" description="Scan project secrets with VulnScan">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

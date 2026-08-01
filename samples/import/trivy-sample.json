@@ -1,0 +1,29 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "myapp:latest",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "myapp:latest (alpine 3.19.1)",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-1234",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.1.4-r0",
+          "FixedVersion": "3.1.5-r0",
+          "Severity": "HIGH",
+          "Description": "Sample OpenSSL vulnerability used for offline IMPORT demo purposes."
+        },
+        {
+          "VulnerabilityID": "CVE-2023-9999",
+          "PkgName": "busybox",
+          "InstalledVersion": "1.36.1-r0",
+          "Severity": "MEDIUM",
+          "Description": "Sample busybox finding with no fixed version reported."
+        }
+      ]
+    }
+  ]
+}

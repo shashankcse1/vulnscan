@@ -1,0 +1,48 @@
+id: cis-gcp-foundations
+name: CIS GCP Foundations
+framework: CIS
+version: "1.3-inventory"
+controls:
+  - id: CIS-GCP-3.6
+    title: Firewall rules should not allow unrestricted ingress
+    severity: HIGH
+    matchAny:
+      - titleContains: firewall open
+      - titleContains: 0.0.0.0/0
+      - subCategory: OPEN_FW
+    assetMatchAny:
+      - provider: gcp
+        assetType: firewall
+        metadataContains: "0.0.0.0/0"
+  - id: CIS-GCP-5.1
+    title: Cloud Storage buckets should not be anonymously accessible
+    severity: HIGH
+    matchAny:
+      - titleContains: Public GCS
+      - titleContains: public bucket
+      - subCategory: PUBLIC_STORAGE
+    assetMatchAny:
+      - provider: gcp
+        assetType: gcs
+        publicExposure: true
+  - id: CIS-GCP-1.5
+    title: Service accounts should not have admin privileges
+    severity: CRITICAL
+    matchAny:
+      - titleContains: roles/owner
+      - titleContains: IAM wildcard
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_ADMIN
+    assetMatchAny:
+      - provider: gcp
+        assetType: service-account
+        metadataContains: roles/owner
+      - provider: gcp
+        assetType: iam-binding
+        metadataContains: roles/owner
+  - id: CIS-GCP-4.1
+    title: Public compute without agent coverage
+    severity: CRITICAL
+    matchAny:
+      - titleContains: missing security agent
+      - subCategory: AGENT_MISSING

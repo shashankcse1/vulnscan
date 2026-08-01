@@ -1,0 +1,15 @@
+id: patch-cve
+title: Patch or mitigate critical CVE
+matchAny:
+  - category: CVE
+  - category: SCA
+  - kev: true
+steps:
+  - Confirm affected package / image / host from finding location
+  - Prefer vendor fixed version; else apply compensating control
+  - For KEV: isolate or WAF-block until patched (SLA accelerated)
+  - Rebuild images / redeploy; verify with SBOM or host-vuln sync
+  - Document residual risk if deferring with acceptance
+references:
+  - CISA KEV catalog
+  - NIST RA-5

@@ -1,0 +1,33 @@
+# Wave 31 — GitHub Actions quality gate against a VulnScan server
+# Usage: copy into .github/workflows/ or call from a composite action.
+name: VulnScan quality gate
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run CODE scan + release gate
+        env:
+          VULNSCAN_URL: ${{ secrets.VULNSCAN_URL }}
+          VULNSCAN_API_KEY: ${{ secrets.VULNSCAN_API_KEY }}
+          GATE_POLICY: ${{ vars.VULNSCAN_GATE_POLICY || 'release' }}
+        run: |
+          set -euo pipefail
+          HDR=(-H "Content-Type: application/json")
+          [[ -n "${VULNSCAN_API_KEY:-}" ]] && HDR+=(-H "X-API-Key: ${VULNSCAN_API_KEY}")
+          # Wave 39 — PR scoped scan via options.diffBase (git merge-base with base branch)
+          BASE_REF="${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}"
+          SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+            -d "{\"targetType\":\"CODE\",\"target\":\".\",\"wait\":true,\"options\":{\"diffBase\":\"${BASE_REF}\"}}")
+          ID=$(echo "$SCAN" | jq -r '.id')
+          echo "scanId=$ID base=$BASE_REF"
+          GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate?policy=${GATE_POLICY}" "${HDR[@]}")
+          echo "$GATE" | jq .
+          echo "$GATE" | jq -e '.passed == true' >/dev/null
+          OPA=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate/opa?policy=${GATE_POLICY}" "${HDR[@]}")
+          echo "$OPA" | jq -e '.passed == true' >/dev/null

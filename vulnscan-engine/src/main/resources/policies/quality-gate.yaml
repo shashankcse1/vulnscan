@@ -1,0 +1,9 @@
+# Wave 31 — default release quality gate (SonarQube-style CI fail)
+name: release
+description: Fail on CRITICAL, secrets, and malicious packages
+failAtOrAbove: CRITICAL
+maxCritical: 0
+failCategories:
+  - SECRET
+  - MALICIOUS_PACKAGE
+blockUnsignedImages: false

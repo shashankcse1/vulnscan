@@ -1,0 +1,89 @@
+# Wiz-style toxic combination rules (flags computed by CorrelationEngine)
+rules:
+  - id: public|critical-cve|agent-missing
+    title: Public exposure + critical CVE + missing security agent
+    description: "Toxic combination: internet-facing risk without runtime agent coverage."
+    allOf: [publicExposure, criticalCve, agentMissing]
+
+  - id: unprotected-api|secret
+    title: Unprotected API + secret exposure
+    description: "Open API surface combined with leaked credentials increases account takeover risk."
+    allOf: [unprotectedApi, secret]
+
+  - id: public|unprotected-api
+    title: Public edge + unprotected API operations
+    description: "Externally reachable APIs without auth violate Zero Trust explicit verification."
+    allOf: [publicExposure, unprotectedApi]
+
+  - id: edr-alert|exposure-or-cve
+    title: EDR/XDR alert correlated with exposed or critical risk
+    description: "Runtime telemetry indicates active risk on an asset with exposure or critical CVE."
+    allOf: [edrAlert]
+    anyOf: [publicExposure, criticalCve]
+
+  - id: falco-public
+    title: Falco runtime alert on public exposure
+    description: "Open-source Falco high or critical alert correlated with internet-facing risk."
+    allOf: [falcoAlert, publicExposure]
+
+  - id: falco-agent-missing
+    title: Falco alert plus missing EDR or security agent
+    description: "Runtime detection without agent coverage increases blind-spot risk."
+    allOf: [falcoAlert, agentMissing]
+
+  - id: public|ciem-admin
+    title: Public asset + over-privileged identity (CIEM)
+    description: "Internet-facing resource combined with wildcard/admin IAM - blast radius is estate-wide."
+    allOf: [publicExposure, iamWildcard]
+
+  - id: open-sg|cve
+    title: Open security group + high/critical CVE
+    description: "Network path from internet to vulnerable workload (classic CNAPP toxic combo)."
+    allOf: [openSg]
+    anyOf: [criticalCve, highCve]
+
+  - id: public-db|secret
+    title: Public database + credential exposure
+    description: "Data store reachable publicly with leaked secrets nearby."
+    allOf: [publicDb, secret]
+
+  - id: kev|public
+    title: Known exploited vulnerability (KEV) on public exposure
+    description: "CISA KEV on an internet-facing asset - prioritize immediate patch/isolation."
+    allOf: [kev, publicExposure]
+
+  - id: cleartext|secret
+    title: Cleartext transport + secret material
+    description: "Credentials may traverse or rest near cleartext channels."
+    allOf: [cleartext, secret]
+
+  - id: ciem|secret
+    title: Privileged identity + leaked secret
+    description: "Credential theft plus admin-equivalent IAM enables full tenant compromise."
+    allOf: [iamWildcard, secret]
+
+  - id: dspm-public|secret
+    title: Public data store + secret exposure
+    description: "Sensitive data bucket/share is public while secrets are present in the estate."
+    allOf: [publicData, secret]
+
+  - id: agentless-crit|public
+    title: Agentless critical finding on public asset
+    description: "Cloud provider scanner (Inspector/SCC/DfC) reported critical risk on internet-facing resource."
+    allOf: [agentlessCritical, publicExposure]
+
+  - id: lateral-iam|public-compute
+    title: Lateral IAM path to public compute
+    description: "Over-privileged identity can reach public compute - classic toxic identity path."
+    allOf: [iamWildcard, publicCompute]
+
+  - id: secret-public-policy|ciem
+    title: Public secret/KMS policy + privileged identity
+    description: "Wildcard secret or KMS policy combined with admin IAM - credential blast radius."
+    allOf: [iamWildcard, secret]
+
+  - id: path-toxic|public
+    title: Graph path toxic combination (open port x identity x data)
+    description: "Inventory-graph BFS found a Wiz-style toxic path (also emitted as TOXIC_COMBO_PATH findings)."
+    allOf: [publicExposure, iamWildcard]
+    anyOf: [publicData, secret, openSg]

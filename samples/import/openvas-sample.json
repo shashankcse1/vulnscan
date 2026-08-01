@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "name": "OpenSSH Weak Key Exchange Algorithms",
+      "severity": "5.0",
+      "threat": "Medium",
+      "host": "10.0.0.12",
+      "port": "22/tcp",
+      "description": "The remote SSH server supports weak KEX algorithms",
+      "oid": "1.3.6.1.4.1.25623.1.0.105497",
+      "nvt": {
+        "oid": "1.3.6.1.4.1.25623.1.0.105497",
+        "name": "OpenSSH Weak Key Exchange Algorithms",
+        "cve": "CVE-2023-48795"
+      }
+    },
+    {
+      "name": "HTTP Server Type and Version",
+      "severity": "0.0",
+      "threat": "Log",
+      "host": "10.0.0.12",
+      "port": "80/tcp",
+      "oid": "1.3.6.1.4.1.25623.1.0.10107",
+      "nvt": {
+        "oid": "1.3.6.1.4.1.25623.1.0.10107",
+        "name": "HTTP Server Type and Version"
+      }
+    }
+  ]
+}

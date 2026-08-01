@@ -1,0 +1,59 @@
+id: cis-aws-foundations
+name: CIS AWS Foundations
+framework: CIS
+version: "1.5-inventory"
+controls:
+  - id: CIS-1.4
+    title: No root access keys
+    severity: CRITICAL
+    matchAny:
+      - titleContains: root access key
+      - subCategory: IAM_ROOT
+  - id: CIS-2.1.5
+    title: S3 buckets should not allow public access
+    severity: HIGH
+    matchAny:
+      - titleContains: public S3
+      - titleContains: S3 bucket public
+      - subCategory: PUBLIC_S3
+    assetMatchAny:
+      - provider: aws
+        assetType: s3
+        publicExposure: true
+  - id: CIS-5.2
+    title: Security groups should not allow unrestricted ingress
+    severity: HIGH
+    matchAny:
+      - titleContains: open security group
+      - titleContains: SG open to world
+      - subCategory: OPEN_SG
+    assetMatchAny:
+      - provider: aws
+        assetType: security-group
+        metadataContains: "0.0.0.0/0"
+  - id: CIS-1.16
+    title: IAM policies should not allow full "*:*" administrative privileges
+    severity: CRITICAL
+    matchAny:
+      - titleContains: IAM wildcard
+      - subCategory: IAM_WILDCARD
+    assetMatchAny:
+      - provider: aws
+        assetType: iam
+        metadataContains: '"Action":"*"'
+      - provider: aws
+        assetType: role
+        metadataContains: AdministratorAccess
+  - id: CIS-4.1
+    title: Ensure unauthorized API calls are monitored
+    severity: MEDIUM
+    matchAny:
+      - titleContains: CloudTrail
+      - subCategory: LOGGING
+  - id: VS-PUBLIC-COMPUTE
+    title: Public compute instances should have runtime agent coverage
+    severity: CRITICAL
+    matchAny:
+      - titleContains: missing security agent
+      - titleContains: Public exposure + critical CVE
+      - subCategory: AGENT_MISSING

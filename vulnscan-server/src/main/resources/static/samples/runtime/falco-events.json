@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "uuid": "falco-001",
+      "time": "2026-07-23T20:00:00Z",
+      "rule": "Terminal shell in container",
+      "priority": "Critical",
+      "hostname": "web-public",
+      "output": "Shell spawned in container (user=root container_id=abc proc=bash)"
+    },
+    {
+      "uuid": "falco-002",
+      "time": "2026-07-23T20:01:00Z",
+      "rule": "Write below binary dir",
+      "priority": "Error",
+      "hostname": "api-host",
+      "output": "File below a binary directory opened for writing"
+    },
+    {
+      "uuid": "falco-003",
+      "time": "2026-07-23T20:02:00Z",
+      "rule": "Outbound connection to C2",
+      "priority": "Warning",
+      "hostname": "laptop-42",
+      "output": "Outbound connection to known C2 IP"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Prefer JSON equivalent in tests; YAML empty security arrays can be finicky across parsers.
+# Intentional anonymous health + globally protected APIs:
+openapi: 3.0.3
+info:
+  title: demo-with-public-health
+  version: 1.0.0
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - BearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      x-public: true
+      tags:
+        - public
+      summary: Liveness probe
+      responses:
+        "200":
+          description: ok
+  /api/v1/orders:
+    post:
+      responses:
+        "201":
+          description: created

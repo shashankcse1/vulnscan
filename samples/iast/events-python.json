@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "agentId": "python-agent-demo",
+      "appName": "billing-worker",
+      "language": "python",
+      "eventType": "SQL_INJECTION",
+      "severity": "CRITICAL",
+      "title": "cursor.execute with f-string",
+      "location": "billing/dao.py:55",
+      "evidence": "cursor.execute(f\"SELECT * FROM invoices WHERE id={invoice_id}\")"
+    },
+    {
+      "agentId": "python-agent-demo",
+      "appName": "billing-worker",
+      "language": "python",
+      "eventType": "SSRF",
+      "severity": "HIGH",
+      "title": "requests.get with user-controlled URL",
+      "location": "billing/fetch.py:12",
+      "evidence": "requests.get(user_url)"
+    }
+  ]
+}

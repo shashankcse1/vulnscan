@@ -1,0 +1,10 @@
+allow:
+  - Apache-2.0
+  - MIT
+  - BSD-3-Clause
+  - BSD-2-Clause
+  - ISC
+deny:
+  - GPL-3.0
+  - AGPL-3.0
+  - SSPL-1.0

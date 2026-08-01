@@ -1,0 +1,24 @@
+{
+  "events": [
+    {
+      "agentId": "dotnet-agent-demo",
+      "appName": "orders-api",
+      "language": "dotnet",
+      "eventType": "SQL_INJECTION",
+      "severity": "CRITICAL",
+      "title": "Raw SqlCommand with request input",
+      "location": "OrdersController.cs:88",
+      "evidence": "SELECT * FROM Orders WHERE Id=' + id + '"
+    },
+    {
+      "agentId": "dotnet-agent-demo",
+      "appName": "orders-api",
+      "language": "dotnet",
+      "eventType": "PATH_TRAVERSAL",
+      "severity": "HIGH",
+      "title": "File.ReadAllText with unsanitized path",
+      "location": "FileService.cs:31",
+      "evidence": "File.ReadAllText(userPath)"
+    }
+  ]
+}

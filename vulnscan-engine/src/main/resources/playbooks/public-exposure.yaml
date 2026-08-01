@@ -1,0 +1,15 @@
+id: public-exposure
+title: Remove unintended public exposure
+matchAny:
+  - exposure: PUBLIC
+  - subCategoryContains: PUBLIC
+  - subCategoryContains: OPEN_SG
+steps:
+  - Confirm business need for public reachability
+  - Restrict security group / NSG / firewall to known CIDRs or private endpoints
+  - Enable WAF / auth at the edge if public access is required
+  - Verify no sensitive data stores remain public (run DSPM)
+  - Re-scan CLOUD_ZT / CLOUD_INVENTORY to confirm closure
+references:
+  - CIS AWS 5.2
+  - NIST PR.AC-5

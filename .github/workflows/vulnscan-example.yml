@@ -1,0 +1,31 @@
+# Example — workflow_dispatch only so empty CI does not fail without secrets.
+name: VulnScan example
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Scan target path relative to repo root
+        required: false
+        default: samples/vulnerable-app
+      gate_policy:
+        description: release or strict
+        required: false
+        default: release
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: VulnScan CODE gate
+        uses: ./.github/actions/vulnscan-scan
+        with:
+          api-url: ${{ secrets.VULNSCAN_URL }}
+          api-key: ${{ secrets.VULNSCAN_API_KEY }}
+          target: ${{ inputs.target }}
+          type: CODE
+          gate-policy: ${{ inputs.gate_policy }}
+          upload-code-scanning: 'true'

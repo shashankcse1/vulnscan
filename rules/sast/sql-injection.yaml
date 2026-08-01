@@ -1,0 +1,12 @@
+# Wave 36 — builtin SAST rule pack (Semgrep-style cues for builtin engine docs)
+id: sast.sql-injection
+languages: [java, javascript, python, go]
+severity: HIGH
+category: SAST
+patterns:
+  - "Statement.execute("
+  - "createQuery(\"+"
+  - "cursor.execute(f\""
+  - "db.Query(\"+"
+message: "Possible SQL injection via string concatenation"
+remediation: "Use parameterized queries / prepared statements"

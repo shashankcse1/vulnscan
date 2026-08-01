@@ -1,0 +1,100 @@
+name: VulnScan scan + gate
+description: Run a VulnScan scan against a server, evaluate a quality gate, and upload SARIF
+inputs:
+  api-url:
+    description: VulnScan server base URL (e.g. https://vulnscan.example.com)
+    required: true
+  api-key:
+    description: X-API-Key (bootstrap or Wave 30 token)
+    required: true
+  target:
+    description: Scan target (path or image ref)
+    required: true
+  type:
+    description: Scan target type
+    required: false
+    default: CODE
+  gate-policy:
+    description: Quality gate policy (release|strict)
+    required: false
+    default: release
+  wait:
+    description: Wait for scan completion
+    required: false
+    default: 'true'
+  sarif-path:
+    description: Path to write SARIF artifact
+    required: false
+    default: vulnscan.sarif.json
+  upload-code-scanning:
+    description: Upload SARIF to GitHub Code Scanning (requires security-events: write)
+    required: false
+    default: 'false'
+  category:
+    description: Code Scanning category label
+    required: false
+    default: vulnscan
+outputs:
+  scan-id:
+    description: VulnScan scan id
+    value: ${{ steps.scan.outputs.scan-id }}
+  gate-passed:
+    description: Whether the quality gate passed
+    value: ${{ steps.scan.outputs.gate-passed }}
+runs:
+  using: composite
+  steps:
+    - name: Scan + quality gate
+      id: scan
+      shell: bash
+      env:
+        VULNSCAN_URL: ${{ inputs.api-url }}
+        VULNSCAN_API_KEY: ${{ inputs.api-key }}
+        SCAN_TYPE: ${{ inputs.type }}
+        SCAN_TARGET: ${{ inputs.target }}
+        GATE_POLICY: ${{ inputs.gate-policy }}
+        WAIT: ${{ inputs.wait }}
+        SARIF_PATH: ${{ inputs.sarif-path }}
+      run: |
+        set -euo pipefail
+        HDR=(-H "Content-Type: application/json" -H "X-API-Key: ${VULNSCAN_API_KEY}")
+        WAIT_JSON=true
+        [[ "${WAIT}" == "true" ]] || WAIT_JSON=false
+        SCAN=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/scans" "${HDR[@]}" \
+          -d "{\"targetType\":\"${SCAN_TYPE}\",\"target\":\"${SCAN_TARGET}\",\"wait\":${WAIT_JSON}}")
+        ID=$(echo "$SCAN" | jq -r '.id // empty')
+        if [[ -z "${ID}" || "${ID}" == "null" ]]; then
+          echo "Scan create failed: $SCAN" >&2
+          exit 1
+        fi
+        echo "scanId=${ID}"
+        echo "scan-id=${ID}" >> "$GITHUB_OUTPUT"
+        if [[ "${WAIT_JSON}" != "true" ]]; then
+          for _ in $(seq 1 60); do
+            ST=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}" -H "X-API-Key: ${VULNSCAN_API_KEY}" | jq -r '.status')
+            [[ "${ST}" == "COMPLETED" || "${ST}" == "FAILED" ]] && break
+            sleep 5
+          done
+        fi
+        GATE=$(curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/gate?policy=${GATE_POLICY}" \
+          -H "X-API-Key: ${VULNSCAN_API_KEY}")
+        echo "$GATE" | jq .
+        PASSED=$(echo "$GATE" | jq -r '.passed')
+        echo "gate-passed=${PASSED}" >> "$GITHUB_OUTPUT"
+        curl -sS "${VULNSCAN_URL}/api/v1/scans/${ID}/report?format=sarif" \
+          -H "X-API-Key: ${VULNSCAN_API_KEY}" > "${SARIF_PATH}"
+        echo "sarif=${SARIF_PATH}"
+        echo "$GATE" | jq -e '.passed == true' >/dev/null
+    - name: Upload SARIF artifact
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: vulnscan-sarif
+        path: ${{ inputs.sarif-path }}
+        if-no-files-found: ignore
+    - name: Upload to GitHub Code Scanning
+      if: ${{ always() && inputs.upload-code-scanning == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-path }}
+        category: ${{ inputs.category }}

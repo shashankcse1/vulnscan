@@ -1,0 +1,49 @@
+# Wave 35 — nginx Ingress with client certificate authentication (mTLS).
+# Prerequisites: create a TLS secret for the server cert and a CA secret for client verification.
+#   kubectl -n vulnscan create secret tls vulnscan-tls --cert=tls.crt --key=tls.key
+#   kubectl -n vulnscan create secret generic vulnscan-client-ca --from-file=ca.crt=client-ca.crt
+#
+# App-side: set VULNSCAN_MTLS_REQUIRED=true so VulnScan rejects requests without
+# X-SSL-Client-Verify: SUCCESS (forwarded by this Ingress).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: vulnscan-mtls
+  namespace: vulnscan
+  annotations:
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-secret: "vulnscan/vulnscan-client-ca"
+    nginx.ingress.kubernetes.io/auth-tls-verify-depth: "2"
+    nginx.ingress.kubernetes.io/auth-tls-pass-certificate-to-upstream: "true"
+    # Propagate verification result for ClientCertAuthFilter
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header X-SSL-Client-Verify $ssl_client_verify;
+      proxy_set_header X-SSL-Client-DN $ssl_client_s_dn;
+      proxy_set_header X-SSL-Client-CN $ssl_client_s_dn_cn;
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - vulnscan.example.com
+      secretName: vulnscan-tls
+  rules:
+    - host: vulnscan.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vulnscan-server
+                port:
+                  number: 8080
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vulnscan-mtls-env
+  namespace: vulnscan
+data:
+  VULNSCAN_MTLS_REQUIRED: "true"
+  # Optional comma-separated CN/DN substrings; empty = any verified client cert
+  VULNSCAN_MTLS_ALLOWED_DNS: ""

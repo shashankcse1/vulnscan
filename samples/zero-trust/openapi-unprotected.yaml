@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Payments API (intentionally unprotected sample)
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Public health check
+      responses:
+        "200":
+          description: OK
+  /api/v1/payments:
+    post:
+      summary: Create payment — no security block
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created
+  /api/v1/users/{id}:
+    get:
+      summary: Get user profile — no security block
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /admin/refunds:
+    post:
+      summary: Admin refund — no security block
+      responses:
+        "200":
+          description: OK

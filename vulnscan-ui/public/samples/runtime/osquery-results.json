@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "name": "listening_ports",
+      "columns": {
+        "hostname": "web-public",
+        "port": "8080",
+        "address": "0.0.0.0",
+        "path": "/usr/bin/java"
+      }
+    },
+    {
+      "name": "listening_ports",
+      "columns": {
+        "hostname": "api-host",
+        "port": "22",
+        "address": "0.0.0.0",
+        "path": "/usr/sbin/sshd"
+      }
+    },
+    {
+      "name": "processes",
+      "columns": {
+        "hostname": "web-public",
+        "name": "java",
+        "cmdline": "java -jar app.jar",
+        "pid": "1422"
+      }
+    }
+  ]
+}

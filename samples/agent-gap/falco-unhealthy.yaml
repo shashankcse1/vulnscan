@@ -1,0 +1,24 @@
+# Status snapshot from a broken rollout — pods stuck in CrashLoopBackOff.
+# Demonstrates BuiltinAgentGapEngine's AGENT_UNHEALTHY detection for a filesystem-mode AGENT_GAP scan.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: falco
+  namespace: falco-system
+  annotations:
+    vulnscan.io/last-observed-status: "2/6 ready, 4 pods CrashLoopBackOff"
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: falco
+  template:
+    metadata:
+      labels:
+        app: falco
+    spec:
+      containers:
+        - name: falco
+          image: falcosecurity/falco:0.38.1
+          securityContext:
+            privileged: true

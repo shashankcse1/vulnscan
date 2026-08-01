@@ -1,0 +1,35 @@
+id: iso27001-lite
+name: ISO 27001 Annex A (lite)
+framework: ISO27001
+version: "2022-lite"
+controls:
+  - id: A.5.15
+    title: Access control
+    severity: CRITICAL
+    matchAny:
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_PUBLIC_TRUST
+  - id: A.8.8
+    title: Management of technical vulnerabilities
+    severity: HIGH
+    matchAny:
+      - titleContains: CVE-
+      - titleContains: KEV
+  - id: A.8.10
+    title: Information deletion / secrets
+    severity: HIGH
+    matchAny:
+      - titleContains: secret
+      - category: SECRET
+  - id: A.8.20
+    title: Networks security
+    severity: HIGH
+    matchAny:
+      - subCategory: OPEN_SG
+      - titleContains: 0.0.0.0/0
+  - id: A.8.16
+    title: Monitoring activities
+    severity: MEDIUM
+    matchAny:
+      - subCategory: AGENT_MISSING
+      - titleContains: missing security agent

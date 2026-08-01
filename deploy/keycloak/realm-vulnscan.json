@@ -1,0 +1,145 @@
+{
+  "id": "vulnscan",
+  "realm": "vulnscan",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "ADMIN", "description": "VulnScan admin" },
+      { "name": "ANALYST", "description": "VulnScan analyst" },
+      { "name": "VIEWER", "description": "VulnScan viewer" },
+      { "name": "default-roles-vulnscan", "composite": true, "composites": { "realm": ["ANALYST"] } }
+    ]
+  },
+  "defaultRoles": ["default-roles-vulnscan"],
+  "clients": [
+    {
+      "clientId": "vulnscan-api",
+      "name": "VulnScan API (OIDC)",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
+      ],
+      "webOrigins": ["+", "http://localhost:8080", "http://127.0.0.1:8080"],
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "3600"
+      },
+      "protocolMappers": [
+        {
+          "name": "vulnscan_role",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "vulnscan_role",
+            "claim.name": "vulnscan_role",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "urn:vulnscan:sp",
+      "name": "VulnScan SAML SP",
+      "enabled": true,
+      "protocol": "saml",
+      "publicClient": true,
+      "frontchannelLogout": true,
+      "baseUrl": "http://localhost:8080",
+      "redirectUris": [
+        "http://localhost:8080/api/v1/auth/saml/acs"
+      ],
+      "attributes": {
+        "saml.assertion.signature": "true",
+        "saml.server.signature": "true",
+        "saml.client.signature": "false",
+        "saml.authnstatement": "true",
+        "saml_name_id_format": "email",
+        "saml_assertion_consumer_url_post": "http://localhost:8080/api/v1/auth/saml/acs",
+        "saml_force_name_id_format": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "role",
+          "protocol": "saml",
+          "protocolMapper": "saml-role-list-mapper",
+          "consentRequired": false,
+          "config": {
+            "single": "true",
+            "attribute.nameformat": "Basic",
+            "attribute.name": "Role"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "analyst",
+      "enabled": true,
+      "email": "analyst@vulnscan.local",
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Lyst",
+      "attributes": {
+        "vulnscan_role": ["ANALYST"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "analyst",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ANALYST"]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@vulnscan.local",
+      "emailVerified": true,
+      "firstName": "Ada",
+      "lastName": "Min",
+      "attributes": {
+        "vulnscan_role": ["ADMIN"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN"]
+    }
+  ]
+}

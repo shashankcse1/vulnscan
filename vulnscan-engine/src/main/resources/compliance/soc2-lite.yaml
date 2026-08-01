@@ -1,0 +1,35 @@
+id: soc2-lite
+name: SOC 2 CC (lite)
+framework: SOC2
+version: "2017-lite"
+controls:
+  - id: CC6.1
+    title: Logical access security
+    severity: HIGH
+    matchAny:
+      - subCategory: IAM_WILDCARD
+      - subCategory: IAM_PUBLIC_TRUST
+  - id: CC6.6
+    title: Encryption / secrets handling
+    severity: HIGH
+    matchAny:
+      - titleContains: secret
+      - titleContains: unencrypted
+  - id: CC7.1
+    title: Detection of security events
+    severity: HIGH
+    matchAny:
+      - subCategory: AGENT_MISSING
+      - titleContains: missing security agent
+  - id: CC7.2
+    title: Monitor anomalous activity
+    severity: MEDIUM
+    matchAny:
+      - titleContains: EDR
+      - subCategory: EDR_
+  - id: CC8.1
+    title: Change / vulnerability management
+    severity: HIGH
+    matchAny:
+      - titleContains: CVE-
+      - titleContains: KEV

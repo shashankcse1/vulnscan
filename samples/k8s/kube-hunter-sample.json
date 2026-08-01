@@ -1,0 +1,16 @@
+{
+  "vulnerabilities": [
+    {
+      "vid": "KHV005",
+      "description": "Anonymous Authentication is allowed",
+      "category": "Information Disclosure",
+      "severity": "high"
+    },
+    {
+      "vid": "KHV002",
+      "description": "K8s Version Disclosure",
+      "category": "Information Disclosure",
+      "severity": "low"
+    }
+  ]
+}
