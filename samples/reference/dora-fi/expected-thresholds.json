@@ -1,0 +1,12 @@
+{
+  "role": "dora-fi",
+  "minGrade": "B",
+  "minScorePercent": 80,
+  "maxArticleGaps": 2,
+  "airGapFreshness": "GREEN",
+  "minPathCompletionPercent": 100,
+  "msspIsolationPass": true,
+  "minBindingsHashed": 1,
+  "requireAcceptanceFresh": true,
+  "maxAcceptanceAgeHours": 168
+}

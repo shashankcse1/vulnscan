@@ -13,6 +13,7 @@ import com.vulnscan.engine.external.CheckovRunner;
 import com.vulnscan.engine.external.GrypeRunner;
 import com.vulnscan.engine.external.KubeBenchRunner;
 import com.vulnscan.engine.external.KubeHunterRunner;
+import com.vulnscan.engine.external.KubescapeCatalogSyncService;
 import com.vulnscan.engine.external.ProwlerRunner;
 import com.vulnscan.engine.external.TrivyJsonParser;
 import com.vulnscan.engine.runtime.RuntimeIngestService;
@@ -43,6 +44,7 @@ public class ImportScanner implements VulnerabilityScanner {
     private final ProwlerRunner prowlerRunner;
     private final KubeBenchRunner kubeBenchRunner;
     private final KubeHunterRunner kubeHunterRunner;
+    private final KubescapeCatalogSyncService kubescapeCatalogSync;
     private final RuntimeIngestService runtimeIngestService;
 
     public ImportScanner(TrivyJsonParser trivyJsonParser,
@@ -51,6 +53,7 @@ public class ImportScanner implements VulnerabilityScanner {
                          ProwlerRunner prowlerRunner,
                          KubeBenchRunner kubeBenchRunner,
                          KubeHunterRunner kubeHunterRunner,
+                         KubescapeCatalogSyncService kubescapeCatalogSync,
                          RuntimeIngestService runtimeIngestService) {
         this.trivyJsonParser = trivyJsonParser;
         this.grypeRunner = grypeRunner;
@@ -58,6 +61,7 @@ public class ImportScanner implements VulnerabilityScanner {
         this.prowlerRunner = prowlerRunner;
         this.kubeBenchRunner = kubeBenchRunner;
         this.kubeHunterRunner = kubeHunterRunner;
+        this.kubescapeCatalogSync = kubescapeCatalogSync;
         this.runtimeIngestService = runtimeIngestService;
     }
 
@@ -237,9 +241,15 @@ public class ImportScanner implements VulnerabilityScanner {
                     String id = c.path("controlID").asText(c.path("id").asText("C-?"));
                     String name = c.path("name").asText(c.path("controlName").asText(id));
                     String sev = c.path("severityScore").asText(c.path("severity").asText("medium"));
+                    String catalogNote = enrichKubescapeCatalog(id, name, sev);
+                    if (catalogNote != null && catalogNote.contains("severity=")) {
+                        int idx = catalogNote.indexOf("severity=");
+                        sev = catalogNote.substring(idx + "severity=".length()).split("[\\]|\\s]")[0];
+                    }
                     findings.add(new FindingDraft()
                             .setTitle(id + ": " + name)
-                            .setDescription("Kubescape control failed on " + resource)
+                            .setDescription("Kubescape control failed on " + resource
+                                    + (catalogNote == null ? "" : catalogNote))
                             .setSeverity(mapGenericSev(sev))
                             .setCategory(FindingCategory.MISCONFIG)
                             .setSubCategory("K8S_KUBESCAPE")
@@ -258,9 +268,14 @@ public class ImportScanner implements VulnerabilityScanner {
                 String status = c.path("status").asText("");
                 if (!status.equalsIgnoreCase("failed") && !status.equalsIgnoreCase("fail")) return;
                 String id = e.getKey();
+                String name = c.path("name").asText(id);
+                String sev = c.path("severityScore").asText("medium");
+                String catalogNote = enrichKubescapeCatalog(id, name, sev);
                 findings.add(new FindingDraft()
-                        .setTitle(id + ": " + c.path("name").asText(id))
-                        .setSeverity(mapGenericSev(c.path("severityScore").asText("medium")))
+                        .setTitle(id + ": " + name)
+                        .setDescription("Kubescape control failed on cluster"
+                                + (catalogNote == null ? "" : catalogNote))
+                        .setSeverity(mapGenericSev(sev))
                         .setCategory(FindingCategory.MISCONFIG)
                         .setSubCategory("K8S_KUBESCAPE")
                         .setLocation("cluster")
@@ -270,6 +285,34 @@ public class ImportScanner implements VulnerabilityScanner {
             });
         }
         return findings;
+    }
+
+    /** Wave 126 — append Kubescape catalog title/severity hints from local cache. */
+    private String enrichKubescapeCatalog(String controlId, String title, String sev) {
+        if (kubescapeCatalogSync == null) return null;
+        try {
+            String resolved = KubescapeCatalogSyncService.resolveControlId(controlId);
+            if (resolved == null) resolved = KubescapeCatalogSyncService.resolveControlId(title);
+            if (resolved == null) return null;
+            Map<String, Object> lookup = kubescapeCatalogSync.lookup(resolved, null);
+            if (!Boolean.TRUE.equals(lookup.get("found"))) return null;
+            Object items = lookup.get("items");
+            if (!(items instanceof List<?> list) || list.isEmpty()
+                    || !(list.get(0) instanceof Map<?, ?> hit)) {
+                return null;
+            }
+            StringBuilder note = new StringBuilder(" [catalog:").append(resolved);
+            if (hit.get("title") != null && !String.valueOf(hit.get("title")).isBlank()) {
+                note.append("|").append(hit.get("title"));
+            }
+            if (hit.get("severity") != null && !String.valueOf(hit.get("severity")).isBlank()) {
+                note.append("|severity=").append(hit.get("severity"));
+            }
+            note.append("]");
+            return note.toString();
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     /** OWASP ZAP traditional JSON report. */

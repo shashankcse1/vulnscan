@@ -77,6 +77,18 @@ public class SecretsScanner implements VulnerabilityScanner {
             cmd.add("-f");
             cmd.add("json");
             cmd.add("--no-banner");
+            // Wave 110 — options.gitleaksConfig / configPath → gitleaks --config
+            String gitleaksConfig = request.option("gitleaksConfig", "");
+            if (gitleaksConfig.isBlank()) {
+                gitleaksConfig = request.option("configPath", "");
+            }
+            if (!gitleaksConfig.isBlank() && !gitleaksConfig.startsWith("file://")) {
+                cmd.add("--config");
+                cmd.add(gitleaksConfig);
+            } else if (gitleaksConfig.startsWith("file://")) {
+                cmd.add("--config");
+                cmd.add(gitleaksConfig.substring("file://".length()));
+            }
             if (!request.flag("includeGitHistory", false)) {
                 cmd.add("--no-git");
             }
@@ -92,10 +104,15 @@ public class SecretsScanner implements VulnerabilityScanner {
             byFingerprint.putIfAbsent(f.getFingerprint(), f);
         }
 
+        // Wave 111 — options.trufflehogDetectors / includeDetectors → --include-detectors
+        String thDetectors = request.option("trufflehogDetectors", "");
+        if (thDetectors.isBlank()) {
+            thDetectors = request.option("includeDetectors", "");
+        }
         boolean verify = request.flag("verifySecrets", false);
         if (verify) {
             if (truffleHogRunner.available() && !properties.isAirGap()) {
-                for (FindingDraft f : truffleHogRunner.scan(root, true)) {
+                for (FindingDraft f : truffleHogRunner.scan(root, true, thDetectors)) {
                     byFingerprint.put(f.getFingerprint(), f);
                 }
             } else {
@@ -111,7 +128,7 @@ public class SecretsScanner implements VulnerabilityScanner {
                         .setFingerprint("verify-skipped"));
             }
         } else if (truffleHogRunner.available() && request.flag("trufflehog", false)) {
-            for (FindingDraft f : truffleHogRunner.scan(root, false)) {
+            for (FindingDraft f : truffleHogRunner.scan(root, false, thDetectors)) {
                 byFingerprint.putIfAbsent(f.getFingerprint(), f);
             }
         }

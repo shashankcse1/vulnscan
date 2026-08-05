@@ -134,6 +134,18 @@ class AccessGraphServiceTest {
         assertEquals("AdminRole", row.get("principal"));
         assertEquals(Boolean.TRUE, row.get("adminEquivalent"));
         assertEquals("iam-role", row.get("type"));
+        assertTrue(row.containsKey("lifecycle"));
+        assertTrue(row.containsKey("owners"));
+        assertTrue(row.containsKey("riskScore"));
+        assertEquals(Boolean.TRUE, row.get("ownerless"));
+    }
+
+    @Test
+    void summaryIncludesOwnerlessAndAgenticNhiCounts() {
+        Map<String, Object> res = service.summary(null);
+        assertTrue(res.containsKey("ownerlessNhi"));
+        assertTrue(res.containsKey("agenticNhi"));
+        assertEquals(1, ((Number) res.get("ownerlessNhi")).intValue());
     }
 
     @Test

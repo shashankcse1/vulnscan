@@ -29,6 +29,8 @@ public class ApplicationEntity {
     /** Wave 32 — Dependency-Track project version lite. */
     @Column(length = 128)
     private String version;
+    /** Wave 84 — DefectDojo Product Type parent. */
+    private UUID productTypeId;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -50,4 +52,6 @@ public class ApplicationEntity {
     public void setTags(String tags) { this.tags = tags; }
     public String getVersion() { return version; }
     public void setVersion(String version) { this.version = version; }
+    public UUID getProductTypeId() { return productTypeId; }
+    public void setProductTypeId(UUID productTypeId) { this.productTypeId = productTypeId; }
 }

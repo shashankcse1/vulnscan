@@ -14,7 +14,8 @@ class KubeBenchRunnerTest {
 
     @Test
     void parsesFailResults() {
-        KubeBenchRunner runner = new KubeBenchRunner(mock(ProcessRunner.class), new VulnScanProperties());
+        KubeBenchRunner runner = new KubeBenchRunner(mock(ProcessRunner.class),
+                new VulnScanProperties(), mock(KubescapeCatalogSyncService.class));
         String json = """
                 {"Controls":[{"tests":[{"results":[
                   {"test_number":"1.2.1","test_desc":"Anonymous auth","status":"FAIL",

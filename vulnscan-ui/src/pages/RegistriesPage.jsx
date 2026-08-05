@@ -7,11 +7,12 @@ import { MetricRow } from '../components/MetricRow'
 import { DataTable } from '../components/DataTable'
 import { ErrorBanner } from '../components/ErrorBanner'
 
-/** Wave 31+35+49+64 — Harbor-lite, product, vuln ops, CVE allowlist + webhooks. */
+/** Wave 31+35+49+64+85 — Harbor-lite, product, vuln ops, allowlist/webhooks, retention. */
 export function RegistriesPage() {
   const projects = useAsync(() => RegistryProjectsApi.list(), [])
   const product = useAsync(() => RegistryProjectsApi.product(), [])
   const overview = useAsync(() => RegistryProjectsApi.vulnOverview().catch(() => null), [])
+  const retention = useAsync(() => RegistryProjectsApi.retentionSummary().catch(() => null), [])
   const [name, setName] = useState('')
   const [host, setHost] = useState('docker.io')
   const [path, setPath] = useState('')
@@ -23,6 +24,7 @@ export function RegistriesPage() {
   const [productDetail, setProductDetail] = useState(null)
   const [vulnDetail, setVulnDetail] = useState(null)
   const [wave64Detail, setWave64Detail] = useState(null)
+  const [wave85Detail, setWave85Detail] = useState(null)
 
   const rows = projects.data || []
   const ov = overview.data || {}
@@ -159,13 +161,45 @@ export function RegistriesPage() {
     }
   }
 
+  async function wave85Actions(id) {
+    setBusy(true)
+    setActionErr(null)
+    setMsg(null)
+    try {
+      const policy = await RegistryProjectsApi.putRetentionPolicy(id, {
+        name: 'keep-recent',
+        keepLastN: 2,
+        keepDays: 30,
+        tagPattern: '.*',
+        alwaysKeepLatest: true,
+        enabled: true,
+      })
+      const immutable = await RegistryProjectsApi.addImmutableTag(id, {
+        tagPattern: 'release-.*',
+        reason: 'Wave 85 prod releases',
+      })
+      const evalTag = await RegistryProjectsApi.evaluateImmutableTag(id, 'release-1.0.0')
+      const preview = await RegistryProjectsApi.previewRetention(id)
+      setWave85Detail({ projectId: id, policy, immutable, evalTag, preview })
+      retention.reload()
+      setMsg(
+        `Wave 85: retention wouldDelete=${preview.wouldDelete ?? 0} protected=${preview.protected ?? 0}` +
+          ` · immutable=${evalTag.immutable}`,
+      )
+    } catch (err) {
+      setActionErr(err)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <>
       <PageHeader
         title="Registries"
-        subtitle="Harbor control plane — projects, CVE allowlist, webhooks, robots/repl/GC (no blob daemon)"
+        subtitle="Harbor control plane — projects, allowlist/webhooks, retention/immutable tags, robots/repl/GC (no blob daemon)"
         actions={
-          <button className="btn" type="button" onClick={() => { projects.reload(); product.reload() }}>Refresh</button>
+          <button className="btn" type="button" onClick={() => { projects.reload(); product.reload(); retention.reload() }}>Refresh</button>
         }
       />
       <ErrorBanner error={projects.error || product.error || actionErr} />
@@ -178,7 +212,8 @@ export function RegistriesPage() {
           { label: 'Open CVEs', value: ov.open ?? 0, tone: (ov.open || 0) > 0 ? 'crit' : 'ok' },
           { label: 'KEV', value: ov.kev ?? 0, tone: (ov.kev || 0) > 0 ? 'crit' : 'ok' },
           { label: 'Robots', value: product.data?.robots ?? 0 },
-          { label: 'GC runs', value: product.data?.gcRuns ?? 0 },
+          { label: 'Retention policies', value: retention.data?.policies ?? 0 },
+          { label: 'Immutable rules', value: retention.data?.immutableRules ?? 0 },
         ]}
       />
 
@@ -236,6 +271,7 @@ export function RegistriesPage() {
                   <button className="btn" type="button" disabled={busy} onClick={() => showImages(r.id)}>Images</button>
                   <button className="btn" type="button" disabled={busy} onClick={() => showVulnOps(r.id)}>Vulns</button>
                   <button className="btn" type="button" disabled={busy} onClick={() => wave64Actions(r.id)}>Allowlist</button>
+                  <button className="btn" type="button" disabled={busy} onClick={() => wave85Actions(r.id)}>Retention</button>
                   <button className="btn" type="button" disabled={busy} onClick={() => harborActions(r.id)}>Harbor</button>
                 </div>
               ),
@@ -243,6 +279,18 @@ export function RegistriesPage() {
           ]}
         />
       </section>
+
+      {wave85Detail ? (
+        <section className="panel">
+          <div className="panel-head">
+            <h2>Retention / immutable</h2>
+            <p>Wave 85 Harbor tag retention preview (catalog only)</p>
+          </div>
+          <pre className="mono" style={{ whiteSpace: 'pre-wrap', fontSize: '0.85rem' }}>
+            {JSON.stringify(wave85Detail, null, 2)}
+          </pre>
+        </section>
+      ) : null}
 
       {wave64Detail ? (
         <section className="panel">

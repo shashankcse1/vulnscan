@@ -87,7 +87,7 @@ public class QualityProfileService {
         out.put("profiles", items);
         out.put("bundled", bundled);
         out.put("availableRules", catalogRuleKeys());
-        out.put("cue", "Sonar quality profiles lite — not full SonarQube Quality Profile / rule DB sync");
+        out.put("cue", "Sonar quality profiles lite — remote catalog sync via /integrations/sonar (Wave 88)");
         return out;
     }
 
@@ -117,6 +117,7 @@ public class QualityProfileService {
         }
         e.setBundled(false);
         e.setEnabled(true);
+        e.setSource("MANUAL");
         e.setCreatedAt(Instant.now());
         e.setUpdatedAt(Instant.now());
         e.setCreatedBy(actor);
@@ -489,6 +490,7 @@ public class QualityProfileService {
             e.setDescription("Bundled Sonar Way lite for " + lang);
             e.setBundled(true);
             e.setEnabled(true);
+            e.setSource("BUNDLED");
             e.setCreatedAt(now);
             e.setUpdatedAt(now);
             e.setCreatedBy("system");
@@ -568,6 +570,8 @@ public class QualityProfileService {
         m.put("parentProfileId", e.getParentProfileId() == null ? null : e.getParentProfileId().toString());
         m.put("bundled", e.isBundled());
         m.put("enabled", e.isEnabled());
+        m.put("externalId", e.getExternalId());
+        m.put("source", e.getSource());
         m.put("createdAt", e.getCreatedAt() == null ? null : e.getCreatedAt().toString());
         m.put("updatedAt", e.getUpdatedAt() == null ? null : e.getUpdatedAt().toString());
         m.put("createdBy", e.getCreatedBy());

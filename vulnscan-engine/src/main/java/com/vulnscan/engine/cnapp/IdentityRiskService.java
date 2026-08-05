@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -24,7 +23,6 @@ import java.util.regex.Pattern;
 @Service
 public class IdentityRiskService {
 
-    private static final Pattern LAST_USED = Pattern.compile("\"lastUsed\"\\s*:\\s*\"([^\"]+)\"");
     private static final Pattern ADMIN_ROLE = Pattern.compile("(?i)(admin|owner|organization.?admin|global.?admin)");
 
     private final CloudAssetEdgeRepository edgeRepository;
@@ -149,17 +147,10 @@ public class IdentityRiskService {
     }
 
     private static boolean isNhi(String type) {
-        if (type == null) return false;
-        String t = type.toLowerCase(Locale.ROOT);
-        return t.contains("service-account") || t.contains("iam-role") || t.contains("managed-identity")
-                || t.contains("lambda") || t.contains("irsa") || t.contains("access-key");
+        return NhiClassifier.isNhiType(type);
     }
 
     private static boolean isUnused(CloudAssetEntity a) {
-        String meta = a.getMetadataJson() == null ? "" : a.getMetadataJson();
-        Matcher m = LAST_USED.matcher(meta);
-        if (!m.find()) return meta.toLowerCase(Locale.ROOT).contains("\"unused\":true");
-        String v = m.group(1).toLowerCase(Locale.ROOT);
-        return v.contains("never") || v.contains("null") || v.equals("n/a");
+        return NhiClassifier.isUnused(a);
     }
 }

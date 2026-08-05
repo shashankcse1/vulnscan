@@ -19,9 +19,6 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 /**
  * Access Graph: Wiz+Veza-inspired identity→resource authorization control-plane over the
  * existing inventory/CIEM graph ({@code cloud_assets} + {@code cloud_asset_edges}).
@@ -35,17 +32,10 @@ import java.util.regex.Pattern;
 @Service
 public class AccessGraphService {
 
-    private static final Pattern LAST_USED = Pattern.compile("\"lastUsed\"\\s*:\\s*\"([^\"]+)\"");
-
     /** Wiz-style data-store asset types (same heuristic family as {@link DspmService}/{@link SecurityGraphService}). */
     private static final Set<String> DATA_TYPE_HINTS = Set.of(
             "s3", "storage", "gcs", "rds", "sql", "cloudsql", "keyvault", "dynamodb",
             "bigquery", "secret", "kms", "ssm-parameter", "bucket", "database", "vault");
-
-    /** Veza-style non-human-identity asset-type substrings. */
-    private static final Set<String> NHI_TYPE_HINTS = Set.of(
-            "service-account", "iam-role", "managed-identity", "lambda", "irsa",
-            "workload-identity", "access-key");
 
     private final CloudAssetRepository assetRepository;
     private final CloudAssetEdgeRepository edgeRepository;
@@ -72,8 +62,15 @@ public class AccessGraphService {
         int nhiCount = 0;
         int adminCount = 0;
         int unusedAdminCount = 0;
+        int ownerlessNhi = 0;
+        int agenticNhi = 0;
         for (CloudAssetEntity identity : identities) {
-            if (isNhiType(identity.getAssetType())) nhiCount++;
+            boolean nhi = isNhiType(identity.getAssetType()) || NhiClassifier.isAgentic(identity);
+            if (nhi) {
+                nhiCount++;
+                if (NhiClassifier.ownerless(identity)) ownerlessNhi++;
+                if (NhiClassifier.isAgentic(identity)) agenticNhi++;
+            }
             boolean admin = isAdminEquivalent(identity);
             if (admin) {
                 adminCount++;
@@ -95,6 +92,8 @@ public class AccessGraphService {
         out.put("principalCount", identities.size());
         out.put("nhi", nhiCount);
         out.put("nhiCount", nhiCount);
+        out.put("ownerlessNhi", ownerlessNhi);
+        out.put("agenticNhi", agenticNhi);
         out.put("adminEquivalent", adminCount);
         out.put("admins", adminCount);
         out.put("adminEquivalentCount", adminCount);
@@ -196,15 +195,27 @@ public class AccessGraphService {
 
     public Map<String, Object> nhi(int limit, UUID tenantId) {
         int cap = clamp(limit, 1, 200, 25);
+        Set<UUID> referenced = new LinkedHashSet<>();
+        for (CloudAssetEdgeEntity e : edgeRepository.findAll()) {
+            referenced.add(e.getFromAssetId());
+            referenced.add(e.getToAssetId());
+        }
         List<Map<String, Object>> rows = new ArrayList<>();
         for (CloudAssetEntity identity : ciemEntitlementService.listIdentityAssets(tenantId)) {
-            if (!isNhiType(identity.getAssetType())) continue;
+            if (!isNhiType(identity.getAssetType()) && !NhiClassifier.isAgentic(identity)) continue;
             Map<String, Object> detail = ciemEntitlementService.entitlementsFor(identity);
             boolean admin = Boolean.TRUE.equals(detail.get("adminEquivalent"));
             boolean unused = isUnused(identity);
+            boolean hasEdges = referenced.contains(identity.getId());
+            boolean agentic = NhiClassifier.isAgentic(identity);
+            boolean ownerless = NhiClassifier.ownerless(identity);
+            boolean rotDue = NhiClassifier.rotationOverdue(identity);
             int entitlementCount = ((Number) detail.getOrDefault("entitlementCount", 0)).intValue();
-            int score = (admin ? 50 : 0) + (unused ? 30 : 0) + Math.min(20, entitlementCount);
-            score = Math.min(100, score);
+            List<String> owners = NhiClassifier.owners(identity);
+            String lifecycle = NhiClassifier.lifecycleStatus(identity, hasEdges);
+            int score = NhiClassifier.riskScore(
+                    admin, unused, ownerless, !hasEdges, agentic, false,
+                    identity.isPublicExposure(), rotDue, entitlementCount);
 
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("principal", identity.getName());
@@ -216,9 +227,18 @@ public class AccessGraphService {
             row.put("adminEquivalent", admin);
             row.put("unused", unused);
             row.put("lastUsed", lastUsed(identity));
+            row.put("owners", owners);
+            row.put("ownerless", ownerless);
+            row.put("lifecycle", lifecycle);
+            row.put("lifecycleStatus", lifecycle);
+            row.put("agentic", agentic);
+            row.put("rotationOverdue", rotDue);
             row.put("entitlementCount", entitlementCount);
             row.put("riskScore", score);
-            row.put("severity", score >= 70 ? "CRITICAL" : score >= 40 ? "HIGH" : "MEDIUM");
+            row.put("severity", NhiClassifier.severityForScore(score));
+            row.put("challenges", NhiClassifier.challengeTags(
+                    identity, hasEdges, admin, false, identity.isPublicExposure()));
+            row.put("recommendations", NhiClassifier.recommendations(identity, hasEdges, admin));
             rows.add(row);
         }
         rows.sort((a, b) -> Integer.compare(
@@ -230,8 +250,8 @@ public class AccessGraphService {
         out.put("identities", rows);
         out.put("count", rows.size());
         out.put("tenantId", tenantId == null ? null : tenantId.toString());
-        out.put("cue", "non-human identities: service-account/iam-role/managed-identity/lambda/irsa/"
-                + "workload-identity/access-key \u00d7 admin+unused signal");
+        out.put("cue", "non-human identities (unified classifier): roles/SAs/keys/workload + agentic "
+                + "\u00d7 ownership/lifecycle/admin/unused risk");
         return out;
     }
 
@@ -735,15 +755,11 @@ public class AccessGraphService {
     }
 
     private static boolean isUnused(CloudAssetEntity identity) {
-        String meta = identity.getMetadataJson() == null ? "" : identity.getMetadataJson().toLowerCase(Locale.ROOT);
-        return meta.contains("unused") || meta.contains("accessadvisor") || meta.contains("\"lastused\":null");
+        return NhiClassifier.isUnused(identity);
     }
 
     private static String lastUsed(CloudAssetEntity identity) {
-        String meta = identity.getMetadataJson();
-        if (meta == null) return null;
-        Matcher m = LAST_USED.matcher(meta);
-        return m.find() ? m.group(1) : null;
+        return NhiClassifier.lastUsed(identity);
     }
 
     /** admin > write > read (Veza-style privilege tiering from the relations crossed on a path). */
@@ -784,12 +800,7 @@ public class AccessGraphService {
     }
 
     static boolean isNhiType(String type) {
-        if (type == null) return false;
-        String t = type.toLowerCase(Locale.ROOT);
-        for (String hint : NHI_TYPE_HINTS) {
-            if (t.contains(hint)) return true;
-        }
-        return false;
+        return NhiClassifier.isNhiType(type);
     }
 
     private static String label(CloudAssetEntity a) {

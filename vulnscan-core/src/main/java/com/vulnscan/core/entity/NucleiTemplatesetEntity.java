@@ -39,6 +39,11 @@ public class NucleiTemplatesetEntity {
     private boolean bundled = false;
     @Column(nullable = false)
     private boolean enabled = true;
+    /** Wave 99 — PD Cloud / remote catalog id when pulled. */
+    @Column(length = 128)
+    private String externalId;
+    @Column(nullable = false, length = 32)
+    private String source = "LOCAL";
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
     private Instant updatedAt;
@@ -75,6 +80,10 @@ public class NucleiTemplatesetEntity {
     public void setBundled(boolean bundled) { this.bundled = bundled; }
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public String getExternalId() { return externalId; }
+    public void setExternalId(String externalId) { this.externalId = externalId; }
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }

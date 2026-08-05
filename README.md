@@ -133,6 +133,122 @@ PoCs should install preferred tools (Trivy, Semgrep/osv-scanner, Gitleaks). Buil
 - Wave 78: **Dependabot multi-org** — org catalog/sync, preview-by-org, alerts `byOrg` + `samples/poc/wave78-multi-org-auto-prs-demo.sh`
 - Wave 79: **Jira field catalog** — sync/search/bind maps, attachment download cues + `samples/poc/wave79-jira-field-catalog-demo.sh`
 - Wave 80: **DT project sync** — catalog/bind/pull-mapped for Dependency-Track + `samples/poc/wave80-dt-project-sync-demo.sh`
+- Wave 81: **DT teams/ACL/notifications** — team catalog, project ACL, notification rule sync/preview + `samples/poc/wave81-dt-teams-acl-demo.sh`
+- Wave 82: **GHAS push protection** — custom patterns catalog + BLOCK/WARN evaluate (redacted) + `samples/poc/wave82-ghas-push-protection-demo.sh`
+- Wave 83: **Faraday workspace sync** — workspace/host catalog, bind, export/import-mapped + `samples/poc/wave83-faraday-workspace-sync-demo.sh`
+- Wave 84: **DD Product Types** — Product Type → Product → Engagement hierarchy + `samples/poc/wave84-product-type-hierarchy-demo.sh`
+- Wave 85: **Harbor retention/immutable** — tag retention policies + immutable tag evaluate + `samples/poc/wave85-harbor-retention-demo.sh`
+- Wave 86: **Semgrep App sync** — project/policy catalog, bind, pull-mapped → local rulesets + `samples/poc/wave86-semgrep-app-sync-demo.sh`
+- Wave 87: **ServiceNow field catalog** — discover/bind maps, preview, incident field sync + `samples/poc/wave87-servicenow-field-catalog-demo.sh`
+- Wave 88: **Sonar QP sync** — quality profile/rule catalog, activations sync, pull-mapped → local profiles + `samples/poc/wave88-sonar-quality-profile-sync-demo.sh`
+- Wave 89: **ASM warehouse deepen** — asset catalog, rollups, CSV export, retention policy CRUD + `samples/poc/wave89-asm-warehouse-demo.sh`
+- Wave 90: **OPA control-plane** — pack catalog sync/bind/evaluate, decision log, app opa-pack + `samples/poc/wave90-opa-control-plane-demo.sh`
+- Wave 91: **Sonar Quality Gates** — gate catalog sync/bind/evaluate, project-status observations, CSV export + `samples/poc/wave91-sonar-quality-gate-demo.sh`
+- Wave 92: **Sigstore provenance** — attestation catalog sync/bind/evaluate, verification log, evidence export + `samples/poc/wave92-sigstore-provenance-demo.sh`
+- Wave 93: **SSO session control-plane** — persisted sessions, logout/revoke, inventory/export (not full IdP) + `samples/poc/wave93-sso-session-control-demo.sh`
+- Wave 94: **Sonar QG refs** — branch/PR quality-gate status sync/evaluate/export + `samples/poc/wave94-sonar-qg-ref-status-demo.sh`
+- Wave 95: **Product Type ACL** — members, evaluate ALLOW/DENY, summary/export (soft ACL) + `samples/poc/wave95-product-type-acl-demo.sh`
+- Wave 96: **SSO group ACL** — IdP group catalog → Product Type role bind/apply + evaluate `groups[]` + `samples/poc/wave96-sso-group-acl-demo.sh`
+- Wave 97: **Faraday workspace ACL** — members, evaluate ALLOW/DENY, summary/export (soft ACL) + `samples/poc/wave97-faraday-workspace-acl-demo.sh`
+- Wave 98: **GitLab Security Dashboard** — project/group rollups, bind, severity export + `samples/poc/wave98-gitlab-security-dashboard-demo.sh`
+- Wave 99: **Nuclei / ProjectDiscovery Cloud sync** — templateset/template catalog, bind, pull-mapped into local registry + `samples/poc/wave99-nuclei-cloud-sync-demo.sh`
+- Wave 100: **ZAP AF / Hub plan sync** — Automation Framework plan/context catalog, bind, pull-mapped into local ZAP policies + `samples/poc/wave100-zap-af-hub-sync-demo.sh`
+- Wave 101: **Checkov / Bridgecrew pack sync** — policy pack/check catalog, bind, pull-mapped into local IaC rulesets + `samples/poc/wave101-checkov-bridgecrew-sync-demo.sh`
+- Wave 102: **Sonar Security Dashboard** — Hotspots + Issues project rollups, bind, severity/status export + `samples/poc/wave102-sonar-security-dashboard-demo.sh`
+- Wave 103: **OSV feed / mirror sync** — ecosystem + advisory catalog, bind, pull-mapped into local advisory cache + `samples/poc/wave103-osv-feed-mirror-sync-demo.sh`
+- Wave 104: **GitHub Security Overview** — GHAS trilogy (Dependabot + Code Scanning + Secret Scanning) repo rollups, bind, export + `samples/poc/wave104-github-security-overview-demo.sh`
+- Wave 105: **EPSS / CISA KEV feed sync** — exploitability feed catalog, bind, pull-mapped into threat-intel cache + `samples/poc/wave105-epss-kev-feed-sync-demo.sh`
+- Wave 106: **OpenVEX catalog sync** — VEX document/statement catalog, bind, pull-mapped into suppressions + `samples/poc/wave106-openvex-catalog-sync-demo.sh`
+- Wave 107: **SPDX License List sync** — official license-list catalog, bind, pull-mapped into SPDX cache for compliance enrichment + `samples/poc/wave107-spdx-license-list-sync-demo.sh`
+- Wave 108: **Trivy DB catalog sync** — vulnerability DB mirrors/advisories, bind, pull-mapped into Trivy DB cache + `samples/poc/wave108-trivy-db-catalog-sync-demo.sh`
+- Wave 109: **Grype DB catalog sync** — Anchore Grype DB mirrors/advisories, bind, pull-mapped into Grype DB cache + `samples/poc/wave109-grype-db-catalog-sync-demo.sh`
+- Wave 110: **Gitleaks catalog sync** — config/rules catalog, bind, pull-mapped into rule cache; SECRETS `--config` wiring + `samples/poc/wave110-gitleaks-catalog-sync-demo.sh`
+- Wave 111: **TruffleHog catalog sync** — detector/source catalog, bind, pull-mapped into detector cache; SECRETS `--include-detectors` wiring + `samples/poc/wave111-trufflehog-catalog-sync-demo.sh`
+- Wave 112: **Syft catalog sync** — SBOM/package catalog, bind, pull-mapped into package cache; SBOM `--source-name` wiring + `samples/poc/wave112-syft-catalog-sync-demo.sh`
+- Wave 113: **kube-bench CIS catalog sync** — CIS benchmarks/controls, bind, pull-mapped into control cache; KUBERNETES `--benchmark` wiring + `samples/poc/wave113-kube-bench-catalog-sync-demo.sh`
+- Wave 114: **Prowler CSPM catalog sync** — provider/check catalog, bind, pull-mapped into check cache; CLOUD_ZT `--checks` wiring + `samples/poc/wave114-prowler-catalog-sync-demo.sh`
+- Wave 115: **Cosign trust catalog sync** — trust-policy/key catalog, bind, pull-mapped into key cache; PROVENANCE `--key`/`--certificate-identity` wiring + `samples/poc/wave115-cosign-catalog-sync-demo.sh`
+- Wave 116: **Falco rules catalog sync** — rule-pack/rule catalog, bind, pull-mapped into rule cache; Falco ingest catalog enrichment + `samples/poc/wave116-falco-catalog-sync-demo.sh`
+- Wave 117: **osquery pack catalog sync** — pack/query catalog, bind, pull-mapped into query cache; osquery ingest catalog enrichment + `samples/poc/wave117-osquery-catalog-sync-demo.sh`
+- Wave 118: **kube-hunter catalog sync** — suite/vuln catalog, bind, pull-mapped into vuln cache; `kubeHunterActive` → `--active` + parse enrichment + `samples/poc/wave118-kube-hunter-catalog-sync-demo.sh`
+- Wave 119: **Wazuh rules catalog sync** — rule-pack/rule catalog, bind, pull-mapped into rule cache; Wazuh ingest catalog enrichment + `samples/poc/wave119-wazuh-catalog-sync-demo.sh`
+- Wave 120: **Chainguard base-image catalog sync** — catalog/image sync, pull-mapped cache, advisory minimal-base remediation hints + `samples/poc/wave120-chainguard-base-image-catalog-sync-demo.sh`
+- Wave 121: **Kyverno / Gatekeeper policy catalog sync** — pack/rule sync, pull-mapped cache, admission-gap policy hints + `samples/poc/wave121-kyverno-gatekeeper-catalog-sync-demo.sh`
+- Wave 122: **Hadolint Dockerfile rule catalog sync** — config/rule sync, pull-mapped cache, Checkov Dockerfile enrichment + `samples/poc/wave122-hadolint-dockerfile-catalog-sync-demo.sh`
+- Wave 123: **Dockle CIS Docker image catalog sync** — benchmark/check sync, pull-mapped cache, BuiltinContainerEngine CIS-DI enrichment + `samples/poc/wave123-dockle-cis-docker-catalog-sync-demo.sh`
+- Wave 124: **Terrascan / tfsec IaC policy catalog sync** — pack/policy sync, pull-mapped cache, Checkov AWS/K8s enrichment + `samples/poc/wave124-terrascan-tfsec-catalog-sync-demo.sh`
+- Wave 125: **KICS query catalog sync** — pack/query sync, pull-mapped cache, Checkov IaC enrichment + `samples/poc/wave125-kics-query-catalog-sync-demo.sh`
+- Wave 126: **Kubescape framework catalog sync** — framework/control sync, pull-mapped cache, import/kube-bench/admission enrichment + `samples/poc/wave126-kubescape-framework-catalog-sync-demo.sh`
+- Wave 127: **EU CRA / NIS2 evidence pack lite** — product/obligation registry, heuristic evaluate, auditor evidence export, readiness score + `samples/poc/wave127-cra-nis2-evidence-pack-demo.sh`
+- Wave 128: **Air-gap catalog appliance + blind-spot scorecard** — offline catalog bundle sync/export, executive blind-spot drivers + `samples/poc/wave128-airgap-catalog-appliance-demo.sh`
+- Wave 130: **Firmware / supplier SBOM merge + evidence lite** — device+supplier SBOM seed/merge, CRA/VEX cues, portfolio bind + `samples/poc/wave130-firmware-supplier-sbom-demo.sh`
+- Wave 132: **MSSP multi-tenant evidence pack export lite** — per-customer evidence bundles, portfolio readiness, CRA/blind-spot/leadership cues + `samples/poc/wave132-mssp-evidence-pack-demo.sh`
+- Wave 154: **MSSP per-customer EU compliance scorecard lite** — per Wave 132 customer CRA/CVD/NIS2/DORA scorecard rows, generate/export, portfolio readiness + `samples/poc/wave154-mssp-eu-scorecard-demo.sh`
+- Wave 134: **DORA Register of Information (RoI) lite** — ICT third-party register, gap heuristics, auditor register export, readiness score + `samples/poc/wave134-dora-register-of-information-demo.sh`
+- Wave 136: **EUVD / EU-sovereign vuln feed catalog sync lite** — EUVD feeds/advisories, bind, pull-mapped into EUVD cache, CVE alias lookup + `samples/poc/wave136-euvd-catalog-sync-demo.sh`
+- Wave 138: **NIS2 Art.23 incident notification workflow lite** — incident registry with 24h/72h/30d SLA clocks, status transitions, optional CVD link, readiness score + `samples/poc/wave138-nis2-incident-notification-demo.sh`
+- Wave 139: **CRA public transparency endpoints lite** — anonymous support-period + disclosure-policy pages (Art.13/14), security.txt, admin sync/config + `samples/poc/wave139-cra-public-transparency-demo.sh`
+- Wave 140: **Continuous EU compliance detect lite** — env-driven EU readiness refresh + optional NIS2/CVD SLA evaluate + snapshot on a timer + `samples/poc/wave140-continuous-eu-compliance-demo.sh`
+- Wave 141: **CRA Annex VII technical documentation dossier lite** — manufacturer technical file sections (risk/SBOM/vuln-handling/support/conformity), generate/export/readiness + `samples/poc/wave141-cra-technical-dossier-demo.sh`
+- Wave 142: **EU compliance grade-drop alerts / digest lite** — compare Wave 135 snapshots, alert on grade/score drop, digest fan-out via notification channels + `samples/poc/wave142-eu-compliance-alerts-demo.sh`
+- Wave 143: **Public CRA product SBOM download lite** — anonymous CycloneDX/SPDX-ish SBOM JSON for ACTIVE products (Art.20), admin sync/publish + `samples/poc/wave143-cra-public-sbom-demo.sh`
+- Wave 144: **CVD reporter intake lite** — public form API to open CVD cases (CRA Art.14), reporter email hashed, admin intake list/accept + `samples/poc/wave144-cvd-reporter-intake-demo.sh`
+- Wave 145: **EU Compliance Control Center SPA** — leadership UI at `/eu-compliance` consolidating Waves 127–144 (readiness grade, modules, actions, SLA panels) + `samples/poc/wave145-eu-compliance-control-center-demo.sh`
+- Wave 155: **EU Compliance Control Center deepen** — extends `/eu-compliance` with Waves 146–150 operator actions (DoC, support watches, alert-capsule bridge, public dossier excerpts, NIS2 authority packs) + summary panels + `samples/poc/wave155-eu-compliance-control-center-deepen-demo.sh`
+- Wave 156: **Public CRA DoC + SBOM combined transparency index** — anonymous `GET /public/cra/index` + admin sync + `samples/poc/wave156-cra-public-transparency-index-demo.sh`
+- Wave 157: **Support-watch digest deepen** — Wave 34 schedule cue + continuous EU hook + `samples/poc/wave157-cra-support-watch-digest-deepen-demo.sh`
+- Wave 158: **EU readiness DOC + PUBLIC_TRANSPARENCY modules** — extends Wave 135 readiness composite + `samples/poc/wave158-eu-compliance-doc-transparency-module-demo.sh`
+- Wave 159: **NIS2 authority pack → evidence capsule bridge** — seal Wave 150 packs into Wave 137 capsules + `samples/poc/wave159-nis2-authority-capsule-bridge-demo.sh`
+- Wave 160: **EU Compliance Control Center deepen II** — extends `/eu-compliance` with Waves 151–159 actions/panels + `samples/poc/wave160-eu-compliance-control-center-deepen2-demo.sh`
+- Wave 161: **CRA product risk-class / CE marking cue catalog** — Flyway V133 + `/api/v1/compliance/cra/risk-classes` + `samples/poc/wave161-cra-risk-class-catalog-demo.sh`
+- Wave 162: **CVD reporter intake triage / abuse cues** — Flyway V134 + `/api/v1/compliance/cvd/intake/triage` + `samples/poc/wave162-cvd-intake-triage-demo.sh`
+- Wave 163: **DORA supervisory pack → evidence capsule bridge** — Flyway V135 + `/api/v1/compliance/dora/supervisory-capsules` + `samples/poc/wave163-dora-supervisory-capsule-bridge-demo.sh`
+- Wave 164: **Unified EU auditor sneakernet bundle** — Flyway V136 + `/api/v1/compliance/eu/bundles` + `samples/poc/wave164-eu-auditor-bundle-demo.sh`
+- Wave 165: **EU Compliance Control Center deepen III** — extends `/eu-compliance` with Waves 161–164 panels + `samples/poc/wave165-eu-compliance-control-center-deepen3-demo.sh`
+- Wave 166: **CRA public risk-class transparency lite** — Flyway V137, anonymous `GET /api/v1/public/cra/risk-classes` + `samples/poc/wave166-cra-public-risk-class-demo.sh`
+- Wave 167: **EU auditor bundle → evidence capsule seal bridge lite** — Flyway V138 + `samples/poc/wave167-eu-bundle-capsule-bridge-demo.sh`
+- Wave 168: **Continuous EU SLA operations board lite** — Flyway V139 + `samples/poc/wave168-eu-sla-operations-board-demo.sh`
+- Wave 169: **CSAF public advisory index deepen lite** — Flyway V140 + `samples/poc/wave169-csaf-public-advisory-index-demo.sh`
+- Wave 170: **EU Compliance Control Center deepen IV** — UI-only Waves 166–169 surfaces + `samples/poc/wave170-eu-compliance-control-center-deepen4-demo.sh`
+- Wave 171: **EU SLA board → alerts/digest bridge lite** — Flyway V141 + `samples/poc/wave171-eu-sla-board-alerts-demo.sh`
+- Wave 172: **CRA public manufacturer portal meta pack lite** — Flyway V142 + anonymous `GET /api/v1/public/cra/portal` + `samples/poc/wave172-cra-public-portal-meta-demo.sh`
+- Wave 173: **MSSP EU scorecard → evidence capsule seal bridge lite** — Flyway V143 + `samples/poc/wave173-mssp-eu-scorecard-capsule-bridge-demo.sh`
+- Wave 174: **EU readiness historical trend board lite** — Flyway V144 + `/api/v1/compliance/eu/trends` + `samples/poc/wave174-eu-readiness-trend-board-demo.sh`
+- Wave 175: **EU Compliance Control Center deepen V** — UI-only Waves 171–174 surfaces + `samples/poc/wave175-eu-compliance-control-center-deepen5-demo.sh`
+- Wave 181/182: **EU article traceability + evidence completeness** — Flyway V149, real SBOM/DoC/CVD/NIS2/DORA/capsule/portal presence scoring + `ARTICLE_TRACE` readiness module
+- Wave 183: **EU counsel-ready language pack** — `policies/eu-counsel/` + `/api/v1/compliance/eu/counsel-pack` (not legal advice) + `samples/poc/wave183-eu-counsel-pack-demo.sh`
+- Wave 184: **External QES handoff pack lite** — Flyway V150 + capsule + TSP checklist (not eIDAS) 
+- Wave 185: **EU Trust Control Center deepen** — UI + `samples/poc/wave185-eu-trust-control-center-demo.sh`
+- Wave 186: **Ed25519-signed air-gap bundles** — Flyway V151, real `Ed25519` sign/verify over a canonical manifest hash, tampered manifests rejected 400 + `samples/poc/wave186-airgap-signed-bundle-demo.sh`
+- Wave 187: **Air-gap catalog freshness SLA** — Flyway V151, `last_verified_at` + `maxAgeDays` → `FRESH`/`STALE`/`MISSING` at `GET /api/v1/integrations/airgap/freshness` + `samples/poc/wave187-airgap-freshness-demo.sh`
+- Wave 188: **Air-gap dark-site readiness** — live plan/validate checks (signing, catalogs, freshness, warehouse media) + runbook `docs/airgap-dark-site.md` + `samples/poc/wave188-airgap-dark-site-demo.sh`
+- Wave 189: **Signed bundle warehouse** — Flyway V152, `vulnscan.airgap.warehouse-dir` store/list/diff + signature-verified rollback (dry-run default) + `samples/poc/wave189-airgap-warehouse-demo.sh`
+- Wave 190: **Air-gap Control Center deepen** — Settings actions for signed export, freshness, dark-site validate, warehouse rollback + `samples/poc/wave190-airgap-control-center-deepen-demo.sh`
+- Wave 191: **EU golden path orchestrator** — Flyway V153, `/api/v1/compliance/eu/path` sequences six real steps (onboard → grade → close SLA/CVD → authority pack → seal capsule → publish) over the existing EU services, persisting each step result and a concrete `nextAction`
+- Wave 192: **EU Compliance journey UI** — `/eu-compliance` leads with grade + one **Next action** button; the Waves 146–190 deepen panels collapse below it
+- Wave 193: **EU week-ops digest** — `POST /api/v1/compliance/eu/path/weekly-digest` aggregates live SLA/trend/article/air-gap open counts and fans out `digest.eu-golden-path`
+- Wave 194: **EU evaluator brief** — `GET /api/v1/compliance/eu/path/evaluator-brief` merges declared honest gaps with the live path (evaluator narrative only — not an analyst rating)
+- Wave 195: **EU golden path contract + demo** — `EuGoldenPathApiTest` + `samples/poc/wave195-eu-golden-path-demo.sh`
+- Wave 176: **EU SLA board alert → evidence capsule seal bridge lite** — Flyway V145 + `samples/poc/wave176-eu-sla-board-alert-capsule-bridge-demo.sh`
+- Wave 177: **EU readiness trend → alert bridge lite** — Flyway V146 + `/api/v1/compliance/eu/trends/alerts` + `samples/poc/wave177-eu-trend-alerts-demo.sh`
+- Wave 178: **CRA public portal readiness trend cue lite** — Flyway V147 + trend fields merged into anonymous `GET /api/v1/public/cra/portal` + `samples/poc/wave178-cra-public-portal-trend-cue-demo.sh`
+- Wave 179: **EU auditor bundle SLA/trend enrichment deepen lite** — Flyway V148 + `samples/poc/wave179-eu-auditor-bundle-enrichment-demo.sh`
+- Wave 180: **EU Compliance Control Center deepen VI** — UI-only Waves 176–179 surfaces + `samples/poc/wave180-eu-compliance-control-center-deepen6-demo.sh`
+- Waves 181–185: **EU article trust** — Flyway V149–V150 article trace + counsel pack + QES handoff + trust UI
+- Waves 186–190: **Air-gap productization** — signed bundles, freshness SLAs, dark-site, warehouse + `docs/airgap-dark-site.md`
+- Waves 191–195: **EU golden path** — `/api/v1/compliance/eu/path` journey + week-ops digest + evaluator brief
+- Waves 196–200: **MSSP hard tenancy** — `TenantAccessGuard`, AES-GCM envelopes, `/mssp` portal + handoff
+- Waves 201–203: **Reference proof** — `samples/reference/*`, reference-export, `/eu-compliance/proof` + `docs/REFERENCE_DEPLOY.md`
+- Wave 150: **NIS2 competent-authority notification pack lite** — authority-facing notification evidence packs from Wave 138 incidents (early warning / notification / final report cues), sneakernet/email-attachment export + `samples/poc/wave150-nis2-authority-notification-pack-demo.sh`
+- Wave 152: **DORA RoI supervisory export pack deepen lite** — authority/supervisor-facing Register of Information export packs from Wave 134 RoI (CSV-ish JSON + gap summary + seal cue), sneakernet/email-attachment export + `samples/poc/wave152-dora-supervisory-export-demo.sh`
+- Wave 151: **Public CRA Declaration of Conformity (DoC) download lite** — anonymous signed DoC JSON for ACTIVE products, admin sync/publish + `samples/poc/wave151-cra-public-doc-demo.sh`
+- Wave 146: **CRA EU Declaration of Conformity (DoC) lite** — manufacturer DoC cues (identity, product, essential requirements, standards, signatory), sync/generate/sign/export/readiness + `samples/poc/wave146-cra-declaration-of-conformity-demo.sh`
+- Wave 147: **CRA support-period expiry watch lite** — watch ACTIVE product support end dates; OPEN watches when expired/≤90d/≤180d; evaluate/ack/digest + `samples/poc/wave147-cra-support-period-watch-demo.sh`
+- Wave 148: **EU grade-alert → evidence capsule seal bridge lite** — when Wave 142 alerts fire (or on demand), seal Wave 137 evidence capsule capturing grade-drop context for sneakernet audit + `samples/poc/wave148-eu-alert-capsule-bridge-demo.sh`
+- Wave 137: **Signed auditor evidence capsules lite** — Ed25519/HMAC seal EU/CRA/MSSP exports, verify, sneakernet export + `samples/poc/wave137-signed-evidence-capsule-demo.sh`
+- Wave 135: **Unified EU compliance readiness control plane lite** — composite CRA/CSAF/CVD/DORA/MSSP/blind-spot score, snapshots, auditor board-pack export + `samples/poc/wave135-eu-compliance-readiness-demo.sh`
+- Wave 133: **CRA coordinated vulnerability disclosure (CVD) workflow lite** — disclosure cases with 24h/72h SLA clocks, status transitions, optional CSAF link, readiness score + `samples/poc/wave133-cra-cvd-disclosure-demo.sh`
+- Wave 129: **Local-LLM fix assist (Ollama)** — VPC-local remediation suggest/apply via `/remediation/llm`, HEURISTIC/SEED fallback + `samples/poc/wave129-local-llm-fix-assist-demo.sh`
 - Compliance: CIS + PCI/SOC2 lite at `/api/v1/compliance/*`; continuous via `VULNSCAN_CONTINUOUS_CLOUD`
 - EDR console: CrowdStrike/Defender sync, incidents, IOCs, host vulns, policies, gated contain/lift/RTR (`/api/v1/edr/*`)
 - IAST/RASP: `vulnscan-iast-agent` (`-javaagent:...`) + `POST /api/v1/iast/events` + `IAST` scans
@@ -142,7 +258,7 @@ PoCs should install preferred tools (Trivy, Semgrep/osv-scanner, Gitleaks). Buil
 - On-prem SSO lab: Keycloak via `docker compose` + Dev Container (see `deploy/keycloak/`)
 - Repo discovery: filesystem, GitHub, GitLab, Bitbucket, Azure DevOps
 - In-cluster deploy: `deploy/k8s/` + `Dockerfile`
-- Team dashboard SPA at `/` (Overview, Scans, Findings, Repos, Team, Apps, Portfolio, EDR, Inventory, Issues, Access, Posture, ASM, Advanced, Detect, Risk & SLA, Compliance, IAST, Schedules, Audit, Settings)
+- Team dashboard SPA at `/` (Overview, Scans, Findings, Repos, Team, Apps, Portfolio, EDR, Inventory, Issues, Access, Posture, ASM, Advanced, Detect, Risk & SLA, Compliance, EU Compliance, IAST, Schedules, Audit, Settings)
 - Finding SLA + playbooks + CI gate: `/api/v1/cnapp/sla`, `/cnapp/playbooks`, `/scans/{id}/gate`
 - `mvn verify` runs unit + service + API integration tests (Java 17)
 
@@ -288,6 +404,7 @@ export VULNSCAN_EDR_ACTIONS=false
 # Continuous pipelines (optional)
 export VULNSCAN_CONTINUOUS_CLOUD='aws:us-east-1'   # inventory + agentless/DSPM/CIEM/…
 export VULNSCAN_CONTINUOUS_EDR='auto'              # deep EDR sync on a timer (actions still gated)
+export VULNSCAN_CONTINUOUS_EU=true                 # EU readiness + NIS2/CVD SLA refresh on a timer
 # Soft tenancy: stamp/filter scans with X-Tenant-Id (members required for SSO users; API key may assume)
 # Billing webhook: required in prod if Stripe checkout is enabled — handleWebhook fails closed
 # (throws, refuses to process) when this is unset under the prod profile, so an unsigned payload

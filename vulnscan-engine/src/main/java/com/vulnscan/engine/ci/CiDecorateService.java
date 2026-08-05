@@ -7,9 +7,11 @@ import com.vulnscan.core.entity.ScanJobEntity;
 import com.vulnscan.core.repository.FindingRepository;
 import com.vulnscan.core.repository.ScanJobRepository;
 import com.vulnscan.engine.audit.AuditService;
+import com.vulnscan.engine.compliance.EuEvidenceGapGateService;
 import com.vulnscan.engine.policy.OpaGateService;
 import com.vulnscan.engine.policy.QualityGateEvaluator;
 import com.vulnscan.engine.policy.QualityGatePolicyLoader;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
@@ -37,6 +39,7 @@ public class CiDecorateService {
     private final QualityGateEvaluator qualityGateEvaluator;
     private final QualityGatePolicyLoader qualityGatePolicyLoader;
     private final OpaGateService opaGateService;
+    private final ObjectProvider<EuEvidenceGapGateService> euEvidenceGapGateProvider;
     private final AuditService auditService;
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
@@ -46,12 +49,14 @@ public class CiDecorateService {
                              QualityGateEvaluator qualityGateEvaluator,
                              QualityGatePolicyLoader qualityGatePolicyLoader,
                              OpaGateService opaGateService,
+                             ObjectProvider<EuEvidenceGapGateService> euEvidenceGapGateProvider,
                              AuditService auditService) {
         this.scanJobRepository = scanJobRepository;
         this.findingRepository = findingRepository;
         this.qualityGateEvaluator = qualityGateEvaluator;
         this.qualityGatePolicyLoader = qualityGatePolicyLoader;
         this.opaGateService = opaGateService;
+        this.euEvidenceGapGateProvider = euEvidenceGapGateProvider;
         this.auditService = auditService;
     }
 
@@ -65,13 +70,33 @@ public class CiDecorateService {
                 ? "github" : String.valueOf(body.get("provider")).trim().toLowerCase(Locale.ROOT);
         String policy = body == null || body.get("policy") == null ? "release" : String.valueOf(body.get("policy"));
         boolean useOpa = body != null && Boolean.parseBoolean(String.valueOf(body.getOrDefault("opa", "true")));
+        boolean euEvidenceGate = body != null
+                && Boolean.parseBoolean(String.valueOf(body.getOrDefault("euEvidenceGate", "false")));
 
         var loaded = qualityGatePolicyLoader.loadByName(policy);
         var gate = qualityGateEvaluator.evaluate(findings, loaded.options());
         Map<String, Object> opa = useOpa ? opaGateService.evaluate(findings, policy) : Map.of("passed", true);
         boolean passed = gate.passed() && Boolean.TRUE.equals(opa.get("passed"));
 
+        Map<String, Object> euGate = Map.of();
+        if (euEvidenceGate) {
+            EuEvidenceGapGateService gapGate = euEvidenceGapGateProvider.getIfAvailable();
+            if (gapGate != null) {
+                euGate = gapGate.evaluate(Map.of("dryRun", true, "maxGaps",
+                        body.get("maxGaps") == null ? 0 : body.get("maxGaps"),
+                        "failOn", body.get("failOn") == null ? List.of("CRA", "NIS2") : body.get("failOn")),
+                        job.getTenantId(), actor);
+                if (!Boolean.TRUE.equals(euGate.get("passed"))) {
+                    passed = false;
+                }
+            }
+        }
+
         String summary = buildSummary(job, findings, passed, gate.violations(), opa);
+        if (euEvidenceGate && !euGate.isEmpty()) {
+            summary = summary + "\nCRA/NIS2 evidence gaps: " + euGate.getOrDefault("gapCount", 0)
+                    + " (passed=" + euGate.get("passed") + ")";
+        }
         Map<String, Object> plan = new LinkedHashMap<>();
         plan.put("scanId", scanId.toString());
         plan.put("provider", provider);
@@ -80,6 +105,7 @@ public class CiDecorateService {
         plan.put("summary", summary);
         plan.put("gateViolations", gate.violations());
         plan.put("opaViolations", opa.getOrDefault("violations", List.of()));
+        if (!euGate.isEmpty()) plan.put("euEvidenceGate", euGate);
         plan.put("findingCount", findings.size());
         plan.put("critical", findings.stream().filter(f -> f.getSeverity() == Severity.CRITICAL).count());
         plan.put("high", findings.stream().filter(f -> f.getSeverity() == Severity.HIGH).count());

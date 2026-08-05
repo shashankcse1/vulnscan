@@ -6,6 +6,8 @@ import com.vulnscan.core.repository.CloudAssetEdgeRepository;
 import com.vulnscan.core.repository.CloudAssetRepository;
 import com.vulnscan.core.tenant.TenantScope;
 import com.vulnscan.engine.ciem.CiemEntitlementService;
+import com.vulnscan.engine.external.KyvernoCatalogSyncService;
+import com.vulnscan.engine.external.KubescapeCatalogSyncService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayDeque;
@@ -18,8 +20,6 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Identity + workload advanced pack: privilege escalation, cross-account trusts,
@@ -28,18 +28,22 @@ import java.util.regex.Pattern;
 @Service
 public class IdentityWorkloadService {
 
-    private static final Pattern LAST_USED = Pattern.compile("\"lastUsed\"\\s*:\\s*\"([^\"]+)\"");
-
     private final CloudAssetRepository assetRepository;
     private final CloudAssetEdgeRepository edgeRepository;
     private final CiemEntitlementService ciemEntitlementService;
+    private final KyvernoCatalogSyncService kyvernoCatalogSync;
+    private final KubescapeCatalogSyncService kubescapeCatalogSync;
 
     public IdentityWorkloadService(CloudAssetRepository assetRepository,
                                    CloudAssetEdgeRepository edgeRepository,
-                                   CiemEntitlementService ciemEntitlementService) {
+                                   CiemEntitlementService ciemEntitlementService,
+                                   KyvernoCatalogSyncService kyvernoCatalogSync,
+                                   KubescapeCatalogSyncService kubescapeCatalogSync) {
         this.assetRepository = assetRepository;
         this.edgeRepository = edgeRepository;
         this.ciemEntitlementService = ciemEntitlementService;
+        this.kyvernoCatalogSync = kyvernoCatalogSync;
+        this.kubescapeCatalogSync = kubescapeCatalogSync;
     }
 
     /** 11) Privilege escalation paths (assumes → admin-of chains). */
@@ -148,12 +152,13 @@ public class IdentityWorkloadService {
             referenced.add(e.getToAssetId());
         }
         for (CloudAssetEntity a : ciemEntitlementService.listIdentityAssets(tenantId)) {
-            boolean nhi = isNhi(a.getAssetType());
+            boolean nhi = isNhi(a.getAssetType()) || NhiClassifier.isAgentic(a);
             boolean unused = isUnused(a);
             boolean noEdges = !referenced.contains(a.getId());
             if (!(nhi && (unused || noEdges))) continue;
             orphaned++;
             if (rows.size() >= cap) continue;
+            List<String> owners = NhiClassifier.owners(a);
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("assetId", a.getId().toString());
             row.put("name", a.getName());
@@ -161,8 +166,13 @@ public class IdentityWorkloadService {
             row.put("provider", a.getProvider());
             row.put("unused", unused);
             row.put("noGraphEdges", noEdges);
+            row.put("ownerless", owners.isEmpty());
+            row.put("owners", owners);
+            row.put("lifecycle", NhiClassifier.lifecycleStatus(a, !noEdges));
+            row.put("agentic", NhiClassifier.isAgentic(a));
             row.put("severity", unused && noEdges ? "HIGH" : "MEDIUM");
             row.put("recommendation", "Review and delete/disable unused non-human identity");
+            row.put("recommendations", NhiClassifier.recommendations(a, !noEdges, false));
             rows.add(row);
         }
         Map<String, Object> out = new LinkedHashMap<>();
@@ -247,6 +257,9 @@ public class IdentityWorkloadService {
             row.put("missingNetworkPolicy", !hasNetPol);
             row.put("missingAdmission", !hasAdmission);
             row.put("severity", (!hasNetPol && !hasAdmission) ? "HIGH" : "MEDIUM");
+            if (!hasAdmission) {
+                row.put("suggestedPolicies", suggestAdmissionPolicies(3));
+            }
             rows.add(row);
         }
         Map<String, Object> out = new LinkedHashMap<>();
@@ -255,8 +268,79 @@ public class IdentityWorkloadService {
         out.put("missingAdmission", missingAdmission);
         out.put("items", rows);
         out.put("count", rows.size());
+        out.put("catalogHints", mergeCatalogHints(
+                suggestAdmissionPolicies(3),
+                suggestKubescapeControls(3)));
         out.put("tenantId", tid(tenantId));
-        out.put("cue", "K8s NetworkPolicy / admission-controller gap heuristics");
+        out.put("cue", "K8s NetworkPolicy / admission-controller gap heuristics"
+                + " + Kyverno/Gatekeeper + Kubescape catalog hints (Wave 121/126)");
+        return out;
+    }
+
+    /** Wave 121 — advisory Kyverno/Gatekeeper policy names from local catalog cache. */
+    private List<Map<String, Object>> suggestAdmissionPolicies(int limit) {
+        List<Map<String, Object>> hints = new ArrayList<>();
+        if (kyvernoCatalogSync == null) return hints;
+        try {
+            for (String name : List.of(
+                    "disallow-privilege-escalation",
+                    "require-run-as-nonroot",
+                    "disallow-latest-tag",
+                    "k8srequiredlabels",
+                    "k8spsphostfilesystem")) {
+                if (hints.size() >= limit) break;
+                Map<String, Object> lookup = kyvernoCatalogSync.lookup(name, null);
+                if (!Boolean.TRUE.equals(lookup.get("found"))) continue;
+                Object items = lookup.get("items");
+                if (!(items instanceof List<?> list) || list.isEmpty()
+                        || !(list.get(0) instanceof Map<?, ?> row)) {
+                    continue;
+                }
+                Map<String, Object> h = new LinkedHashMap<>();
+                h.put("policyName", row.get("policyName"));
+                h.put("kind", row.get("kind"));
+                h.put("severity", row.get("severity"));
+                h.put("title", row.get("title"));
+                hints.add(h);
+            }
+        } catch (Exception ignored) {
+        }
+        return hints;
+    }
+
+    /** Wave 126 — advisory Kubescape control ids from local catalog cache. */
+    private List<Map<String, Object>> suggestKubescapeControls(int limit) {
+        List<Map<String, Object>> hints = new ArrayList<>();
+        if (kubescapeCatalogSync == null) return hints;
+        try {
+            for (String controlId : List.of("C-0001", "C-0017", "C-0034", "C-0041", "C-0050")) {
+                if (hints.size() >= limit) break;
+                Map<String, Object> lookup = kubescapeCatalogSync.lookup(controlId, null);
+                if (!Boolean.TRUE.equals(lookup.get("found"))) continue;
+                Object items = lookup.get("items");
+                if (!(items instanceof List<?> list) || list.isEmpty()
+                        || !(list.get(0) instanceof Map<?, ?> row)) {
+                    continue;
+                }
+                Map<String, Object> h = new LinkedHashMap<>();
+                h.put("controlId", row.get("controlId"));
+                h.put("category", row.get("category"));
+                h.put("severity", row.get("severity"));
+                h.put("title", row.get("title"));
+                hints.add(h);
+            }
+        } catch (Exception ignored) {
+        }
+        return hints;
+    }
+
+    private static List<Map<String, Object>> mergeCatalogHints(List<Map<String, Object>> a,
+                                                               List<Map<String, Object>> b) {
+        List<Map<String, Object>> out = new ArrayList<>(a);
+        for (Map<String, Object> row : b) {
+            if (out.size() >= 5) break;
+            out.add(row);
+        }
         return out;
     }
 
@@ -272,19 +356,11 @@ public class IdentityWorkloadService {
     }
 
     private static boolean isNhi(String type) {
-        if (type == null) return false;
-        String t = type.toLowerCase(Locale.ROOT);
-        return t.contains("service-account") || t.contains("iam-role") || t.contains("managed-identity")
-                || t.contains("access-key") || t.contains("irsa");
+        return NhiClassifier.isNhiType(type);
     }
 
     private static boolean isUnused(CloudAssetEntity a) {
-        String meta = a.getMetadataJson() == null ? "" : a.getMetadataJson();
-        if (meta.toLowerCase(Locale.ROOT).contains("\"unused\":true")) return true;
-        Matcher m = LAST_USED.matcher(meta);
-        if (!m.find()) return false;
-        String v = m.group(1).toLowerCase(Locale.ROOT);
-        return v.contains("never") || v.contains("null") || v.equals("n/a");
+        return NhiClassifier.isUnused(a);
     }
 
     private static boolean isWorkload(String type) {

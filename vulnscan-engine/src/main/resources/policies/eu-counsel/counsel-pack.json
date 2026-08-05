@@ -1,0 +1,17 @@
+{
+  "format": "EU_COUNSEL_PACK_MANIFEST",
+  "version": "v1",
+  "wave": 183,
+  "disclaimer": "not legal advice",
+  "articles": [
+    { "code": "CRA-Art10", "framework": "CRA", "file": "articles/cra-art10.md" },
+    { "code": "CRA-Art11", "framework": "CRA", "file": "articles/cra-art11.md" },
+    { "code": "CRA-Art13", "framework": "CRA", "file": "articles/cra-art13.md" },
+    { "code": "CRA-Art14", "framework": "CRA", "file": "articles/cra-art14.md" },
+    { "code": "CRA-Art20", "framework": "CRA", "file": "articles/cra-art20.md" },
+    { "code": "NIS2-Art21", "framework": "NIS2", "file": "articles/nis2-art21.md" },
+    { "code": "NIS2-Art23", "framework": "NIS2", "file": "articles/nis2-art23.md" },
+    { "code": "DORA-Art5", "framework": "DORA", "file": "articles/dora-art5.md" },
+    { "code": "DORA-Art28", "framework": "DORA", "file": "articles/dora-art28.md" }
+  ]
+}

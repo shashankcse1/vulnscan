@@ -23,6 +23,9 @@ public class RegistryProjectImageEntity {
     @Column(length = 255)
     private String digest;
     private Instant lastSeenAt = Instant.now();
+    /** Wave 85 — Harbor immutable tag cue (control plane). */
+    @Column(nullable = false)
+    private boolean immutable = false;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -36,4 +39,6 @@ public class RegistryProjectImageEntity {
     public void setDigest(String digest) { this.digest = digest; }
     public Instant getLastSeenAt() { return lastSeenAt; }
     public void setLastSeenAt(Instant lastSeenAt) { this.lastSeenAt = lastSeenAt; }
+    public boolean isImmutable() { return immutable; }
+    public void setImmutable(boolean immutable) { this.immutable = immutable; }
 }

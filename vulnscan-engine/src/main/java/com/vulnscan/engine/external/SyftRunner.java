@@ -27,14 +27,26 @@ public class SyftRunner {
     }
 
     public Optional<String> generateCycloneDx(Path root) {
+        return generateCycloneDx(root, null);
+    }
+
+    /** Wave 112 — optional {@code sourceName} maps to Syft {@code --source-name}. */
+    public Optional<String> generateCycloneDx(Path root, String sourceName) {
         if (!available() || root == null || !Files.exists(root)) return Optional.empty();
         String tool = properties.getTools().getSyftPath();
         String target = Files.isDirectory(root)
                 ? "dir:" + root.toAbsolutePath()
                 : root.toAbsolutePath().toString();
-        ProcessRunner.ProcessOutcome out = processRunner.run(List.of(
-                tool, target, "-o", "cyclonedx-json"
-        ), 240);
+        java.util.ArrayList<String> cmd = new java.util.ArrayList<>();
+        cmd.add(tool);
+        cmd.add(target);
+        cmd.add("-o");
+        cmd.add("cyclonedx-json");
+        if (sourceName != null && !sourceName.isBlank()) {
+            cmd.add("--source-name");
+            cmd.add(sourceName.trim());
+        }
+        ProcessRunner.ProcessOutcome out = processRunner.run(cmd, 240);
         if (out.stdout() == null || out.stdout().isBlank()) return Optional.empty();
         String bom = out.stdout().trim();
         if (!(bom.startsWith("{") || bom.startsWith("["))) return Optional.empty();

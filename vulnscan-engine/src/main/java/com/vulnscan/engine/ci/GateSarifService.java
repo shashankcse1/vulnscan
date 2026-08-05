@@ -12,6 +12,7 @@ import com.vulnscan.engine.policy.QualityGateEvaluator;
 import com.vulnscan.engine.policy.QualityGatePolicyLoader;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -122,6 +123,10 @@ public class GateSarifService {
                 p.put("gatePolicy", policy);
                 p.put("gatePassed", passed);
                 if (f.getFingerprint() != null) p.put("fingerprint", f.getFingerprint());
+                ArrayNode euTags = p.putArray("euArticleTags");
+                for (String tag : euArticleTagsFor(f)) {
+                    euTags.add(tag);
+                }
                 annotated++;
             }
 
@@ -131,11 +136,38 @@ public class GateSarifService {
             out.put("passed", passed);
             out.put("annotatedFindings", annotated);
             out.put("sarif", mapper.readValue(mapper.writeValueAsString(root), Map.class));
-            out.put("cue", "Gate SARIF with policy annotations — upload to Code Scanning / CI artifacts");
+            out.put("wave", 310);
+            out.put("cue", "Gate SARIF with policy + EU article annotations — upload to Code Scanning / CI artifacts");
             return out;
         } catch (Exception e) {
             throw new IllegalStateException("Failed to build gate SARIF: " + e.getMessage(), e);
         }
+    }
+
+    /** Wave 310 — heuristic CRA/NIS2/DORA tags for gate SARIF properties (parity with SARIF merge board). */
+    static List<String> euArticleTagsFor(FindingEntity f) {
+        java.util.LinkedHashSet<String> tags = new java.util.LinkedHashSet<>();
+        String hay = ((f.getCveId() == null ? "" : f.getCveId()) + " "
+                + (f.getTitle() == null ? "" : f.getTitle()) + " "
+                + (f.getLocation() == null ? "" : f.getLocation()) + " "
+                + (f.getCategory() == null ? "" : f.getCategory().name())).toLowerCase(Locale.ROOT);
+        if (f.getCveId() != null || hay.contains("cve") || hay.contains("sca") || hay.contains("vuln")) {
+            tags.add("CRA-Art20");
+        }
+        if (hay.contains("secret") || hay.contains("aws-key") || hay.contains("gitleaks") || hay.contains("credential")) {
+            tags.add("CRA-Art13");
+            tags.add("NIS2-Art21");
+        }
+        if (hay.contains("iac") || hay.contains(".tf") || hay.contains("misconfig") || hay.contains("ckv_")) {
+            tags.add("CRA-Art13");
+        }
+        if (hay.contains("k8s") || hay.contains("rbac") || hay.contains("pod")) {
+            tags.add("NIS2-Art21");
+        }
+        if (tags.isEmpty()) {
+            tags.add("CRA-Art20");
+        }
+        return new ArrayList<>(tags);
     }
 
     private static String mapLevel(String severity) {

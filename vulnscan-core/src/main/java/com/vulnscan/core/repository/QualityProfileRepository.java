@@ -11,5 +11,7 @@ public interface QualityProfileRepository extends JpaRepository<QualityProfileEn
     List<QualityProfileEntity> findByTenantIdOrTenantIdIsNullOrderByLanguageAscNameAsc(UUID tenantId);
     List<QualityProfileEntity> findByLanguageIgnoreCaseAndEnabledTrueOrderByNameAsc(String language);
     Optional<QualityProfileEntity> findByBundledTrueAndLanguageIgnoreCaseAndNameIgnoreCase(String language, String name);
+    Optional<QualityProfileEntity> findByExternalId(String externalId);
+    Optional<QualityProfileEntity> findByTenantIdAndExternalId(UUID tenantId, String externalId);
     long countByBundledTrue();
 }

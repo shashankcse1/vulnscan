@@ -31,6 +31,12 @@ public class QualityProfileEntity {
     private Instant updatedAt;
     @Column(length = 255)
     private String createdBy;
+    /** Wave 88 — Sonar remote quality profile key when pulled. */
+    @Column(length = 128)
+    private String externalId;
+    /** Wave 88 — MANUAL | BUNDLED | SONAR | SEED */
+    @Column(length = 32)
+    private String source;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -54,4 +60,8 @@ public class QualityProfileEntity {
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
     public String getCreatedBy() { return createdBy; }
     public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
+    public String getExternalId() { return externalId; }
+    public void setExternalId(String externalId) { this.externalId = externalId; }
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
 }

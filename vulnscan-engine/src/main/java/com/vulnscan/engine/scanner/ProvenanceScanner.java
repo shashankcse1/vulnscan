@@ -45,8 +45,38 @@ public class ProvenanceScanner implements VulnerabilityScanner {
         String cosign = properties.getTools().getCosignPath();
 
         if (processRunner.commandExists(cosign)) {
-            ProcessRunner.ProcessOutcome out = processRunner.run(
-                    List.of(cosign, "verify", "--output", "text", image), 90);
+            List<String> verifyCmd = new ArrayList<>();
+            verifyCmd.add(cosign);
+            verifyCmd.add("verify");
+            verifyCmd.add("--output");
+            verifyCmd.add("text");
+            // Wave 115 — honor catalog-synced trust cues
+            String keyPath = request.option("cosignKey", null);
+            if (keyPath == null || keyPath.isBlank()) {
+                keyPath = request.option("key", null);
+            }
+            if (keyPath != null && !keyPath.isBlank()) {
+                verifyCmd.add("--key");
+                verifyCmd.add(keyPath.trim());
+            }
+            String identity = request.option("cosignIdentity", null);
+            if (identity == null || identity.isBlank()) {
+                identity = request.option("certificateIdentity", null);
+            }
+            if (identity != null && !identity.isBlank()) {
+                verifyCmd.add("--certificate-identity");
+                verifyCmd.add(identity.trim());
+            }
+            String issuer = request.option("cosignIssuer", null);
+            if (issuer == null || issuer.isBlank()) {
+                issuer = request.option("certificateOidcIssuer", null);
+            }
+            if (issuer != null && !issuer.isBlank()) {
+                verifyCmd.add("--certificate-oidc-issuer");
+                verifyCmd.add(issuer.trim());
+            }
+            verifyCmd.add(image);
+            ProcessRunner.ProcessOutcome out = processRunner.run(verifyCmd, 90);
             if (out.success()) {
                 findings.add(new FindingDraft()
                         .setTitle("Image signature verified")

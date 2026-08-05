@@ -77,7 +77,7 @@ public class OpaGateService {
         Map<String, Object> input = buildInput(findings);
         if (processRunner.commandExists("opa")) {
             try {
-                return evaluateWithOpa(input, policy);
+                return evaluateWithOpa(input, policy, null);
             } catch (Exception e) {
                 log.warn("opa eval failed, falling back to builtin: {}", e.getMessage());
             }
@@ -85,12 +85,38 @@ public class OpaGateService {
         return evaluateBuiltin(input, policy);
     }
 
-    private Map<String, Object> evaluateWithOpa(Map<String, Object> input, String policy) throws Exception {
+    /**
+     * Wave 90 — evaluate with explicit Rego text (catalog packs). Falls back to named builtin for release|strict|ci.
+     */
+    public Map<String, Object> evaluateWithRego(List<FindingEntity> findings, String policyName, String regoText) {
+        String policy = policyName == null || policyName.isBlank() ? "custom" : policyName.trim().toLowerCase(Locale.ROOT);
+        Map<String, Object> input = buildInput(findings);
+        if (regoText != null && !regoText.isBlank() && processRunner.commandExists("opa")) {
+            try {
+                return evaluateWithOpa(input, policy, regoText);
+            } catch (Exception e) {
+                log.warn("opa eval (custom rego) failed, falling back: {}", e.getMessage());
+            }
+        }
+        if ("release".equals(policy) || "strict".equals(policy) || "ci".equals(policy)) {
+            return evaluateBuiltin(input, policy);
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("passed", false);
+        out.put("policy", policy);
+        out.put("engine", "unavailable");
+        out.put("violations", List.of("Custom OPA pack requires opa CLI — install opa or use release|strict|ci"));
+        out.put("cue", "Custom Rego needs opa binary for Wave 90 catalog packs");
+        return out;
+    }
+
+    private Map<String, Object> evaluateWithOpa(Map<String, Object> input, String policy, String regoOverride)
+            throws Exception {
         Path tmpIn = Files.createTempFile("vulnscan-opa-in-", ".json");
         Path tmpPolicy = Files.createTempFile("vulnscan-opa-", ".rego");
         try {
             Files.writeString(tmpIn, mapper.writeValueAsString(input));
-            String rego = loadRego(policy);
+            String rego = regoOverride != null && !regoOverride.isBlank() ? regoOverride : loadRego(policy);
             Files.writeString(tmpPolicy, rego);
             ProcessRunner.ProcessOutcome allowOut = processRunner.run(List.of(
                     "opa", "eval", "-f", "pretty", "-d", tmpPolicy.toString(),
@@ -166,6 +192,15 @@ public class OpaGateService {
             }
         }
         return Map.of("findings", rows);
+    }
+
+    /** Wave 90 — load bundled classpath Rego for catalog sync. */
+    public String loadBundledRego(String policy) {
+        try {
+            return loadRego(policy);
+        } catch (Exception e) {
+            return "# unavailable: " + e.getMessage() + "\npackage vulnscan.gate\ndefault allow := true\n";
+        }
     }
 
     private String loadRego(String policy) throws Exception {

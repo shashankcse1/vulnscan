@@ -1,0 +1,13 @@
+{
+  "role": "manufacturer",
+  "minGrade": "C",
+  "minScorePercent": 70,
+  "maxArticleGaps": 3,
+  "airGapFreshness": "GREEN",
+  "minPathCompletionPercent": 100,
+  "msspIsolationPass": true,
+  "minBindingsHashed": 1,
+  "requireAcceptanceFresh": true,
+  "maxAcceptanceAgeHours": 168,
+  "requireAirGapReceipt": true
+}

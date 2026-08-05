@@ -14,17 +14,24 @@ import { BarList } from '../components/BarList'
  */
 export function AsmPage() {
   const [histDays, setHistDays] = useState(90)
+  const [warehouseMsg, setWarehouseMsg] = useState('')
   const ranked = useAsync(() => CnappApi.asmRanked(25), [])
   const taxonomy = useAsync(() => CnappApi.asmPortTaxonomy(), [])
   const feed = useAsync(() => CnappApi.asmExposureFeed(14, 40), [])
   const history = useAsync(() => CnappApi.asmHistory(histDays, 40), [histDays])
   const timeline = useAsync(() => CnappApi.asmTimeline(histDays), [histDays])
+  const warehouse = useAsync(() => CnappApi.asmWarehouseSummary(), [])
+  const whAssets = useAsync(() => CnappApi.asmWarehouseAssets({ limit: 25 }), [])
+  const whRollups = useAsync(() => CnappApi.asmWarehouseRollups({ by: 'provider', days: histDays }), [histDays])
 
   const r = ranked.data || {}
   const t = taxonomy.data || {}
   const f = feed.data || {}
   const h = history.data || {}
   const tl = timeline.data || {}
+  const wh = warehouse.data || {}
+  const whItems = whAssets.data?.items || []
+  const rollupItems = whRollups.data?.items || []
 
   const surfaces = r.surfaces || []
   const events = f.events || []
@@ -36,13 +43,16 @@ export function AsmPage() {
     feed.reload()
     history.reload()
     timeline.reload()
+    warehouse.reload()
+    whAssets.reload()
+    whRollups.reload()
   }
 
   return (
     <>
       <PageHeader
         title="Attack surface"
-        subtitle="ASM ranking + history deltas + timeline — inventory cues, not a commercial crawler"
+        subtitle="ASM ranking + warehouse catalog + timeline — inventory cues, not a commercial crawler"
         actions={
           <>
             <label className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -65,24 +75,98 @@ export function AsmPage() {
             }}>
               Snapshot
             </button>
+            <button
+              className="btn"
+              type="button"
+              onClick={async () => {
+                try {
+                  const sync = await CnappApi.asmWarehouseSync({ forceSeed: true, dryRun: false })
+                  const exp = await CnappApi.asmWarehouseExport({ format: 'csv', limit: 20 })
+                  setWarehouseMsg(
+                    `Warehouse sync mode=${sync.mode} upserted=${sync.upserted ?? 0}` +
+                      ` · export rows=${exp.count ?? 0}`,
+                  )
+                  reloadAll()
+                } catch (e) {
+                  setWarehouseMsg(String(e.message || e))
+                }
+              }}
+            >
+              Warehouse sync
+            </button>
+            <button
+              className="btn"
+              type="button"
+              onClick={async () => {
+                try {
+                  const pol = await CnappApi.asmWarehouseRetentionPut({
+                    retentionDays: 180,
+                    enabled: true,
+                  })
+                  const run = await CnappApi.asmWarehouseRetentionExecute({ dryRun: true })
+                  setWarehouseMsg(
+                    `Retention ${pol.retentionDays}d · dry-run wouldDelete=${run.wouldDelete ?? 0}`,
+                  )
+                  warehouse.reload()
+                } catch (e) {
+                  setWarehouseMsg(String(e.message || e))
+                }
+              }}
+            >
+              Retention
+            </button>
             <button className="btn" type="button" onClick={reloadAll}>
               Refresh
             </button>
           </>
         }
       />
-      <ErrorBanner error={ranked.error || taxonomy.error || feed.error || history.error || timeline.error} />
+      <ErrorBanner error={ranked.error || taxonomy.error || feed.error || history.error || timeline.error || warehouse.error} />
+      {warehouseMsg ? <p className="muted">{warehouseMsg}</p> : null}
       <MetricRow
         items={[
           { label: 'Internet-facing', value: r.internetFacing ?? '—' },
           { label: 'High-risk', value: r.highRisk ?? '—', tone: 'crit' },
-          { label: 'Admin remote', value: t.adminRemoteListeners ?? '—', tone: 'high' },
+          { label: 'Warehouse', value: wh.assets ?? '—', tone: 'high' },
+          { label: 'WH public', value: wh.public ?? '—' },
           { label: 'Appeared', value: h.appearedCount ?? 0, tone: 'high' },
           { label: 'Disappeared', value: h.disappearedCount ?? 0 },
           { label: 'Port changed', value: h.changedCount ?? 0, tone: 'high' },
           { label: 'Batches', value: tl.batchCount ?? (h.batches || []).length },
         ]}
       />
+
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Warehouse catalog (Wave 89)</h2>
+          <p>{wh.cue || 'Latest exposure per asset — rollups/export/retention; not commercial ASM SaaS'}</p>
+        </div>
+        <p className="muted">
+          Retention {wh.retentionDays ?? '—'}d · public={wh.public ?? 0} high-risk={wh.highRiskPublic ?? 0}
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+          <div>
+            <h3 className="muted">Rollups by provider</h3>
+            <BarList
+              data={Object.fromEntries((rollupItems || []).map((x) => [x.key, x.public ?? x.assets ?? 0]))}
+              empty="Sync warehouse to build rollups"
+            />
+          </div>
+          <div>
+            <h3 className="muted">Catalog sample</h3>
+            <DataTable
+              rows={whItems.slice(0, 8)}
+              empty="Sync warehouse catalog (forceSeed lab or derive from snapshots)"
+              columns={[
+                { key: 'name', label: 'Asset', render: (row) => <span className="mono">{row.name || '—'}</span> },
+                { key: 'provider', label: 'Provider' },
+                { key: 'riskScore', label: 'Score', render: (row) => <span className="mono">{row.riskScore ?? '—'}</span> },
+                { key: 'public', label: 'Public', render: (row) => (row.public ? 'yes' : 'no') },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="panel">
         <div className="panel-head">

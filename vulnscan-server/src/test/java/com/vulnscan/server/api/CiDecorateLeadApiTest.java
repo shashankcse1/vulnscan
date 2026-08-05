@@ -81,7 +81,11 @@ class CiDecorateLeadApiTest {
                         .header("X-API-Key", "test-key"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.sarif.version").value("2.1.0"))
-                .andExpect(jsonPath("$.annotatedFindings").value(greaterThanOrEqualTo(1)));
+                .andExpect(jsonPath("$.annotatedFindings").value(greaterThanOrEqualTo(1)))
+                .andExpect(jsonPath("$.wave").value(310))
+                .andExpect(jsonPath("$.sarif.runs[0].results[1].properties.euArticleTags").isArray())
+                .andExpect(jsonPath("$.sarif.runs[0].results[1].properties.euArticleTags.length()")
+                        .value(greaterThanOrEqualTo(1)));
 
         mvc.perform(post("/api/v1/scans/" + job.getId() + "/ci/decorate")
                         .header("X-API-Key", "test-key")

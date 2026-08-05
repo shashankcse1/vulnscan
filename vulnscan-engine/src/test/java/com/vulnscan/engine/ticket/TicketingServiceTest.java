@@ -27,6 +27,7 @@ class TicketingServiceTest {
     @Mock FindingRepository findingRepository;
     @Mock AuditService auditService;
     @Mock JiraFieldMapService jiraFieldMapService;
+    @Mock ServiceNowFieldCatalogService serviceNowFieldCatalogService;
 
     @Test
     void localTicketRecordsReferenceOnFinding() {
@@ -39,7 +40,8 @@ class TicketingServiceTest {
         when(findingRepository.findById(id)).thenReturn(Optional.of(f));
         when(findingRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
-        TicketingService svc = new TicketingService(findingRepository, auditService, jiraFieldMapService);
+        TicketingService svc = new TicketingService(findingRepository, auditService,
+                jiraFieldMapService, serviceNowFieldCatalogService);
         Map<String, Object> result = svc.createTicket(id, "local", null);
         assertEquals("local", result.get("mode"));
         assertTrue(String.valueOf(result.get("ticketKey")).startsWith("VS-"));
@@ -50,7 +52,8 @@ class TicketingServiceTest {
 
     @Test
     void addCommentLocalRecords() {
-        TicketingService svc = new TicketingService(findingRepository, auditService, jiraFieldMapService);
+        TicketingService svc = new TicketingService(findingRepository, auditService,
+                jiraFieldMapService, serviceNowFieldCatalogService);
         Map<String, Object> result = svc.addComment("VS-ABCD1234", "hello from wave 24", "local");
         assertEquals("local", result.get("mode"));
         assertEquals(true, result.get("recorded"));

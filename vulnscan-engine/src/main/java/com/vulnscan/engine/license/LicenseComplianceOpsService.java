@@ -3,7 +3,9 @@ package com.vulnscan.engine.license;
 import com.vulnscan.core.domain.FindingCategory;
 import com.vulnscan.core.domain.FindingStatus;
 import com.vulnscan.core.entity.FindingEntity;
+import com.vulnscan.core.entity.SpdxLicenseCacheEntity;
 import com.vulnscan.core.repository.FindingRepository;
+import com.vulnscan.core.repository.SpdxLicenseCacheRepository;
 import com.vulnscan.engine.audit.AuditService;
 import com.vulnscan.engine.builtin.BuiltinLicenseEngine;
 import com.vulnscan.engine.policy.AnalysisPolicyService;
@@ -33,17 +35,20 @@ public class LicenseComplianceOpsService {
     private final FindingRepository findingRepository;
     private final AnalysisPolicyService analysisPolicyService;
     private final BuiltinLicenseEngine licenseEngine;
+    private final SpdxLicenseCacheRepository spdxLicenseCacheRepository;
     private final AuditService auditService;
 
     public LicenseComplianceOpsService(LicenseInventoryService inventoryService,
                                        FindingRepository findingRepository,
                                        AnalysisPolicyService analysisPolicyService,
                                        BuiltinLicenseEngine licenseEngine,
+                                       SpdxLicenseCacheRepository spdxLicenseCacheRepository,
                                        AuditService auditService) {
         this.inventoryService = inventoryService;
         this.findingRepository = findingRepository;
         this.analysisPolicyService = analysisPolicyService;
         this.licenseEngine = licenseEngine;
+        this.spdxLicenseCacheRepository = spdxLicenseCacheRepository;
         this.auditService = auditService;
     }
 
@@ -62,6 +67,11 @@ public class LicenseComplianceOpsService {
             row.put("complianceStatus", status);
             row.put("policyDenied", policy.forbidden.contains(id) || Boolean.TRUE.equals(lic.get("denied")));
             row.put("policyAllowed", policy.allowed.isEmpty() || policy.allowed.contains(id));
+            // Wave 107 — enrich from SPDX license cache when present
+            spdxLicenseCacheRepository.findByLicenseId(id)
+                    .or(() -> spdxLicenseCacheRepository.findByLicenseId(
+                            String.valueOf(lic.get("licenseId"))))
+                    .ifPresent(cache -> enrichFromSpdx(row, cache));
             switch (status) {
                 case "DENIED" -> denied++;
                 case "ALLOWED" -> allowed++;
@@ -252,6 +262,15 @@ public class LicenseComplianceOpsService {
         // merge builtin deny into forbidden for compliance view
         forbidden.addAll(licenseEngine.denySet());
         return new PolicySets(forbidden, allowed);
+    }
+
+    private static void enrichFromSpdx(Map<String, Object> row, SpdxLicenseCacheEntity cache) {
+        row.put("spdxName", cache.getName());
+        row.put("osiApproved", cache.isOsiApproved());
+        row.put("fsfLibre", cache.isFsfLibre());
+        row.put("spdxDeprecated", cache.isDeprecated());
+        row.put("spdxCategory", cache.getCategoryCue());
+        row.put("spdxCached", true);
     }
 
     private static String classify(String id, PolicySets policy) {

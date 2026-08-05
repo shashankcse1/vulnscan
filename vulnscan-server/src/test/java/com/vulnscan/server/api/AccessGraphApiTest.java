@@ -112,6 +112,22 @@ class AccessGraphApiTest {
     }
 
     @Test
+    void nhiGovernanceAndOpenChallengesAreAvailable() throws Exception {
+        ingestFixture();
+        mvc.perform(get("/api/v1/cnapp/ciem/nhi/governance").header("X-API-Key", "test-key")
+                        .param("limit", "20"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.principals").isArray())
+                .andExpect(jsonPath("$.ownerless").exists())
+                .andExpect(jsonPath("$.cue").exists());
+        mvc.perform(get("/api/v1/cnapp/ciem/nhi/challenges").header("X-API-Key", "test-key"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.challenges").isArray())
+                .andExpect(jsonPath("$.openCount").exists())
+                .andExpect(jsonPath("$.challenges[?(@.id=='OWNERSHIP_GAP')]").exists());
+    }
+
+    @Test
     void ciemQueryIsAvailable() throws Exception {
         ingestFixture();
         mvc.perform(get("/api/v1/cnapp/ciem/query").header("X-API-Key", "test-key")

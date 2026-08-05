@@ -12,5 +12,7 @@ public interface SemgrepRulesetRepository extends JpaRepository<SemgrepRulesetEn
     List<SemgrepRulesetEntity> findByTenantIdOrTenantIdIsNullOrderByNameAsc(UUID tenantId);
     List<SemgrepRulesetEntity> findByEnabledTrueOrderByNameAsc();
     Optional<SemgrepRulesetEntity> findByTenantIdIsNullAndNameIgnoreCase(String name);
+    Optional<SemgrepRulesetEntity> findByExternalId(String externalId);
+    Optional<SemgrepRulesetEntity> findByTenantIdAndExternalId(UUID tenantId, String externalId);
     long countByBundledTrue();
 }

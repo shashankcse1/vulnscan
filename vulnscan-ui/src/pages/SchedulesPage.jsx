@@ -184,7 +184,8 @@ export function SchedulesPage() {
             <code className="mono">VULNSCAN_CONTINUOUS_AGENT_GAP</code>,{' '}
             <code className="mono">VULNSCAN_CONTINUOUS_EDR</code> (+ <code className="mono">_EDR_MS</code>),{' '}
             <code className="mono">VULNSCAN_CONTINUOUS_SBOM</code> (+ <code className="mono">_SBOM_MS</code>),{' '}
-            <code className="mono">VULNSCAN_CONTINUOUS_DETECT</code> (+ <code className="mono">detect-ms</code>)) only
+            <code className="mono">VULNSCAN_CONTINUOUS_DETECT</code> (+ <code className="mono">detect-ms</code>),{' '}
+            <code className="mono">VULNSCAN_CONTINUOUS_EU</code> (+ <code className="mono">_EU_MS</code>)) only
             control what gets <em>bootstrapped</em> at startup. Once armed, each continuous job is an ordinary{' '}
             <code className="mono">Schedule</code> row (tagged internally) — it shows up in the table below and can
             be edited or deleted with the same <code className="mono">DELETE /api/v1/schedules/{'{id}'}</code> used
@@ -199,6 +200,9 @@ export function SchedulesPage() {
               {Array.isArray(continuous.data.schedules) ? ` (${continuous.data.schedules.length} continuous-owned)` : ''}
               {continuous.data.envVars?.VULNSCAN_CONTINUOUS_DETECT?.armed
                 ? ' · Detect digest webhook armed'
+                : ''}
+              {continuous.data.euArmed || continuous.data.envVars?.VULNSCAN_CONTINUOUS_EU?.armed
+                ? ' · EU compliance detect armed'
                 : ''}
             </p>
           ) : null}

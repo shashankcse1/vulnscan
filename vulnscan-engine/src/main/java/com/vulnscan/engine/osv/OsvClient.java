@@ -12,6 +12,7 @@ import com.vulnscan.core.repository.OsvAdvisoryCacheRepository;
 import com.vulnscan.core.repository.OsvQueryCacheRepository;
 import com.vulnscan.core.spi.FindingDraft;
 import com.vulnscan.engine.config.VulnScanProperties;
+import com.vulnscan.engine.external.EuvdCatalogSyncService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,18 +50,21 @@ public class OsvClient {
     private final VulnScanProperties properties;
     private final OsvQueryCacheRepository queryCacheRepository;
     private final OsvAdvisoryCacheRepository advisoryCacheRepository;
+    private final EuvdCatalogSyncService euvdCatalogSync;
 
     public OsvClient(VulnScanProperties properties) {
-        this(properties, null, null);
+        this(properties, null, null, null);
     }
 
     @Autowired
     public OsvClient(VulnScanProperties properties,
                      @Autowired(required = false) OsvQueryCacheRepository queryCacheRepository,
-                     @Autowired(required = false) OsvAdvisoryCacheRepository advisoryCacheRepository) {
+                     @Autowired(required = false) OsvAdvisoryCacheRepository advisoryCacheRepository,
+                     @Autowired(required = false) EuvdCatalogSyncService euvdCatalogSync) {
         this.properties = properties;
         this.queryCacheRepository = queryCacheRepository;
         this.advisoryCacheRepository = advisoryCacheRepository;
+        this.euvdCatalogSync = euvdCatalogSync;
     }
 
     public List<FindingDraft> queryComponents(Map<String, String> components) {
@@ -433,17 +437,23 @@ public class OsvClient {
                 String id = v.path("id").asText();
                 if (id == null || id.isBlank()) continue;
                 String summary = v.path("summary").asText(v.path("details").asText("OSV vulnerability"));
+                String cveId = id.startsWith("CVE-") ? id : firstCveAlias(v);
+                String remediation = "Review OSV advisory " + id + " and upgrade when a fixed version exists.";
+                if (euvdCatalogSync != null && cveId != null) {
+                    String euvdCue = euvdCatalogSync.aliasCueForCve(cveId);
+                    if (euvdCue != null) remediation = remediation + " · " + euvdCue;
+                }
                 out.add(new FindingDraft()
                         .setTitle(id + " in " + pkg)
                         .setDescription(summary.length() > 500 ? summary.substring(0, 500) + "…" : summary)
                         .setSeverity(mapSeverity(extractSeverity(v)))
                         .setCategory(FindingCategory.SCA)
-                        .setCveId(id.startsWith("CVE-") ? id : firstCveAlias(v))
+                        .setCveId(cveId)
                         .setPackageName(pkg)
                         .setPackageVersion(version)
                         .setEcosystem(ecosystem)
                         .setLocation(pkg + "@" + version)
-                        .setRemediation("Review OSV advisory " + id + " and upgrade when a fixed version exists.")
+                        .setRemediation(remediation)
                         .setEngineUsed("osv.dev")
                         .setRawTool("osv")
                         .setFingerprint("osv|" + id + "|" + pkg + "|" + version));

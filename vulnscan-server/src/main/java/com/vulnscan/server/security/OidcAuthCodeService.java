@@ -84,7 +84,7 @@ public class OidcAuthCodeService {
         m.put("scopes", scopes);
         m.put("loginPath", "/api/v1/auth/oidc/login");
         m.put("callbackPath", "/api/v1/auth/oidc/callback");
-        m.put("cue", "OIDC auth-code lite — Keycloak-compatible; in-memory sso_* sessions; no refresh-token UX");
+        m.put("cue", "OIDC auth-code lite — Keycloak-compatible; Wave 93 persisted sso_* sessions; no refresh-token / full IdP UX");
         return m;
     }
 
@@ -125,13 +125,14 @@ public class OidcAuthCodeService {
         String roleClaim = claims.getStringClaim("role");
         if (roleClaim == null) roleClaim = claims.getStringClaim("vulnscan_role");
         Role role = parseRole(roleClaim);
-        String token = sessionStore.issue(subject, role, 8 * 3600);
+        String token = sessionStore.issue(subject, role, 8 * 3600, "OIDC", issuer, null);
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("token", token);
         out.put("tokenType", "Bearer");
         out.put("subject", subject);
         out.put("role", role.name());
+        out.put("protocol", "OIDC");
         out.put("expiresIn", 8 * 3600);
         out.put("spaRedirect", p.spaRedirect());
         return out;

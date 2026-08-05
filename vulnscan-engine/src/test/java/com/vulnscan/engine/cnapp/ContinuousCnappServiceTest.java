@@ -2,6 +2,7 @@ package com.vulnscan.engine.cnapp;
 
 import com.vulnscan.core.domain.ScanTargetType;
 import com.vulnscan.core.entity.ScheduleEntity;
+import com.vulnscan.engine.compliance.ContinuousEuComplianceService;
 import com.vulnscan.engine.edr.ContinuousEdrService;
 import com.vulnscan.engine.sbom.ContinuousSbomService;
 import com.vulnscan.engine.schedule.ScheduleService;
@@ -53,7 +54,7 @@ class ContinuousCnappServiceTest {
     private ContinuousCnappService service(ScheduleService scheduleService) {
         return new ContinuousCnappService(scheduleService,
                 mock(ContinuousEdrService.class), mock(ContinuousSbomService.class),
-                mock(ContinuousDetectService.class));
+                mock(ContinuousDetectService.class), mock(ContinuousEuComplianceService.class));
     }
 
     @Test
@@ -139,7 +140,9 @@ class ContinuousCnappServiceTest {
         ContinuousDetectService detect = mock(ContinuousDetectService.class);
         when(detect.isArmed()).thenReturn(true);
         when(detect.status()).thenReturn(Map.of("armed", true));
-        ContinuousCnappService service = new ContinuousCnappService(scheduleService, edr, sbom, detect);
+        ContinuousEuComplianceService eu = mock(ContinuousEuComplianceService.class);
+        when(eu.isArmed()).thenReturn(false);
+        ContinuousCnappService service = new ContinuousCnappService(scheduleService, edr, sbom, detect, eu);
 
         Map<String, Object> status = service.status();
 

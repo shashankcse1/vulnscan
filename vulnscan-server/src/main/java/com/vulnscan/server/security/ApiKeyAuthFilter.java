@@ -14,6 +14,7 @@ import com.vulnscan.core.domain.Role;
 import com.vulnscan.engine.config.VulnScanProperties;
 import com.vulnscan.engine.security.ApiTokenService;
 import com.vulnscan.engine.security.SecurityProperties;
+import com.vulnscan.engine.tenant.TenantContextHolder;
 import com.vulnscan.engine.tenant.TenantService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -119,6 +120,17 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         if (!path.startsWith("/api/") && !path.startsWith("/actuator/")) {
             return true;
+        }
+        // Wave 139 — anonymous GET for CRA public transparency pages (Art.13/14 lite)
+        // Wave 144 — narrow anonymous POST for public CVD reporter intake only
+        if (path.startsWith("/api/v1/public/cra")) {
+            if ("GET".equalsIgnoreCase(request.getMethod())) {
+                return true;
+            }
+            if ("POST".equalsIgnoreCase(request.getMethod())
+                    && path.equals("/api/v1/public/cra/report")) {
+                return true;
+            }
         }
         return path.startsWith("/actuator/health") || path.equals("/actuator/info") || path.equals("/error")
                 || path.equals("/api/v1/auth/sso") || path.equals("/api/v1/auth/saml/metadata")
@@ -227,9 +239,11 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
                 tenantId = tokenBoundTenant;
             }
             AuthContext.set(subject, role, tenantId);
+            TenantContextHolder.set(tenantId);
             filterChain.doFilter(request, response);
         } finally {
             AuthContext.clear();
+            TenantContextHolder.clear();
         }
     }
 

@@ -2,6 +2,7 @@ package com.vulnscan.engine.cnapp;
 
 import com.vulnscan.core.domain.ScanTargetType;
 import com.vulnscan.core.entity.ScheduleEntity;
+import com.vulnscan.engine.compliance.ContinuousEuComplianceService;
 import com.vulnscan.engine.edr.ContinuousEdrService;
 import com.vulnscan.engine.sbom.ContinuousSbomService;
 import com.vulnscan.engine.schedule.ScheduleService;
@@ -39,15 +40,18 @@ public class ContinuousCnappService {
     private final ContinuousEdrService continuousEdrService;
     private final ContinuousSbomService continuousSbomService;
     private final ContinuousDetectService continuousDetectService;
+    private final ContinuousEuComplianceService continuousEuComplianceService;
 
     public ContinuousCnappService(ScheduleService scheduleService,
                                   ContinuousEdrService continuousEdrService,
                                   ContinuousSbomService continuousSbomService,
-                                  ContinuousDetectService continuousDetectService) {
+                                  ContinuousDetectService continuousDetectService,
+                                  ContinuousEuComplianceService continuousEuComplianceService) {
         this.scheduleService = scheduleService;
         this.continuousEdrService = continuousEdrService;
         this.continuousSbomService = continuousSbomService;
         this.continuousDetectService = continuousDetectService;
+        this.continuousEuComplianceService = continuousEuComplianceService;
     }
 
     @PostConstruct
@@ -135,9 +139,16 @@ public class ContinuousCnappService {
         armed.put("VULNSCAN_CONTINUOUS_DETECT", edrOrSbomEntry(
                 env.get("VULNSCAN_CONTINUOUS_DETECT"),
                 continuousDetectService != null && continuousDetectService.isArmed()));
+        armed.put("VULNSCAN_CONTINUOUS_EU", edrOrSbomEntry(
+                env.get("VULNSCAN_CONTINUOUS_EU"),
+                continuousEuComplianceService != null && continuousEuComplianceService.isArmed()));
         out.put("envVars", armed);
+        out.put("euArmed", continuousEuComplianceService != null && continuousEuComplianceService.isArmed());
         if (continuousDetectService != null) {
             out.put("detect", continuousDetectService.status());
+        }
+        if (continuousEuComplianceService != null) {
+            out.put("eu", continuousEuComplianceService.status());
         }
         List<ScheduleEntity> schedules = scheduleService.list();
         out.put("scheduleCount", schedules.size());

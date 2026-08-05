@@ -162,12 +162,13 @@ public class SsoController {
         if (rm.find()) {
             role = Role.valueOf(rm.group(1).toUpperCase());
         }
-        String token = sessionStore.issue(subject, role, 8 * 3600);
+        String token = sessionStore.issue(subject, role, 8 * 3600, "SAML", samlEntityId, null);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("token", token);
         body.put("tokenType", "Bearer");
         body.put("subject", subject);
         body.put("role", role.name());
+        body.put("protocol", "SAML");
         body.put("expiresIn", 8 * 3600);
 
         if (redirect) {

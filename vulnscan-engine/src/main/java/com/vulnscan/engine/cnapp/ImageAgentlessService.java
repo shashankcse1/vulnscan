@@ -18,6 +18,7 @@ import com.vulnscan.core.repository.SbomRepository;
 import com.vulnscan.core.spi.FindingDraft;
 import com.vulnscan.core.tenant.TenantScope;
 import com.vulnscan.engine.correlate.ThreatIntelService;
+import com.vulnscan.engine.external.ChainguardCatalogSyncService;
 import com.vulnscan.engine.external.ProcessRunner;
 import com.vulnscan.engine.tenant.TenantAssets;
 import org.springframework.stereotype.Service;
@@ -53,6 +54,7 @@ public class ImageAgentlessService {
     private final FindingRepository findingRepository;
     private final HostVulnRepository hostVulnRepository;
     private final ThreatIntelService threatIntel;
+    private final ChainguardCatalogSyncService chainguardCatalogSync;
     private final ObjectMapper mapper = new ObjectMapper();
 
     public ImageAgentlessService(ProcessRunner processRunner,
@@ -61,7 +63,8 @@ public class ImageAgentlessService {
                                  SbomRepository sbomRepository,
                                  FindingRepository findingRepository,
                                  HostVulnRepository hostVulnRepository,
-                                 ThreatIntelService threatIntel) {
+                                 ThreatIntelService threatIntel,
+                                 ChainguardCatalogSyncService chainguardCatalogSync) {
         this.processRunner = processRunner;
         this.assetRepository = assetRepository;
         this.edgeRepository = edgeRepository;
@@ -69,6 +72,7 @@ public class ImageAgentlessService {
         this.findingRepository = findingRepository;
         this.hostVulnRepository = hostVulnRepository;
         this.threatIntel = threatIntel;
+        this.chainguardCatalogSync = chainguardCatalogSync;
     }
 
     @Transactional
@@ -543,7 +547,9 @@ public class ImageAgentlessService {
                     .setPackageName(f.getPackageName())
                     .setLocation(digest)
                     .setComplianceTags("CNAPP|IMAGE_AGENTLESS|BOUND" + (kev ? "|KEV" : ""))
-                    .setRemediation("Rebuild/repave image; retag digest on workloads (ECS/K8s/Lambda).")
+                    .setRemediation(appendBaseImageHint(
+                            "Rebuild/repave image; retag digest on workloads (ECS/K8s/Lambda).",
+                            img.getName() == null ? digest : img.getName()))
                     .setEngineUsed("builtin-image-agentless@0.1")
                     .setRawTool("builtin-image-agentless")
                     .setFingerprint("image-agentless|cve|" + digest + "|" + cve));
@@ -599,8 +605,10 @@ public class ImageAgentlessService {
                         .setLocation(wl.getExternalId() + "|" + dig)
                         .setComplianceTags("CNAPP|IMAGE_AGENTLESS|FANOUT" + (pub ? "|PUBLIC" : "")
                                 + (kev > 0 ? "|KEV" : ""))
-                        .setRemediation("Patch base image, rebuild, roll digest to " + wl.getAssetType()
-                                + "; restrict public exposure until remediated.")
+                        .setRemediation(appendBaseImageHint(
+                                "Patch base image, rebuild, roll digest to " + wl.getAssetType()
+                                        + "; restrict public exposure until remediated.",
+                                img.getName() == null ? dig : img.getName()))
                         .setEngineUsed("builtin-image-agentless@0.1")
                         .setRawTool("builtin-image-agentless")
                         .setFingerprint("image-agentless|fanout|" + wl.getId() + "|" + dig));
@@ -895,6 +903,32 @@ public class ImageAgentlessService {
         if (eng.contains("grype")) return "grype";
         if (eng.contains("osv")) return "sbom-osv";
         return "finding";
+    }
+
+    private String appendBaseImageHint(String baseRemediation, String imageName) {
+        String rem = baseRemediation == null ? "" : baseRemediation;
+        try {
+            String hint = chainguardCatalogSync.suggestRemediationHint(imageName);
+            if (hint == null || hint.isBlank()) {
+                // common language/runtime cues from image name
+                String lower = imageName == null ? "" : imageName.toLowerCase(Locale.ROOT);
+                if (lower.contains("java") || lower.contains("jdk") || lower.contains("jre")
+                        || lower.contains("temurin") || lower.contains("openjdk")) {
+                    hint = chainguardCatalogSync.suggestRemediationHint("openjdk");
+                } else if (lower.contains("node")) {
+                    hint = chainguardCatalogSync.suggestRemediationHint("node");
+                } else if (lower.contains("python")) {
+                    hint = chainguardCatalogSync.suggestRemediationHint("python");
+                } else if (lower.contains("alpine") || lower.contains("ubuntu") || lower.contains("debian")) {
+                    hint = chainguardCatalogSync.suggestRemediationHint("alpine");
+                }
+            }
+            if (hint != null && !hint.isBlank()) {
+                return rem + (rem.isBlank() ? "" : " ") + hint;
+            }
+        } catch (Exception ignored) {
+        }
+        return rem;
     }
 
     private static String shortDig(String dig) {

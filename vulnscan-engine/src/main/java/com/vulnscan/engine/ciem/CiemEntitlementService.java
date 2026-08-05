@@ -144,9 +144,17 @@ public class CiemEntitlementService {
     private static boolean isIdentity(String type) {
         if (type == null) return false;
         String t = type.toLowerCase(Locale.ROOT);
-        return t.contains("iam") || t.contains("role") || t.contains("user")
+        if (t.contains("iam") || t.contains("role") || t.contains("user")
                 || t.contains("service-account") || t.contains("principal")
-                || t.contains("entra") || t.contains("binding");
+                || t.contains("entra") || t.contains("binding")
+                || t.contains("access-key") || t.contains("managed-identity")
+                || t.contains("irsa") || t.contains("workload-identity")) {
+            return true;
+        }
+        // Agentic / automation NHIs (AI agents, OAuth apps, CI bots)
+        return t.contains("ai-agent") || t.contains("agent-identity") || t.contains("oauth-app")
+                || t.contains("github-app") || t.contains("ci-bot") || t.contains("bedrock-agent")
+                || t.contains("mcp-agent") || t.contains("bot-identity") || t.contains("automation-account");
     }
 
     /**

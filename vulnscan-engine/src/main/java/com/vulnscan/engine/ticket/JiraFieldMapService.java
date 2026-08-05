@@ -346,6 +346,9 @@ public class JiraFieldMapService {
     private Map<String, Object> buildOutboundFields(Map<String, Object> context, UUID tenantId, String dir) {
         Map<String, Object> fields = new LinkedHashMap<>();
         for (JiraFieldMapEntity map : enabledMaps(tenantId)) {
+            // Wave 87 — Jira outbound ignores ServiceNow maps (provider=servicenow|snow)
+            String provider = map.getProvider() == null ? "jira" : map.getProvider().toLowerCase(Locale.ROOT);
+            if ("servicenow".equals(provider) || "snow".equals(provider)) continue;
             if (!directionAllows(map, dir)) continue;
             Object raw = context.get(map.getSourcePath());
             if (raw == null && context.get("values") instanceof Map<?, ?> vals) {

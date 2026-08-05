@@ -30,6 +30,9 @@ public class RegistryReplicationPolicyEntity {
     private Instant lastRunAt;
     @Column(length = 64)
     private String lastStatus;
+    /** Wave 97 — Harbor policy id when synced from live API. */
+    @Column(length = 128)
+    private String externalId;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -51,4 +54,6 @@ public class RegistryReplicationPolicyEntity {
     public void setLastRunAt(Instant lastRunAt) { this.lastRunAt = lastRunAt; }
     public String getLastStatus() { return lastStatus; }
     public void setLastStatus(String lastStatus) { this.lastStatus = lastStatus; }
+    public String getExternalId() { return externalId; }
+    public void setExternalId(String externalId) { this.externalId = externalId; }
 }

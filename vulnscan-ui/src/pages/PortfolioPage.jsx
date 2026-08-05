@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AppsApi, EngagementsApi, OpsApi, PortfolioApi } from '../api/client'
+import { AppsApi, EngagementsApi, OpsApi, PortfolioApi, ProductTypesApi } from '../api/client'
 import { useAsync } from '../hooks/useAsync'
 import { PageHeader } from '../components/PageHeader'
 import { MetricRow } from '../components/MetricRow'
@@ -15,6 +15,8 @@ export function PortfolioPage() {
   const [q, setQ] = useState('')
   const components = useAsync(() => PortfolioApi.components(q, 80), [q])
   const engagements = useAsync(() => EngagementsApi.list(), [])
+  const productTypes = useAsync(() => ProductTypesApi.summary().catch(() => null), [])
+  const [ptMsg, setPtMsg] = useState(null)
   const [engTitle, setEngTitle] = useState('')
   const [engApp, setEngApp] = useState('')
   const [busy, setBusy] = useState(false)
@@ -67,11 +69,11 @@ export function PortfolioPage() {
     <>
       <PageHeader
         title="Portfolio"
-        subtitle="Dependency-Track-style projects (Applications + linked SBOMs) and DefectDojo engagement lite"
+        subtitle="Dependency-Track-style projects (Applications + linked SBOMs) and DefectDojo Product Type → Engagement hierarchy"
         actions={
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             <Link className="btn" to="/apps">Applications</Link>
-            <button className="btn" type="button" onClick={() => { portfolio.reload(); health.reload(); analysis.reload(); components.reload(); engagements.reload() }}>
+            <button className="btn" type="button" onClick={() => { portfolio.reload(); health.reload(); analysis.reload(); components.reload(); engagements.reload(); productTypes.reload() }}>
               Refresh
             </button>
           </div>
@@ -80,6 +82,7 @@ export function PortfolioPage() {
       <ErrorBanner error={portfolio.error || components.error || engagements.error || actionErr} />
       {createdSecret ? <p className="muted">{createdSecret}</p> : null}
       {analysisMsg ? <p className="muted">{analysisMsg}</p> : null}
+      {ptMsg ? <p className="muted">{ptMsg}</p> : null}
 
       <MetricRow
         items={[
@@ -87,8 +90,206 @@ export function PortfolioPage() {
           { label: 'Linked SBOMs', value: data.sbomCount ?? '—' },
           { label: 'Open findings', value: data.openFindings ?? '—' },
           { label: 'Grade A', value: health.data?.grades?.A ?? '—' },
+          { label: 'Product types', value: productTypes.data?.productTypes ?? '—' },
+          { label: 'PT-bound products', value: productTypes.data?.productsBound ?? '—' },
         ]}
       />
+
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Product types</h2>
+          <p>
+            DefectDojo Product Type hierarchy (84) · ACL evaluate (95) · SSO group bind (96)
+          </p>
+        </div>
+        <div className="toolbar" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const r = await ProductTypesApi.seed({ dryRun: false, bindExisting: true })
+                productTypes.reload()
+                setPtMsg(`Seeded types created=${r.created ?? 0} bound=${r.boundProducts ?? 0}`)
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Seed product types
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const r = await ProductTypesApi.aclSeed({ dryRun: false, forceSeed: true })
+                setPtMsg(`Product Type ACL seeded members=${r.upserted ?? 0}`)
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Seed Product Type ACL
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const listed = await ProductTypesApi.list({ limit: 1 })
+                const id = listed.items?.[0]?.id
+                if (!id) {
+                  setPtMsg('No product types — seed first')
+                  return
+                }
+                const m = await ProductTypesApi.members(id)
+                const s = await ProductTypesApi.aclSummary(id)
+                setPtMsg(
+                  `Members=${m.count ?? 0} · roles L/A/V=${s.byRole?.LEAD ?? 0}/${s.byRole?.ANALYST ?? 0}/${s.byRole?.VIEWER ?? 0}` +
+                    ` · evals=${s.evaluations ?? 0}`,
+                )
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Members / summary
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const sync = await ProductTypesApi.ssoGroupsSync({
+                  forceSeed: true,
+                  dryRun: false,
+                  autoBind: true,
+                })
+                const apply = await ProductTypesApi.ssoGroupsApply({ dryRun: false })
+                const s = await ProductTypesApi.ssoGroupsSummary()
+                setPtMsg(
+                  `SSO groups upserted=${sync.upserted ?? 0} bound=${sync.bound ?? 0}` +
+                    ` · applied=${apply.membersApplied ?? 0} · catalog=${s.groups ?? 0}`,
+                )
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Sync SSO groups
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const listed = await ProductTypesApi.list({ limit: 1 })
+                const id = listed.items?.[0]?.id
+                if (!id) {
+                  setPtMsg('No product types — seed first')
+                  return
+                }
+                const allow = await ProductTypesApi.aclEvaluate(id, {
+                  subject: 'alice',
+                  action: 'LEAD',
+                  groups: ['eng-appsec'],
+                })
+                const deny = await ProductTypesApi.aclEvaluate(id, {
+                  subject: 'bob',
+                  action: 'MANAGE',
+                  groups: ['dev-platform'],
+                })
+                setPtMsg(
+                  `Evaluate alice+eng-appsec/LEAD=${allow.decision}(${allow.matchedVia})` +
+                    ` · bob+dev-platform/MANAGE=${deny.decision}`,
+                )
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Evaluate access
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const listed = await ProductTypesApi.list({ limit: 1 })
+                const id = listed.items?.[0]?.id
+                if (!id) {
+                  setPtMsg('No product types — seed first')
+                  return
+                }
+                const exp = await ProductTypesApi.aclExport(id, 'csv', 20)
+                const lines = String(exp.csv || '')
+                  .split('\n')
+                  .filter(Boolean).length
+                setPtMsg(`ACL export format=${exp.format} rows≈${Math.max(0, lines - 1)}`)
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Export ACL
+          </button>
+          <button
+            className="btn"
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true)
+              setActionErr(null)
+              try {
+                const h = await ProductTypesApi.hierarchy(10)
+                const first = (h.items || [])[0]
+                setPtMsg(
+                  `Hierarchy types=${h.count ?? 0} unbound=${h.unboundCount ?? 0}` +
+                    (first ? ` · ${first.name}: products=${first.productCount} eng=${first.engagementCount}` : ''),
+                )
+                productTypes.reload()
+              } catch (err) {
+                setActionErr(err)
+              } finally {
+                setBusy(false)
+              }
+            }}
+          >
+            Show hierarchy
+          </button>
+        </div>
+      </section>
 
       <section className="panel">
         <div className="panel-head">

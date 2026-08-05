@@ -18,7 +18,7 @@ class CheckovRunnerTest {
         VulnScanProperties props = new VulnScanProperties();
         ProcessRunner pr = mock(ProcessRunner.class);
         when(pr.commandExists("checkov")).thenReturn(false);
-        CheckovRunner runner = new CheckovRunner(pr, props);
+        CheckovRunner runner = new CheckovRunner(pr, props, null, null, null);
         String json = """
                 {"results":{"failed_checks":[
                   {"check_id":"CKV_AWS_20","check_name":"S3 public","file_path":"a.tf",

@@ -26,6 +26,7 @@ import com.vulnscan.engine.cnapp.DspmService;
 import com.vulnscan.engine.cnapp.ExecutiveBriefService;
 import com.vulnscan.engine.cnapp.GraphQueryService;
 import com.vulnscan.engine.cnapp.IdentityRiskService;
+import com.vulnscan.engine.cnapp.NhiGovernanceService;
 import com.vulnscan.engine.cnapp.ImageAgentlessService;
 import com.vulnscan.engine.cnapp.K8sCloudLinker;
 import com.vulnscan.engine.cnapp.LateralMovementService;
@@ -97,6 +98,7 @@ public class InventoryEdrIastController {
     private final CloudDetectionService cloudDetectionService;
     private final IdentityRiskService identityRiskService;
     private final ExecutiveBriefService executiveBriefService;
+    private final NhiGovernanceService nhiGovernanceService;
 
     public InventoryEdrIastController(CloudInventoryService inventoryService,
                                       CnappPostureService cnappPostureService,
@@ -131,7 +133,8 @@ public class InventoryEdrIastController {
                                       VulnPrioritizationService vulnPrioritizationService,
                                       CloudDetectionService cloudDetectionService,
                                       IdentityRiskService identityRiskService,
-                                      ExecutiveBriefService executiveBriefService) {
+                                      ExecutiveBriefService executiveBriefService,
+                                      NhiGovernanceService nhiGovernanceService) {
         this.inventoryService = inventoryService;
         this.cnappPostureService = cnappPostureService;
         this.compliancePackService = compliancePackService;
@@ -166,6 +169,7 @@ public class InventoryEdrIastController {
         this.cloudDetectionService = cloudDetectionService;
         this.identityRiskService = identityRiskService;
         this.executiveBriefService = executiveBriefService;
+        this.nhiGovernanceService = nhiGovernanceService;
     }
 
     @GetMapping("/inventory/graph")
@@ -293,6 +297,24 @@ public class InventoryEdrIastController {
     @GetMapping("/cnapp/ciem/nhi")
     public Map<String, Object> ciemNhi(@RequestParam(defaultValue = "25") int limit) {
         return accessGraphService.nhi(CnappQueryLimits.clamp(limit), AuthContext.tenantId());
+    }
+
+    /**
+     * NHI governance catalog: ownership, lifecycle, agentic AI, standing privilege,
+     * rotation, and blast-radius cues over inventory CIEM edges.
+     */
+    @GetMapping("/cnapp/ciem/nhi/governance")
+    public Map<String, Object> nhiGovernance(@RequestParam(defaultValue = "50") int limit) {
+        return nhiGovernanceService.governance(CnappQueryLimits.clamp(limit), AuthContext.tenantId());
+    }
+
+    /**
+     * Open industry-style NHI challenges still present for this tenant (ownership,
+     * lifecycle, rotation, standing privilege, agentic AI, third-party trust, blast radius).
+     */
+    @GetMapping("/cnapp/ciem/nhi/challenges")
+    public Map<String, Object> nhiOpenChallenges() {
+        return nhiGovernanceService.openChallenges(AuthContext.tenantId());
     }
 
     @GetMapping("/cnapp/ciem/query")
@@ -596,6 +618,12 @@ public class InventoryEdrIastController {
     public Map<String, Object> osqueryIngest(@RequestBody Object body) {
         AuthContext.requireAtLeast(Role.ANALYST);
         return runtimeIngestService.ingestOsquery(body);
+    }
+
+    @PostMapping("/runtime/wazuh/ingest")
+    public Map<String, Object> wazuhIngest(@RequestBody Object body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
+        return runtimeIngestService.ingestWazuh(body);
     }
 
     @GetMapping("/runtime/summary")

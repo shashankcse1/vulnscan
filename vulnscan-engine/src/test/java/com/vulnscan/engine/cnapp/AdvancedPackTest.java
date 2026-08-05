@@ -112,7 +112,9 @@ class AdvancedPackTest {
         pod.setMetadataJson("{\"privileged\":true,\"hostNetwork\":true}");
         when(assetRepository.findAll()).thenReturn(List.of(pod));
         Map<String, Object> res = new IdentityWorkloadService(
-                assetRepository, edgeRepository, ciemEntitlementService)
+                assetRepository, edgeRepository, ciemEntitlementService,
+                org.mockito.Mockito.mock(com.vulnscan.engine.external.KyvernoCatalogSyncService.class),
+                org.mockito.Mockito.mock(com.vulnscan.engine.external.KubescapeCatalogSyncService.class))
                 .containerEscapeRisk(10, null);
         assertEquals(1, res.get("riskyWorkloads"));
     }
@@ -124,7 +126,9 @@ class AdvancedPackTest {
         when(ciemEntitlementService.listIdentityAssets(null)).thenReturn(List.of(role));
         when(edgeRepository.findAll()).thenReturn(List.of());
         Map<String, Object> res = new IdentityWorkloadService(
-                assetRepository, edgeRepository, ciemEntitlementService)
+                assetRepository, edgeRepository, ciemEntitlementService,
+                org.mockito.Mockito.mock(com.vulnscan.engine.external.KyvernoCatalogSyncService.class),
+                org.mockito.Mockito.mock(com.vulnscan.engine.external.KubescapeCatalogSyncService.class))
                 .orphanedIdentities(10, null);
         assertEquals(1, res.get("orphaned"));
     }

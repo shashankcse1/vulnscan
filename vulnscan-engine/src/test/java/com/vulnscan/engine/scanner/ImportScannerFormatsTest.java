@@ -6,7 +6,9 @@ import com.vulnscan.engine.config.VulnScanProperties;
 import com.vulnscan.engine.external.CheckovRunner;
 import com.vulnscan.engine.external.GrypeRunner;
 import com.vulnscan.engine.external.KubeBenchRunner;
+import com.vulnscan.engine.external.KubeHunterCatalogSyncService;
 import com.vulnscan.engine.external.KubeHunterRunner;
+import com.vulnscan.engine.external.KubescapeCatalogSyncService;
 import com.vulnscan.engine.external.ProcessRunner;
 import com.vulnscan.engine.external.ProwlerRunner;
 import com.vulnscan.engine.external.TrivyJsonParser;
@@ -132,7 +134,12 @@ class ImportScannerFormatsTest {
     /** Real parse of samples/k8s/kube-hunter-sample.json (falls back to inline content if not found). */
     @Test
     void importsKubeHunterJsonFromSample() throws Exception {
-        KubeHunterRunner realKubeHunter = new KubeHunterRunner(mock(ProcessRunner.class), new VulnScanProperties());
+        KubeHunterCatalogSyncService khCatalog = mock(KubeHunterCatalogSyncService.class);
+        org.mockito.Mockito.when(khCatalog.lookup(org.mockito.ArgumentMatchers.anyString(),
+                        org.mockito.ArgumentMatchers.any()))
+                .thenReturn(Map.of("found", false));
+        KubeHunterRunner realKubeHunter = new KubeHunterRunner(
+                mock(ProcessRunner.class), new VulnScanProperties(), khCatalog);
         ImportScanner scanner = new ImportScanner(
                 mock(TrivyJsonParser.class),
                 mock(GrypeRunner.class),
@@ -140,6 +147,7 @@ class ImportScannerFormatsTest {
                 mock(ProwlerRunner.class),
                 mock(KubeBenchRunner.class),
                 realKubeHunter,
+                mock(KubescapeCatalogSyncService.class),
                 mock(RuntimeIngestService.class));
         Path f = tmp.resolve("kube-hunter.json");
         Files.writeString(f, kubeHunterSampleJson());
@@ -184,6 +192,7 @@ class ImportScannerFormatsTest {
                 prowler,
                 bench,
                 mock(KubeHunterRunner.class),
+                mock(KubescapeCatalogSyncService.class),
                 runtime);
     }
 }

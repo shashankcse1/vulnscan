@@ -55,7 +55,14 @@ public class SbomScanner implements VulnerabilityScanner {
         String engine = "builtin-sbom@0.1";
         try {
             Path root = Path.of(request.target());
-            String bom = syftRunner.generateCycloneDx(root).orElse(null);
+            String sourceName = null;
+            if (request.options() != null) {
+                sourceName = request.options().get("syftName");
+                if (sourceName == null || sourceName.isBlank()) {
+                    sourceName = request.options().get("sourceName");
+                }
+            }
+            String bom = syftRunner.generateCycloneDx(root, sourceName).orElse(null);
             if (bom != null) {
                 engine = "syft";
             } else {

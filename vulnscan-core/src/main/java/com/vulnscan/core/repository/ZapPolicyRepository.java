@@ -11,5 +11,8 @@ public interface ZapPolicyRepository extends JpaRepository<ZapPolicyEntity, UUID
     List<ZapPolicyEntity> findByTenantIdIsNullOrderByNameAsc();
     List<ZapPolicyEntity> findByTenantIdOrTenantIdIsNullOrderByNameAsc(UUID tenantId);
     Optional<ZapPolicyEntity> findByTenantIdIsNullAndNameIgnoreCase(String name);
+    Optional<ZapPolicyEntity> findByExternalId(String externalId);
+    Optional<ZapPolicyEntity> findByTenantIdAndExternalId(UUID tenantId, String externalId);
     long countByBundledTrue();
+    long countBySource(String source);
 }

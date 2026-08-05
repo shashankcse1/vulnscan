@@ -10,4 +10,5 @@ public interface JiraFieldMapRepository extends JpaRepository<JiraFieldMapEntity
     List<JiraFieldMapEntity> findByTenantIdOrderByCreatedAtDesc(UUID tenantId);
     List<JiraFieldMapEntity> findByTenantIdIsNullOrderByCreatedAtDesc();
     List<JiraFieldMapEntity> findByEnabledTrueOrderByCreatedAtDesc();
+    List<JiraFieldMapEntity> findByProviderAndEnabledTrueOrderByCreatedAtDesc(String provider);
 }

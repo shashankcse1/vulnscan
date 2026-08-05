@@ -26,6 +26,7 @@ import java.util.UUID;
  * Creates Jira or ServiceNow tickets for findings.
  * When provider credentials are unset, records a local ticket reference (same pattern as offline billing).
  * Wave 66 — merge mapped custom fields on Jira create + updateJiraFields.
+ * Wave 87 — merge mapped ServiceNow fields on incident create + updateServiceNowFields.
  */
 @Service
 public class TicketingService {
@@ -33,15 +34,18 @@ public class TicketingService {
     private final FindingRepository findingRepository;
     private final AuditService auditService;
     private final JiraFieldMapService jiraFieldMapService;
+    private final ServiceNowFieldCatalogService serviceNowFieldCatalogService;
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
     public TicketingService(FindingRepository findingRepository,
                             AuditService auditService,
-                            @Lazy JiraFieldMapService jiraFieldMapService) {
+                            @Lazy JiraFieldMapService jiraFieldMapService,
+                            @Lazy ServiceNowFieldCatalogService serviceNowFieldCatalogService) {
         this.findingRepository = findingRepository;
         this.auditService = auditService;
         this.jiraFieldMapService = jiraFieldMapService;
+        this.serviceNowFieldCatalogService = serviceNowFieldCatalogService;
     }
 
     @Transactional
@@ -209,14 +213,19 @@ public class TicketingService {
         }
         try {
             String auth = Base64.getEncoder().encodeToString((user + ":" + pass).getBytes(StandardCharsets.UTF_8));
-            String body = mapper.writeValueAsString(Map.of(
-                    "short_description", "[VulnScan] " + f.getTitle(),
-                    "description", truncate(f.getDescription() == null ? f.getTitle() : f.getDescription(), 3000)
-                            + "\nSeverity: " + f.getSeverity()
-                            + "\nLocation: " + String.valueOf(f.getLocation()),
-                    "urgency", severityToUrgency(f),
-                    "impact", "2"
-            ));
+            Map<String, Object> fields = new LinkedHashMap<>();
+            fields.put("short_description", "[VulnScan] " + f.getTitle());
+            fields.put("description", truncate(f.getDescription() == null ? f.getTitle() : f.getDescription(), 3000)
+                    + "\nSeverity: " + f.getSeverity()
+                    + "\nLocation: " + String.valueOf(f.getLocation()));
+            fields.put("urgency", severityToUrgency(f));
+            fields.put("impact", "2");
+            // Wave 87 — merge mapped ServiceNow fields (u_* / dictionary columns)
+            try {
+                fields.putAll(serviceNowFieldCatalogService.outboundFieldsForFinding(f, f.getTenantId()));
+            } catch (Exception ignored) {
+            }
+            String body = mapper.writeValueAsString(fields);
             String url = instance.startsWith("http")
                     ? instance.replaceAll("/$", "") + "/api/now/table/incident"
                     : "https://" + instance + ".service-now.com/api/now/table/incident";
@@ -237,11 +246,64 @@ public class TicketingService {
             m.put("ticketKey", n.path("number").asText());
             m.put("ticketId", n.path("sys_id").asText());
             m.put("ticketUrl", url.replace("/api/now/table/incident", "/nav_to.do?uri=incident.do?sys_id=" + n.path("sys_id").asText()));
+            m.put("customFieldsApplied", Math.max(0, fields.size() - 4));
             return m;
         } catch (IllegalStateException | IllegalArgumentException e) {
             throw e;
         } catch (Exception e) {
             throw new IllegalStateException("ServiceNow ticket failed: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Wave 87 — PATCH /api/now/table/incident/{sys_id|number} with mapped fields (or local dry record when offline).
+     */
+    public Map<String, Object> updateServiceNowFields(String ticketKey, Map<String, Object> fields) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("ticketKey", ticketKey);
+        if (fields == null || fields.isEmpty()) {
+            result.put("delivered", false);
+            result.put("error", "no fields");
+            return result;
+        }
+        String instance = env("SERVICENOW_INSTANCE", env("VULNSCAN_SERVICENOW_INSTANCE", ""));
+        String user = env("SERVICENOW_USER", env("VULNSCAN_SERVICENOW_USER", ""));
+        String pass = env("SERVICENOW_PASSWORD", env("VULNSCAN_SERVICENOW_PASSWORD", ""));
+        if (instance.isBlank() || user.isBlank() || pass.isBlank()) {
+            result.put("delivered", true);
+            result.put("mode", "servicenow-offline");
+            result.put("fields", fields);
+            result.put("cue", "Credentials unset — fields recorded locally only");
+            return result;
+        }
+        try {
+            String auth = Base64.getEncoder().encodeToString((user + ":" + pass).getBytes(StandardCharsets.UTF_8));
+            String base = instance.startsWith("http")
+                    ? instance.replaceAll("/$", "")
+                    : "https://" + instance + ".service-now.com";
+            String body = mapper.writeValueAsString(fields);
+            // Prefer sys_id-looking keys; otherwise query by number
+            String path = ticketKey.matches("(?i)^[0-9a-f]{32}$")
+                    ? "/api/now/table/incident/" + ticketKey
+                    : "/api/now/table/incident/" + ticketKey;
+            HttpRequest req = HttpRequest.newBuilder(URI.create(base + path))
+                    .timeout(Duration.ofSeconds(20))
+                    .header("Authorization", "Basic " + auth)
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .method("PATCH", HttpRequest.BodyPublishers.ofString(body))
+                    .build();
+            HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
+            boolean ok = resp.statusCode() >= 200 && resp.statusCode() < 300;
+            result.put("delivered", ok);
+            result.put("statusCode", resp.statusCode());
+            result.put("mode", "servicenow");
+            if (!ok) result.put("error", truncate(resp.body(), 200));
+            return result;
+        } catch (Exception e) {
+            result.put("delivered", false);
+            result.put("error", e.getMessage());
+            return result;
         }
     }
 

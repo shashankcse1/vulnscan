@@ -14,7 +14,11 @@ class KubeHunterRunnerTest {
 
     @Test
     void parseJsonMapsVulnerabilities() {
-        KubeHunterRunner runner = new KubeHunterRunner(mock(ProcessRunner.class), new VulnScanProperties());
+        KubeHunterCatalogSyncService catalog = mock(KubeHunterCatalogSyncService.class);
+        org.mockito.Mockito.when(catalog.lookup(org.mockito.ArgumentMatchers.anyString(),
+                        org.mockito.ArgumentMatchers.any()))
+                .thenReturn(java.util.Map.of("found", false));
+        KubeHunterRunner runner = new KubeHunterRunner(mock(ProcessRunner.class), new VulnScanProperties(), catalog);
         String json = """
                 {"vulnerabilities":[
                   {"vid":"KHV005","description":"Anonymous Authentication","severity":"high","category":"Info"}

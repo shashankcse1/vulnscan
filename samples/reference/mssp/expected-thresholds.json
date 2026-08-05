@@ -1,0 +1,13 @@
+{
+  "role": "mssp",
+  "minGrade": "C",
+  "minScorePercent": 70,
+  "maxArticleGaps": 4,
+  "airGapFreshness": "GREEN",
+  "minPathCompletionPercent": 83,
+  "msspIsolationPass": true,
+  "requirePortalCustomers": 1,
+  "minBindingsHashed": 1,
+  "requireAcceptanceFresh": true,
+  "maxAcceptanceAgeHours": 168
+}

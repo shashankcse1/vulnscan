@@ -103,6 +103,22 @@ class OssProgramOpsApiTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.cue").exists());
 
+        // Wave 270/291 — continuous weekly digest embeds EU week-ops close hint + close preview
+        mvc.perform(post("/api/v1/digests/run-scheduled")
+                        .param("kind", "weekly")
+                        .header("X-API-Key", "test-key"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.euWeekOps.weekOpsCloseHint")
+                        .value("POST /api/v1/compliance/eu/path/week-ops-close"))
+                .andExpect(jsonPath("$.euWeekOps.wave").value(org.hamcrest.Matchers.greaterThanOrEqualTo(274)))
+                .andExpect(jsonPath("$.weekOpsClosePreview.dryRun").value(true))
+                .andExpect(jsonPath("$.weekOpsClosePreview.cue").value("SCHEDULED_WEEK_OPS_LITE"))
+                .andExpect(jsonPath("$.counselGapBrief.gapCount").exists())
+                .andExpect(jsonPath("$.sarifMergeSummary.itemCount").exists())
+                .andExpect(jsonPath("$.sarifMergeSummary.taggedCount").exists())
+                .andExpect(jsonPath("$.euEvidenceGateSummary.gapCount").exists())
+                .andExpect(jsonPath("$.euEvidenceGateSummary.passed").exists());
+
         // CODE scan with changedFiles filter (no git required)
         mvc.perform(post("/api/v1/scans")
                         .header("X-API-Key", "test-key")

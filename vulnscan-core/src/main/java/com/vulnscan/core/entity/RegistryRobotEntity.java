@@ -29,6 +29,9 @@ public class RegistryRobotEntity {
     @Column(length = 255)
     private String createdBy;
     private Instant revokedAt;
+    /** Wave 97 — Harbor robot id when synced from live API. */
+    @Column(length = 128)
+    private String externalId;
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -50,4 +53,6 @@ public class RegistryRobotEntity {
     public void setCreatedBy(String createdBy) { this.createdBy = createdBy; }
     public Instant getRevokedAt() { return revokedAt; }
     public void setRevokedAt(Instant revokedAt) { this.revokedAt = revokedAt; }
+    public String getExternalId() { return externalId; }
+    public void setExternalId(String externalId) { this.externalId = externalId; }
 }

@@ -5,7 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vulnscan.core.domain.FindingCategory;
 import com.vulnscan.core.domain.Severity;
 import com.vulnscan.core.spi.FindingDraft;
+import com.vulnscan.engine.external.DockleCatalogSyncService;
 import com.vulnscan.engine.external.ProcessRunner;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
@@ -39,10 +41,14 @@ public class BuiltinContainerEngine {
     private final ProcessRunner processRunner;
     private final ObjectMapper mapper = new ObjectMapper();
     private final BuiltinScaEngine scaEngine;
+    private final DockleCatalogSyncService dockleCatalogSync;
 
-    public BuiltinContainerEngine(ProcessRunner processRunner, BuiltinScaEngine scaEngine) {
+    public BuiltinContainerEngine(ProcessRunner processRunner,
+                                  BuiltinScaEngine scaEngine,
+                                  @Autowired(required = false) DockleCatalogSyncService dockleCatalogSync) {
         this.processRunner = processRunner;
         this.scaEngine = scaEngine;
+        this.dockleCatalogSync = dockleCatalogSync;
     }
 
     public List<FindingDraft> scanImage(String image) {
@@ -53,7 +59,7 @@ public class BuiltinContainerEngine {
         Path asPath = Path.of(ref);
         if (Files.exists(asPath)) {
             findings.addAll(scanLocalArtifact(asPath));
-            return findings;
+            return enrichFindings(findings);
         }
 
         if (processRunner.commandExists("docker")) {
@@ -73,7 +79,7 @@ public class BuiltinContainerEngine {
                     .setRawTool("builtin-container")
                     .setFingerprint("container|unavailable|" + ref));
         }
-        return findings;
+        return enrichFindings(findings);
     }
 
     private List<FindingDraft> referencePolicyFindings(String ref) {
@@ -91,7 +97,7 @@ public class BuiltinContainerEngine {
                     .setSeverity(Severity.MEDIUM)
                     .setCategory(FindingCategory.MISCONFIG)
                     .setLocation(ref)
-                    .setComplianceTags("CIS-Docker-4.1")
+                    .setComplianceTags("CIS-Docker-4.1|CIS-DI-0005")
                     .setRemediation("Pin images as repo@sha256:<digest>.")
                     .setEngineUsed("builtin-container@0.1")
                     .setRawTool("builtin-container")
@@ -128,7 +134,7 @@ public class BuiltinContainerEngine {
                         .setSeverity(Severity.HIGH)
                         .setCategory(FindingCategory.MISCONFIG)
                         .setLocation(ref)
-                        .setComplianceTags("CIS-Docker-4.1")
+                        .setComplianceTags("CIS-Docker-4.1|CIS-DI-0001")
                         .setRemediation("Set USER to a non-root uid in the Dockerfile.")
                         .setEngineUsed("builtin-container@0.1")
                         .setRawTool(cli)
@@ -164,7 +170,49 @@ public class BuiltinContainerEngine {
                     .setEngineUsed("builtin-container@0.1")
                     .setRawTool("builtin-container"));
         }
+        return enrichFindings(findings);
+    }
+
+    private List<FindingDraft> enrichFindings(List<FindingDraft> findings) {
+        if (dockleCatalogSync == null) return findings;
+        for (int i = 0; i < findings.size(); i++) {
+            findings.set(i, enrichFromDockleCatalog(findings.get(i)));
+        }
         return findings;
+    }
+
+    /** Wave 123 — append Dockle catalog title/severity hints for CIS-DI / container checks. */
+    private FindingDraft enrichFromDockleCatalog(FindingDraft draft) {
+        if (dockleCatalogSync == null || draft == null) return draft;
+        String checkId = dockleCatalogSync.resolveCheckId(
+                draft.getComplianceTags(), draft.getTitle(), draft.getDescription());
+        if (checkId == null) return draft;
+        try {
+            java.util.Map<String, Object> lookup = dockleCatalogSync.lookup(checkId, null);
+            if (!Boolean.TRUE.equals(lookup.get("found"))) return draft;
+            Object items = lookup.get("items");
+            if (!(items instanceof List<?> list) || list.isEmpty() || !(list.get(0) instanceof java.util.Map<?, ?> row)) {
+                return draft;
+            }
+            Object title = row.get("title");
+            Object catalogSev = row.get("severity");
+            if (title != null && !String.valueOf(title).isBlank()) {
+                draft.setDescription(draft.getDescription() + " · Dockle " + checkId + ": " + title);
+                String rem = draft.getRemediation();
+                draft.setRemediation((rem == null || rem.isBlank() ? "" : rem + " · ")
+                        + "Dockle hint: " + title);
+            }
+            String tags = draft.getComplianceTags();
+            if (tags == null || tags.isBlank()) {
+                draft.setComplianceTags("DOCKLE|" + checkId);
+            } else if (!tags.contains("DOCKLE|")) {
+                draft.setComplianceTags(tags + "|DOCKLE|" + checkId
+                        + (catalogSev != null && !String.valueOf(catalogSev).isBlank()
+                        ? "|SEV=" + catalogSev : ""));
+            }
+        } catch (Exception ignored) {
+        }
+        return draft;
     }
 
     private List<FindingDraft> scanLocalArtifact(Path path) {

@@ -81,15 +81,21 @@ public class KubernetesScanner implements VulnerabilityScanner {
         String engine = "builtin-k8s@0.1";
         boolean preferBench = !"false".equalsIgnoreCase(request.option("kubeBench", "true"));
         if (preferBench && kubeBenchRunner.available()) {
-            List<FindingDraft> cis = kubeBenchRunner.scanCluster();
+            String benchmark = request.option("kubeBenchBenchmark", null);
+            if (benchmark == null || benchmark.isBlank()) {
+                benchmark = request.option("benchmark", null);
+            }
+            List<FindingDraft> cis = kubeBenchRunner.scanCluster(benchmark);
             if (!cis.isEmpty()) {
                 findings.addAll(cis);
                 engine = "kube-bench";
             }
         }
-        // kube-hunter is opt-in (noisy network probes)
+        // kube-hunter is opt-in (noisy network probes); Wave 118: kubeHunterActive → --active
         if ("true".equalsIgnoreCase(request.option("kubeHunter", "false")) && kubeHunterRunner.available()) {
-            List<FindingDraft> hunt = kubeHunterRunner.scanRemote();
+            boolean active = "true".equalsIgnoreCase(request.option("kubeHunterActive", "false"))
+                    || "true".equalsIgnoreCase(request.option("active", "false"));
+            List<FindingDraft> hunt = kubeHunterRunner.scanRemote(active);
             if (!hunt.isEmpty()) {
                 findings.addAll(hunt);
                 engine = engine.contains("kube-bench") ? "kube-bench+kube-hunter" : "kube-hunter";

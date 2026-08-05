@@ -1,0 +1,24 @@
+# Wave 306 — fail CI when CRA/NIS2 evidence gaps remain
+name: VulnScan EU evidence gap gate
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  eu-evidence-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate CRA/NIS2 evidence gaps
+        env:
+          VULNSCAN_URL: ${{ secrets.VULNSCAN_URL }}
+          VULNSCAN_API_KEY: ${{ secrets.VULNSCAN_API_KEY }}
+        run: |
+          set -euo pipefail
+          RESP=$(curl -sS -X POST "${VULNSCAN_URL}/api/v1/compliance/eu/evidence-gap-gate/evaluate" \
+            -H "X-API-Key: ${VULNSCAN_API_KEY}" \
+            -H 'Content-Type: application/json' \
+            -d '{"failOn":["CRA","NIS2"],"maxGaps":0,"dryRun":true}')
+          echo "$RESP" | jq '.euEvidenceGate|{passed,gapCount,gaps}'
+          echo "$RESP" | jq -e '.euEvidenceGate.passed == true'
+          # Wave 318 — optional SARIF tag dimension after sync+tag-articles:
+          # curl ... -d '{"failOn":["SARIF"],"maxUntagged":0,"minTagged":1,"dryRun":true}'

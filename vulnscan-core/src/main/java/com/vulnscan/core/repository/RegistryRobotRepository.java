@@ -10,4 +10,6 @@ import java.util.UUID;
 public interface RegistryRobotRepository extends JpaRepository<RegistryRobotEntity, UUID> {
     List<RegistryRobotEntity> findByProjectIdOrderByCreatedAtDesc(UUID projectId);
     Optional<RegistryRobotEntity> findByTokenHashAndRevokedAtIsNull(String tokenHash);
+    Optional<RegistryRobotEntity> findByExternalId(String externalId);
+    Optional<RegistryRobotEntity> findByProjectIdAndName(UUID projectId, String name);
 }

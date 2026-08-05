@@ -34,7 +34,8 @@ function truncate(s, n = 40) {
 
 export function AccessPage() {
   const summary = useAsync(() => CnappApi.accessSummary(), [])
-  const nhi = useAsync(() => CnappApi.ciemNhi(25), [])
+  const nhi = useAsync(() => CnappApi.nhiGovernance(50).catch(() => CnappApi.ciemNhi(25)), [])
+  const challenges = useAsync(() => CnappApi.nhiChallenges().catch(() => null), [])
   const trusts = useAsync(() => CnappApi.ciemTrusts(25), [])
   const accessIssues = useAsync(() => CnappApi.accessIssues(20), [])
   const sod = useAsync(() => CnappApi.sodConflicts(20).catch(() => null), [])
@@ -68,6 +69,7 @@ export function AccessPage() {
 
   const s = summary.data || {}
   const n = nhi.data || {}
+  const ch = challenges.data || {}
   const t = trusts.data || {}
   const ai = accessIssues.data || {}
   const sodData = sod.data || {}
@@ -75,6 +77,7 @@ export function AccessPage() {
   const tv = trustViz.data || {}
 
   const nhiRows = n.principals || n.identities || n.results || []
+  const challengeRows = (ch.challenges || []).filter((c) => c.open)
   const trustRows = t.trusts || t.results || []
   const issueRows = ai.issues || []
   const sodRows = sodData.conflicts || []
@@ -169,29 +172,49 @@ export function AccessPage() {
               Export access review CSV
             </button>
             <button className="btn" type="button" onClick={() => {
-              summary.reload(); nhi.reload(); trusts.reload(); accessIssues.reload()
+              summary.reload(); nhi.reload(); challenges.reload()
+              trusts.reload(); accessIssues.reload()
               sod.reload(); standing.reload(); trustViz.reload()
             }}>Refresh</button>
           </>
         }
       />
-      <ErrorBanner error={summary.error || nhi.error || trusts.error || accessIssues.error} />
+      <ErrorBanner error={summary.error || nhi.error || challenges.error || trusts.error || accessIssues.error} />
       {reviewMsg ? <p className="muted mono">{reviewMsg}</p> : null}
       <MetricRow
         items={[
           { label: 'Principals', value: pick(s, ['principals', 'principalCount', 'totalPrincipals'], '—') },
-          { label: 'Non-human identities', value: pick(s, ['nhi', 'nhiCount', 'nonHumanCount'], '—') },
-          { label: 'Admins', value: pick(s, ['admins', 'adminCount', 'adminEquivalentCount'], '—'), tone: 'crit' },
+          { label: 'Non-human identities', value: pick(s, ['nhi', 'nhiCount', 'nonHumanCount'], pick(n, ['nhi', 'nhiCount'], '—')) },
+          { label: 'Ownerless NHI', value: pick(s, ['ownerlessNhi'], pick(n, ['ownerless'], '—')), tone: 'crit' },
+          { label: 'Agentic NHI', value: pick(s, ['agenticNhi'], pick(n, ['agentic'], '—')) },
+          { label: 'Open NHI challenges', value: pick(ch, ['openCount'], challengeRows.length || '—'), tone: 'crit' },
           { label: 'Unused admins', value: pick(s, ['unusedAdmins', 'unusedAdminCount'], '—'), tone: 'crit' },
-          { label: 'Data reach', value: pick(s, ['dataReach', 'dataReachCount', 'dataReachEdges'], '—') },
           { label: 'Access edges', value: pick(s, ['accessEdges', 'accessEdgeCount', 'edgeCount', 'edges'], '—') },
         ]}
       />
 
       <section className="panel">
         <div className="panel-head">
-          <h2>Non-human identities (CIEM)</h2>
-          <p>Service accounts, roles, and keys — see Issues → Risky principals for the human/NHI risk ranking</p>
+          <h2>Open NHI challenges</h2>
+          <p>Industry gaps still present in this inventory — ownership, lifecycle, rotation, standing privilege, agentic AI, trust, blast radius</p>
+        </div>
+        <DataTable
+          rows={challengeRows}
+          empty="No open NHI challenges in current inventory"
+          columns={[
+            { key: 'title', label: 'Challenge', render: (r) => r.title || r.id || '—' },
+            { key: 'severity', label: 'Severity', render: (r) => <SeverityBadge severity={r.severity} /> },
+            { key: 'count', label: 'Affected', render: (r) => r.count ?? '—' },
+            { key: 'description', label: 'Why it matters', render: (r) => truncate(r.description, 80) },
+            { key: 'nextStep', label: 'Next step', render: (r) => <span className="mono">{truncate(r.nextStep, 56)}</span> },
+          ]}
+        />
+      </section>
+
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Non-human identities (governance)</h2>
+          <p>Ownership, lifecycle, agentic flags, and unified risk — not Veza/IdP SaaS</p>
         </div>
         <p className="muted" style={{ marginTop: '-0.5rem' }}>
           <Link to="/issues">Open risky principals ranking in Issues →</Link>
@@ -201,11 +224,27 @@ export function AccessPage() {
           empty="No non-human identities — run CLOUD_INVENTORY / CIEM"
           columns={[
             { key: 'principal', label: 'Principal', render: (r) => <span className="mono">{r.principal || r.name || '—'}</span> },
-            { key: 'provider', label: 'Provider', render: (r) => r.provider || '—' },
             { key: 'kind', label: 'Kind', render: (r) => r.kind || r.type || '—' },
+            { key: 'lifecycle', label: 'Lifecycle', render: (r) => r.lifecycle || r.lifecycleStatus || '—' },
+            { key: 'owners', label: 'Owner', render: (r) => {
+              if (r.ownerless) return '—'
+              const o = r.owners || r.assignee
+              if (Array.isArray(o)) return o[0] || '—'
+              return o || '—'
+            } },
             { key: 'adminEquivalent', label: 'Admin', render: (r) => (r.adminEquivalent ? 'yes' : 'no') },
-            { key: 'unused', label: 'Unused', render: (r) => (r.unused ? 'yes' : 'no') },
-            { key: 'lastUsed', label: 'Last used', render: (r) => <span className="mono">{r.lastUsed || r.lastUsedAt || '—'}</span> },
+            { key: 'agentic', label: 'Agentic', render: (r) => (r.agentic ? 'yes' : 'no') },
+            { key: 'riskScore', label: 'Risk', render: (r) => (
+              <span>
+                <SeverityBadge severity={r.severity} />{' '}
+                <span className="mono">{r.riskScore ?? '—'}</span>
+              </span>
+            ) },
+            { key: 'challenges', label: 'Gaps', render: (r) => {
+              const tags = r.challenges || r.challengeTags || []
+              if (!Array.isArray(tags) || !tags.length) return '—'
+              return truncate(tags.filter((t) => t !== 'GOVERNED').join(', '), 36)
+            } },
           ]}
         />
       </section>

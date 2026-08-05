@@ -396,6 +396,120 @@ public class LeadershipScorecardService {
                 "Non-Java IAST is a contract stub — real Node/.NET/Python agents deferred."));
         gaps.add(gap("FULL_JIRA_SYNC", "lite",
                 "Ticket sync is status/comment/assignee lite — not full custom-field/attachment SaaS."));
+        gaps.add(gap("ENISA_LIVE_FILING", "non-goal",
+                "No ENISA live incident/advisory filing SaaS — authority packs are export cues only."));
+        gaps.add(gap("EIDAS_QES_TSP", "non-goal",
+                "QES handoff is a return-receipt cue — not an eIDAS QTSP / HSM / Rekor product."));
+        gaps.add(gap("MSSP_SAAS_TDE", "non-goal",
+                "MSSP portal is tenant-scoped lite — not encrypted multi-tenant SaaS / DB TDE."));
+        gaps.add(gap("OFFLINE_VERIFY_REKOR", "lite",
+                "Capsule offline verify is Ed25519 PEM (server or --local) — not Rekor/Fulcio transparency."));
+        gaps.add(gap("NOTIFIED_BODY_CERT", "non-goal",
+                "Reference acceptance / evaluator share are self-attested kits — not notified-body certification."));
+        gaps.add(gap("GATE_ACCEPTANCE_FRESHNESS", "lite",
+                "Gate requireAcceptanceFresh / share history detail cues are self-attested freshness floors — not accreditation."));
+        gaps.add(gap("PROOF_QES_RECEIPT_LITE", "lite",
+                "Proof-board QES/receipt excerpts are operator cues — not eIDAS QTSP return or Rekor transparency."));
+        gaps.add(gap("WEEK_OPS_CLOSE_LITE", "lite",
+                "Week-ops close orchestrates isolation + acceptance + share — not a SOAR/incident playbook product."));
+        gaps.add(gap("PATH_COMPLETE_WEEK_OPS_LITE", "lite",
+                "Path-complete nextAction and digest weekOpsCloseHint are operator cues — not auto-scheduled close."));
+        gaps.add(gap("CVD_REPORTER_STATUS_LITE", "lite",
+                "Public CVD tracking token status is hash-only redacted lookup — not bug-bounty platform / not ENISA filing."));
+        gaps.add(gap("DORA_CONCENTRATION_LITE", "lite",
+                "DORA ICT concentration board is heuristic provider roll-up — not ESMA/ECB supervisory filing SaaS."));
+        gaps.add(gap("COUNSEL_GAP_BRIEF_LITE", "lite",
+                "Counsel gap-brief memo is operator briefing — not legal advice / not outside-counsel work product."));
+        gaps.add(gap("QES_DOC_ATTACH_LITE", "lite",
+                "QES handoff DoC attach is export-hash cue — not eIDAS QES / not HSM / not Rekor."));
+        gaps.add(gap("NIS2_ENTITY_REGISTRY_LITE", "lite",
+                "NIS2 entity registry is in-memory per-JVM lab list — not national entity registry SaaS."));
+        gaps.add(gap("CAPSULE_CUSTODY_LITE", "lite",
+                "Capsule custody chain is SEALED→EXPORT→RECEIPT→WAREHOUSE cue — not full chain-of-custody product."));
+        gaps.add(gap("COUNSEL_I18N_LITE", "lite",
+                "Counsel pack DE/FR/NL stubs fall back to EN — not certified legal translation."));
+        gaps.add(gap("NIS2_ART21_MEASURES_LITE", "lite",
+                "NIS2 Art.21 measures library is in-memory lab catalog — not full ISMS / not ENISA filing."));
+        gaps.add(gap("DORA_TLPT_ICT_INCIDENT_LITE", "lite",
+                "DORA TLPT/ICT-incident packs are campaign shells — not ESMA/ECB live filing."));
+        gaps.add(gap("CRA_PRODUCT_LINE_ROLLUP_LITE", "lite",
+                "CRA product-line rollup groups lab products — not notified-body / not full Annex VII CMS."));
+        gaps.add(gap("SCHEDULED_WEEK_OPS_LITE", "lite",
+                "Scheduled week-ops close preview is dry-run only — not auto-scheduled SOAR close."));
+        gaps.add(gap("NIS2_ENTITY_MEASURES_COVERAGE_LITE", "lite",
+                "NIS2 entity × Art.21 coverage matrix is heuristic — not national registry SaaS."));
+        gaps.add(gap("KUBESCAPE_EVAL_LITE", "lite",
+                "Kubescape evaluate is catalog-heuristic + optional binary — not live KSPM SaaS / not Wiz KSPM."));
+        gaps.add(gap("KICS_EVAL_LITE", "lite",
+                "KICS evaluate is seed IaC heuristics — not Checkov replacement SaaS / not Wiz IaC."));
+        gaps.add(gap("GATEKEEPER_EVAL_LITE", "lite",
+                "Gatekeeper evaluate is offline catalog heuristics — not live admission webhook product."));
+        gaps.add(gap("FALCO_NIS2_EARLY_WARNING_LITE", "lite",
+                "Falco early-warning cue is draft pack — not Falco daemon / not national CSIRT portal."));
+        gaps.add(gap("CRA_SBOM_FRESHNESS_GATE_LITE", "lite",
+                "CRA SBOM freshness gate is age check — not Dependency-Track SaaS."));
+        gaps.add(gap("COSIGN_DOC_BIND_LITE", "lite",
+                "Cosign DoC bind is lab stub hash — not Sigstore Rekor transparency / not eIDAS."));
+        gaps.add(gap("PROWLER_EVAL_LITE", "lite",
+                "Prowler evaluate is catalog-heuristic CSPM — not Wiz CSPM / not live Prowler Cloud."));
+        gaps.add(gap("PROWLER_DORA_CONCENTRATION_LITE", "lite",
+                "Prowler→DORA concentration bridge is overlay cues — not ESMA/ECB supervisory filing."));
+        gaps.add(gap("SARIF_MERGE_BOARD_LITE", "lite",
+                "SARIF merge board is fingerprint multi-scanner merge — not full DefectDojo SaaS."));
+        gaps.add(gap("SARIF_EU_ARTICLE_TAGS_LITE", "lite",
+                "SARIF EU article tags are heuristic CRA/NIS2/DORA cues — not notified-body opinion."));
+        gaps.add(gap("SOVEREIGN_OFFLINE_PACK_LITE", "lite",
+                "Sovereign offline pack is Trivy/Grype+counsel digest cue — not accredited air-gap certification."));
+        gaps.add(gap("EU_EVIDENCE_CI_GATE_LITE", "lite",
+                "EU evidence gap CI gate fails builds on readiness gaps — not SOAR / not notified-body."));
+        gaps.add(gap("PROWLER_NIS2_ART21_LITE", "lite",
+                "Prowler→NIS2 Art.21 evidence bridge is catalog-heuristic — not ENISA filing / not Wiz CSPM."));
+        gaps.add(gap("SARIF_COUNSEL_AUTHORITY_EXCERPT_LITE", "lite",
+                "SARIF merge counsel/authority excerpt is operator briefing — not outside-counsel work product."));
+        gaps.add(gap("EU_EVIDENCE_GITLAB_GATE_LITE", "lite",
+                "GitLab EU evidence-gate sample + gate SARIF EU tags — not GitLab Ultimate SaaS / not SOAR."));
+        gaps.add(gap("TRIVY_GRYPE_EVAL_LITE", "lite",
+                "Trivy/Grype evaluate is catalog-heuristic — not Aqua/Anchore Enterprise / not Wiz SCA."));
+        gaps.add(gap("CRA_PORTAL_SBOM_FRESHNESS_CUE_LITE", "lite",
+                "Public CRA portal SBOM freshness cue is age check — not Dependency-Track / not notified-body portal."));
+        gaps.add(gap("WEEK_OPS_SARIF_EVIDENCE_DIGEST_LITE", "lite",
+                "Week-ops digest SARIF/evidence-gate embeds are rollups — not PagerDuty/SIEM / not GRC engine."));
+        gaps.add(gap("CHECKOV_EVAL_ART13_LITE", "lite",
+                "Checkov→Art.13 evaluate is catalog-heuristic — not Prisma/Bridgecrew SaaS."));
+        gaps.add(gap("SEMGREP_EVAL_ART13_LITE", "lite",
+                "Semgrep→Art.13 evaluate is catalog-heuristic — not Semgrep Cloud SaaS."));
+        gaps.add(gap("KUBE_BENCH_ART21_LITE", "lite",
+                "kube-bench→Art.21 evidence bridge is catalog CIS — not Aqua KSPM / not ENISA filing."));
+        gaps.add(gap("EU_GATE_SARIF_TAGS_LITE", "lite",
+                "EU evidence gate SARIF tag dimension is CI heuristic — not SOAR."));
+        gaps.add(gap("COSIGN_SYFT_ATTEST_LITE", "lite",
+                "Cosign/Syft attest deepen is lab hash cue — not Rekor / not eIDAS."));
+        gaps.add(gap("SARIF_DD_MSSP_COUNSEL_LITE", "lite",
+                "SARIF→DefectDojo export + MSSP counsel share — not DD/MSSP SaaS / not TDE."));
+        gaps.add(gap("TRIVY_ART20_LITE", "lite",
+                "Trivy→CRA Art.20 evidence is catalog-heuristic — not Aqua Enterprise / not notified-body."));
+        gaps.add(gap("GRYPE_ART20_LITE", "lite",
+                "Grype→CRA Art.20 evidence is catalog-heuristic — not Anchore Enterprise / not notified-body."));
+        gaps.add(gap("GATEKEEPER_ART21_LITE", "lite",
+                "Gatekeeper→Art.21 evidence is offline catalog — not live admission webhook."));
+        gaps.add(gap("KYVERNO_EVAL_ART21_LITE", "lite",
+                "Kyverno evaluate→Art.21 is catalog-heuristic — not Kyverno Enterprise / not ENISA."));
+        gaps.add(gap("HADOLINT_EVAL_ART13_LITE", "lite",
+                "Hadolint→Art.13 design tags are catalog heuristics — not Hadolint Cloud."));
+        gaps.add(gap("DOCKLE_EVAL_ART13_LITE", "lite",
+                "Dockle→Art.13 design tags are catalog CIS cues — not Dockle Cloud / not Aqua CIS."));
+        gaps.add(gap("TERRASCAN_EVAL_ART13_LITE", "lite",
+                "Terrascan→Art.13 evaluate is catalog-heuristic — not Accurics/Tenable SaaS."));
+        gaps.add(gap("TFSEC_EVAL_ART13_LITE", "lite",
+                "tfsec→Art.13 evaluate is catalog-heuristic — not Aqua tfsec Cloud."));
+        gaps.add(gap("GITLEAKS_EVAL_ART13_LITE", "lite",
+                "Gitleaks→Art.13 evaluate is catalog-heuristic — not GitGuardian SaaS."));
+        gaps.add(gap("EU_GATE_ART20_SCA_LITE", "lite",
+                "EU evidence gate Art.20/SCA fail dimension is CI heuristic — not SOAR / not notified-body."));
+        gaps.add(gap("NUCLEI_NIS2_EARLY_WARNING_LITE", "lite",
+                "Nuclei→NIS2 Art.23 early-warning is draft cue — not ProjectDiscovery Cloud / not CSIRT portal."));
+        gaps.add(gap("TRUFFLEHOG_EVAL_ART13_LITE", "lite",
+                "TruffleHog→Art.13 evaluate is catalog-heuristic — not TruffleHog Enterprise."));
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("gaps", gaps);

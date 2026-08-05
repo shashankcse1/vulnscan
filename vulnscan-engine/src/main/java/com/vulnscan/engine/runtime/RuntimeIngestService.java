@@ -12,6 +12,9 @@ import com.vulnscan.core.spi.FindingDraft;
 import com.vulnscan.engine.audit.AuditService;
 import com.vulnscan.engine.cnapp.AgentHostMatcher;
 import com.vulnscan.engine.cnapp.AttackPathRankerService;
+import com.vulnscan.engine.external.FalcoCatalogSyncService;
+import com.vulnscan.engine.external.OsqueryCatalogSyncService;
+import com.vulnscan.engine.external.WazuhCatalogSyncService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,7 +27,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Falcon-like runtime posture via open-source feeds: Falco alerts + osquery results.
+ * Falcon-like runtime posture via open-source feeds: Falco alerts + osquery + Wazuh.
  * Does not replace CrowdStrike agents — ingest operator-exported JSON.
  */
 @Service
@@ -33,14 +36,23 @@ public class RuntimeIngestService {
     private final EdrSyncedAssetRepository syncedAssetRepository;
     private final CloudAssetRepository assetRepository;
     private final AuditService auditService;
+    private final FalcoCatalogSyncService falcoCatalogSync;
+    private final OsqueryCatalogSyncService osqueryCatalogSync;
+    private final WazuhCatalogSyncService wazuhCatalogSync;
     private final ObjectMapper mapper = new ObjectMapper();
 
     public RuntimeIngestService(EdrSyncedAssetRepository syncedAssetRepository,
                                 CloudAssetRepository assetRepository,
-                                AuditService auditService) {
+                                AuditService auditService,
+                                FalcoCatalogSyncService falcoCatalogSync,
+                                OsqueryCatalogSyncService osqueryCatalogSync,
+                                WazuhCatalogSyncService wazuhCatalogSync) {
         this.syncedAssetRepository = syncedAssetRepository;
         this.assetRepository = assetRepository;
         this.auditService = auditService;
+        this.falcoCatalogSync = falcoCatalogSync;
+        this.osqueryCatalogSync = osqueryCatalogSync;
+        this.wazuhCatalogSync = wazuhCatalogSync;
     }
 
     @Transactional
@@ -49,6 +61,7 @@ public class RuntimeIngestService {
         int n = 0;
         int critical = 0;
         int correlated = 0;
+        int catalogHits = 0;
         for (JsonNode e : events) {
             if (n >= 200) break;
             String rule = text(e, "rule", text(e, "output_fields.rule", "falco-rule"));
@@ -57,9 +70,25 @@ public class RuntimeIngestService {
                     text(e, "output_fields.proc.aname", "unknown-host")));
             String output = text(e, "output", e.toString());
             String id = text(e, "uuid", text(e, "time", rule + "|" + host + "|" + n));
+            // Wave 116 — enrich priority from local falco_rule_cache when present
+            Map<String, Object> lookup = falcoCatalogSync.lookup(rule, null);
+            if (Boolean.TRUE.equals(lookup.get("found"))) {
+                catalogHits++;
+                Object items = lookup.get("items");
+                if (items instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Map<?, ?> row) {
+                    Object sev = row.get("severity");
+                    if (sev != null && !String.valueOf(sev).isBlank()) {
+                        priority = String.valueOf(sev);
+                    }
+                    Object mitre = row.get("mitre");
+                    if (mitre != null && !String.valueOf(mitre).isBlank()) {
+                        output = "[MITRE " + mitre + "] " + output;
+                    }
+                }
+            }
             String status = mapPriority(priority);
             if ("critical".equals(status) || "high".equals(status)) critical++;
-            upsert("falco", id, rule + " @ " + host, status, e.toString());
+            upsert("falco", id, rule + " @ " + host, status, output.isBlank() ? e.toString() : output);
             if (correlateHost(host)) correlated++;
             n++;
         }
@@ -68,7 +97,8 @@ public class RuntimeIngestService {
         out.put("ingested", n);
         out.put("criticalOrHigh", critical);
         out.put("correlatedHosts", correlated);
-        out.put("cue", "open-source Falco feed — not Falcon sensor");
+        out.put("catalogHits", catalogHits);
+        out.put("cue", "open-source Falco feed — catalog-enriched (Wave 116); not Falco Cloud / Sysdig Secure SaaS");
         return out;
     }
 
@@ -85,6 +115,7 @@ public class RuntimeIngestService {
         int n = 0;
         int listening = 0;
         int correlated = 0;
+        int catalogHits = 0;
         for (JsonNode r : rows) {
             if (n >= 300) break;
             JsonNode cols = r.path("columns").isMissingNode() ? r : r.path("columns");
@@ -101,6 +132,30 @@ public class RuntimeIngestService {
             meta.put("query", name);
             meta.put("port", port);
             meta.put("process", process);
+            // Wave 117 — enrich from local osquery_query_cache when query name matches
+            Map<String, Object> lookup = osqueryCatalogSync.lookup(name, null);
+            if (Boolean.TRUE.equals(lookup.get("found"))) {
+                catalogHits++;
+                Object items = lookup.get("items");
+                if (items instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Map<?, ?> row) {
+                    Object sev = row.get("severity");
+                    if (sev != null && !String.valueOf(sev).isBlank()) {
+                        String s = String.valueOf(sev).toUpperCase(Locale.ROOT);
+                        meta.put("catalogSeverity", s);
+                        if (("CRITICAL".equals(s) || "HIGH".equals(s)) && !pubListen) {
+                            status = "warn";
+                        }
+                    }
+                    Object platform = row.get("platform");
+                    if (platform != null && !String.valueOf(platform).isBlank()) {
+                        meta.put("catalogPlatform", platform);
+                    }
+                    Object title = row.get("title");
+                    if (title != null && !String.valueOf(title).isBlank()) {
+                        meta.put("catalogTitle", title);
+                    }
+                }
+            }
             meta.put("raw", r.toString());
             try {
                 upsert("osquery", id, host + (port.isBlank() ? "" : " :" + port), status,
@@ -116,18 +171,89 @@ public class RuntimeIngestService {
         out.put("ingested", n);
         out.put("sensitiveListeners", listening);
         out.put("correlatedHosts", correlated);
-        out.put("cue", "open-source osquery export — host posture lite");
+        out.put("catalogHits", catalogHits);
+        out.put("cue", "open-source osquery export — catalog-enriched (Wave 117); not Fleet / Kolide SaaS");
         return out;
+    }
+
+    /** Wave 119 — Wazuh alert ingest with rule-cache enrichment (not Wazuh Cloud SaaS). */
+    @Transactional
+    public Map<String, Object> ingestWazuh(Object body) {
+        List<JsonNode> events = flattenEvents(body, "alerts", "events", "data");
+        int n = 0;
+        int critical = 0;
+        int correlated = 0;
+        int catalogHits = 0;
+        for (JsonNode e : events) {
+            if (n >= 200) break;
+            JsonNode ruleNode = e.path("rule");
+            String ruleId = text(ruleNode, "id", text(e, "rule.id", text(e, "ruleId", "wazuh-rule")));
+            String ruleDesc = text(ruleNode, "description", text(e, "rule.description", ruleId));
+            String level = text(ruleNode, "level", text(e, "rule.level", text(e, "level", "7")));
+            String host = text(e, "agent.name", text(e, "hostname", text(e.path("agent"), "name", "wazuh-host")));
+            String fullLog = text(e, "full_log", text(e, "data", e.toString()));
+            String id = text(e, "id", text(e, "timestamp", ruleId + "|" + host + "|" + n));
+            String priority = mapWazuhLevel(level);
+            Map<String, Object> lookup = wazuhCatalogSync.lookup(ruleId, null);
+            if (Boolean.TRUE.equals(lookup.get("found"))) {
+                catalogHits++;
+                Object items = lookup.get("items");
+                if (items instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Map<?, ?> row) {
+                    Object sev = row.get("severity");
+                    if (sev != null && !String.valueOf(sev).isBlank()) {
+                        priority = String.valueOf(sev);
+                    }
+                    Object mitre = row.get("mitre");
+                    if (mitre != null && !String.valueOf(mitre).isBlank()) {
+                        fullLog = "[MITRE " + mitre + "] " + fullLog;
+                    }
+                    Object title = row.get("title");
+                    if (title != null && !String.valueOf(title).isBlank()) {
+                        ruleDesc = String.valueOf(title);
+                    }
+                }
+            }
+            String status = mapPriority(priority);
+            if ("critical".equals(status) || "high".equals(status)) critical++;
+            upsert("wazuh", id, ruleId + " " + ruleDesc + " @ " + host, status,
+                    fullLog.isBlank() ? e.toString() : fullLog);
+            if (correlateHost(host)) correlated++;
+            n++;
+        }
+        auditService.record("RUNTIME_WAZUH_INGEST", "api", "Wazuh", "batch", "count=" + n);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("ingested", n);
+        out.put("criticalOrHigh", critical);
+        out.put("correlatedHosts", correlated);
+        out.put("catalogHits", catalogHits);
+        out.put("cue", "open-source Wazuh alert feed — catalog-enriched (Wave 119); not Wazuh Cloud / SIEM SaaS");
+        return out;
+    }
+
+    private static String mapWazuhLevel(String level) {
+        try {
+            int lv = Integer.parseInt(level == null ? "0" : level.trim());
+            if (lv >= 12) return "CRITICAL";
+            if (lv >= 10) return "HIGH";
+            if (lv >= 7) return "MEDIUM";
+            return "LOW";
+        } catch (NumberFormatException e) {
+            return mapPriority(level);
+        }
     }
 
     public Map<String, Object> summary() {
         long falco = syncedAssetRepository.countByKind("falco");
         long osquery = syncedAssetRepository.countByKind("osquery");
+        long wazuh = syncedAssetRepository.countByKind("wazuh");
         long falcoCrit = syncedAssetRepository.findByKindOrderByNameAsc("falco").stream()
                 .filter(a -> "critical".equalsIgnoreCase(a.getStatus()) || "high".equalsIgnoreCase(a.getStatus()))
                 .count();
         long osqueryWarn = syncedAssetRepository.findByKindOrderByNameAsc("osquery").stream()
                 .filter(a -> "warn".equalsIgnoreCase(a.getStatus()))
+                .count();
+        long wazuhCrit = syncedAssetRepository.findByKindOrderByNameAsc("wazuh").stream()
+                .filter(a -> "critical".equalsIgnoreCase(a.getStatus()) || "high".equalsIgnoreCase(a.getStatus()))
                 .count();
         List<Map<String, Object>> recentFalco = new ArrayList<>();
         for (EdrSyncedAssetEntity a : syncedAssetRepository.findByKindOrderByNameAsc("falco")) {
@@ -147,16 +273,73 @@ public class RuntimeIngestService {
             recentOsquery.add(row);
             if (recentOsquery.size() >= 25) break;
         }
+        List<Map<String, Object>> recentWazuh = new ArrayList<>();
+        for (EdrSyncedAssetEntity a : syncedAssetRepository.findByKindOrderByNameAsc("wazuh")) {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("name", a.getName());
+            row.put("status", a.getStatus());
+            row.put("externalId", a.getExternalId());
+            recentWazuh.add(row);
+            if (recentWazuh.size() >= 25) break;
+        }
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("falcoEvents", falco);
         out.put("falcoCriticalOrHigh", falcoCrit);
         out.put("osqueryRows", osquery);
         out.put("osquerySensitiveListeners", osqueryWarn);
+        out.put("wazuhAlerts", wazuh);
+        out.put("wazuhCriticalOrHigh", wazuhCrit);
         out.put("recentFalco", recentFalco);
         out.put("recentOsquery", recentOsquery);
+        out.put("recentWazuh", recentWazuh);
         out.put("issueCues", issueCues(15));
         out.put("osqueryIssueCues", osqueryIssueCues(15));
-        out.put("cue", "Falco + osquery open-source runtime ingest");
+        out.put("wazuhIssueCues", wazuhIssueCues(15));
+        out.put("cue", "Falco + osquery + Wazuh open-source runtime ingest");
+        return out;
+    }
+
+    /** Issues-queue cues: high Wazuh alerts on hosts that match public compute. */
+    public List<Map<String, Object>> wazuhIssueCues(int limit) {
+        int cap = Math.max(1, Math.min(limit, 40));
+        List<CloudAssetEntity> assets = assetRepository.findAll();
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (EdrSyncedAssetEntity a : syncedAssetRepository.findByKindOrderByNameAsc("wazuh")) {
+            if (!("critical".equalsIgnoreCase(a.getStatus()) || "high".equalsIgnoreCase(a.getStatus()))) {
+                continue;
+            }
+            String host = extractHost(a.getName(), a.getMetadataJson());
+            CloudAssetEntity match = null;
+            for (CloudAssetEntity c : assets) {
+                if (!c.isPublicExposure()) continue;
+                if (!AgentHostMatcher.isCompute(c.getAssetType())) continue;
+                String name = c.getName() == null ? "" : c.getName().toLowerCase(Locale.ROOT);
+                if (!host.isBlank() && (name.contains(host) || host.contains(name))) {
+                    match = c;
+                    break;
+                }
+            }
+            Map<String, Object> issue = new LinkedHashMap<>();
+            issue.put("title", "Runtime (Wazuh): " + a.getName());
+            issue.put("severity", "critical".equalsIgnoreCase(a.getStatus()) ? "CRITICAL" : "HIGH");
+            issue.put("category", "RUNTIME");
+            issue.put("type", "WAZUH_ALERT");
+            issue.put("agentCovered", true);
+            issue.put("provider", "wazuh");
+            if (match != null) {
+                issue.put("assetId", match.getId().toString());
+                issue.put("title", "Public compute + Wazuh alert: " + match.getName());
+                issue.put("severity", "CRITICAL");
+                List<String> owners = AttackPathRankerService.ownersFromTags(match.getTagsJson());
+                issue.put("owners", owners);
+                issue.put("assignee", owners.isEmpty() ? null : owners.get(0));
+            }
+            Map<String, Object> mitre = RuntimeCorrelationService.mitreForTitle(String.valueOf(issue.get("title")));
+            issue.put("mitreTactic", mitre.get("tactic"));
+            issue.put("mitreTechnique", mitre.get("technique"));
+            out.add(issue);
+            if (out.size() >= cap) break;
+        }
         return out;
     }
 

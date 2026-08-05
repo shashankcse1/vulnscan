@@ -45,6 +45,11 @@ public class ProwlerRunner {
     }
 
     public List<FindingDraft> scan(String provider, String regionOrProject) {
+        return scan(provider, regionOrProject, null);
+    }
+
+    /** Wave 114 — optional {@code checks} (comma-separated) maps to Prowler {@code --checks}. */
+    public List<FindingDraft> scan(String provider, String regionOrProject, String checks) {
         List<FindingDraft> findings = new ArrayList<>();
         if (!available()) {
             lastError = "prowler not available on PATH";
@@ -61,6 +66,10 @@ public class ProwlerRunner {
             if ("aws".equals(p) && regionOrProject != null && !regionOrProject.isBlank()) {
                 cmd.add("-f");
                 cmd.add(regionOrProject);
+            }
+            if (checks != null && !checks.isBlank()) {
+                cmd.add("--checks");
+                cmd.add(checks.trim());
             }
             cmd.add("-M");
             cmd.add("json");

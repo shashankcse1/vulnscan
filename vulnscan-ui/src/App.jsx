@@ -11,6 +11,9 @@ import { ZeroTrustPage } from './pages/ZeroTrustPage'
 import { EdrPage } from './pages/EdrPage'
 import { InventoryPage } from './pages/InventoryPage'
 import { CompliancePage } from './pages/CompliancePage'
+import { EuCompliancePage } from './pages/EuCompliancePage'
+import { EuProofPage } from './pages/EuProofPage'
+import { MsspPortalPage } from './pages/MsspPortalPage'
 import { IssuesPage } from './pages/IssuesPage'
 import { AccessPage } from './pages/AccessPage'
 import { PosturePage } from './pages/PosturePage'
@@ -51,6 +54,9 @@ export default function App() {
           <Route path="edr" element={<EdrPage />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="compliance" element={<CompliancePage />} />
+          <Route path="eu-compliance" element={<EuCompliancePage />} />
+          <Route path="eu-compliance/proof" element={<EuProofPage />} />
+          <Route path="mssp" element={<MsspPortalPage />} />
           <Route path="issues" element={<IssuesPage />} />
           <Route path="access" element={<AccessPage />} />
           <Route path="posture" element={<PosturePage />} />

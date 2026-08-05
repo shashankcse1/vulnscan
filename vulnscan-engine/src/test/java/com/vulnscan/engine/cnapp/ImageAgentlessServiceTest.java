@@ -13,6 +13,7 @@ import com.vulnscan.core.repository.HostVulnRepository;
 import com.vulnscan.core.repository.SbomRepository;
 import com.vulnscan.core.spi.FindingDraft;
 import com.vulnscan.engine.correlate.ThreatIntelService;
+import com.vulnscan.engine.external.ChainguardCatalogSyncService;
 import com.vulnscan.engine.external.ProcessRunner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -43,10 +44,12 @@ class ImageAgentlessServiceTest {
     @Mock FindingRepository findingRepository;
     @Mock HostVulnRepository hostVulnRepository;
     @Mock ThreatIntelService threatIntel;
+    @Mock ChainguardCatalogSyncService chainguardCatalogSync;
     @InjectMocks ImageAgentlessService service;
 
     @Test
     void joinsSbomDigestToImageAndFinding() {
+        lenient().when(chainguardCatalogSync.suggestRemediationHint(anyString())).thenReturn(null);
         String dig = "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee";
         CloudAssetEntity wl = new CloudAssetEntity();
         wl.setId(UUID.randomUUID());

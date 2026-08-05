@@ -62,6 +62,10 @@ vulnscan:
     detect: ${VULNSCAN_CONTINUOUS_DETECT:}
     # Continuous Detect tick interval (ms); default 24h
     detect-ms: ${VULNSCAN_CONTINUOUS_DETECT_MS:86400000}
+    # Set true (or env VULNSCAN_CONTINUOUS_EU=true) to refresh EU readiness + optional NIS2/CVD SLA on a timer
+    eu: ${VULNSCAN_CONTINUOUS_EU:}
+    # Continuous EU compliance tick interval (ms); default 12h
+    eu-ms: ${VULNSCAN_CONTINUOUS_EU_MS:43200000}
   tools:
     trivy-path: trivy
     gitleaks-path: gitleaks

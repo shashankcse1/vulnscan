@@ -32,6 +32,11 @@ public class TruffleHogRunner {
     }
 
     public List<FindingDraft> scan(Path root, boolean onlyVerified) {
+        return scan(root, onlyVerified, null);
+    }
+
+    /** Wave 111 — optional {@code includeDetectors} maps to {@code --include-detectors}. */
+    public List<FindingDraft> scan(Path root, boolean onlyVerified, String includeDetectors) {
         List<FindingDraft> findings = new ArrayList<>();
         if (!available()) return findings;
         String tool = properties.getTools().getTrufflehogPath();
@@ -42,6 +47,10 @@ public class TruffleHogRunner {
         cmd.add("--json");
         if (onlyVerified) {
             cmd.add("--only-verified");
+        }
+        if (includeDetectors != null && !includeDetectors.isBlank()) {
+            cmd.add("--include-detectors");
+            cmd.add(includeDetectors.trim());
         }
         ProcessRunner.ProcessOutcome out = processRunner.run(cmd, 300);
         if (out.stdout() == null || out.stdout().isBlank()) return findings;

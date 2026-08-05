@@ -3,6 +3,7 @@ package com.vulnscan.server.api;
 import com.vulnscan.core.domain.Role;
 import com.vulnscan.engine.ticket.JiraFieldCatalogService;
 import com.vulnscan.engine.ticket.JiraFieldMapService;
+import com.vulnscan.engine.ticket.ServiceNowFieldCatalogService;
 import com.vulnscan.engine.ticket.TicketInboundSyncService;
 import com.vulnscan.engine.ticket.TicketingService;
 import com.vulnscan.server.security.AuthContext;
@@ -26,6 +27,7 @@ import java.util.UUID;
  * Wave 17 — inbound ticket webhooks; Wave 24 — comment/assignee sync + outbound comment API.
  * Wave 66 — Jira custom-field maps + field sync + attachment stubs.
  * Wave 79 — Jira field catalog + attachment download cues.
+ * Wave 87 — ServiceNow field catalog + thin maps.
  */
 @RestController
 @RequestMapping("/api/v1/integrations")
@@ -35,15 +37,18 @@ public class TicketInboundController {
     private final TicketingService ticketingService;
     private final JiraFieldMapService jiraFieldMapService;
     private final JiraFieldCatalogService jiraFieldCatalogService;
+    private final ServiceNowFieldCatalogService serviceNowFieldCatalogService;
 
     public TicketInboundController(TicketInboundSyncService syncService,
                                    TicketingService ticketingService,
                                    JiraFieldMapService jiraFieldMapService,
-                                   JiraFieldCatalogService jiraFieldCatalogService) {
+                                   JiraFieldCatalogService jiraFieldCatalogService,
+                                   ServiceNowFieldCatalogService serviceNowFieldCatalogService) {
         this.syncService = syncService;
         this.ticketingService = ticketingService;
         this.jiraFieldMapService = jiraFieldMapService;
         this.jiraFieldCatalogService = jiraFieldCatalogService;
+        this.serviceNowFieldCatalogService = serviceNowFieldCatalogService;
     }
 
     @PostMapping("/jira/webhook")
@@ -158,6 +163,81 @@ public class TicketInboundController {
         AuthContext.requireAtLeast(Role.ANALYST);
         try {
             return jiraFieldCatalogService.bindMap(id, body == null ? Map.of() : body,
+                    AuthContext.tenantId(), AuthContext.subject());
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+    }
+
+    /** Wave 87 — ServiceNow field catalog */
+    @GetMapping("/servicenow/field-catalog")
+    public Map<String, Object> listSnowFieldCatalog(@RequestParam(required = false) String q,
+                                                    @RequestParam(required = false) Boolean custom,
+                                                    @RequestParam(required = false) String type,
+                                                    @RequestParam(required = false) String tableName,
+                                                    @RequestParam(defaultValue = "100") int limit) {
+        AuthContext.requireAtLeast(Role.VIEWER);
+        return serviceNowFieldCatalogService.list(AuthContext.tenantId(), q, custom, type, tableName, limit);
+    }
+
+    @GetMapping("/servicenow/field-catalog/{id}")
+    public Map<String, Object> getSnowFieldCatalog(@PathVariable("id") UUID id) {
+        AuthContext.requireAtLeast(Role.VIEWER);
+        try {
+            return serviceNowFieldCatalogService.get(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+    }
+
+    @PostMapping("/servicenow/field-catalog/sync")
+    public Map<String, Object> syncSnowFieldCatalog(@RequestBody(required = false) Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
+        return serviceNowFieldCatalogService.sync(body == null ? Map.of() : body,
+                AuthContext.tenantId(), AuthContext.subject());
+    }
+
+    @GetMapping("/servicenow/field-maps")
+    public Map<String, Object> listSnowFieldMaps() {
+        AuthContext.requireAtLeast(Role.VIEWER);
+        return serviceNowFieldCatalogService.listMaps(AuthContext.tenantId());
+    }
+
+    @PostMapping("/servicenow/field-maps")
+    public Map<String, Object> createSnowFieldMap(@RequestBody(required = false) Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
+        try {
+            return serviceNowFieldCatalogService.createMap(body == null ? Map.of() : body,
+                    AuthContext.tenantId(), AuthContext.subject());
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+    }
+
+    @PostMapping("/servicenow/field-maps/preview")
+    public Map<String, Object> previewSnowFieldMaps(@RequestBody(required = false) Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.VIEWER);
+        return serviceNowFieldCatalogService.preview(body == null ? Map.of() : body, AuthContext.tenantId());
+    }
+
+    @PostMapping("/servicenow/field-maps/{id}/bind")
+    public Map<String, Object> bindSnowFieldMap(@PathVariable("id") UUID id,
+                                                @RequestBody(required = false) Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
+        try {
+            return serviceNowFieldCatalogService.bindMap(id, body == null ? Map.of() : body,
+                    AuthContext.tenantId(), AuthContext.subject());
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+    }
+
+    @PostMapping("/servicenow/tickets/{key}/fields")
+    public Map<String, Object> syncSnowFields(@PathVariable("key") String key,
+                                              @RequestBody(required = false) Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
+        try {
+            return serviceNowFieldCatalogService.syncFields(key, body == null ? Map.of() : body,
                     AuthContext.tenantId(), AuthContext.subject());
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());

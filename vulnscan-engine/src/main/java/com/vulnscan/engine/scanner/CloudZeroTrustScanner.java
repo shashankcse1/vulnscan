@@ -81,7 +81,11 @@ public class CloudZeroTrustScanner implements VulnerabilityScanner {
                         : "";
                 String prowlerProvider = isLiveAzure(target, provider) ? "azure"
                         : isLiveGcp(target, provider) ? "gcp" : "aws";
-                findings.addAll(prowlerRunner.scan(prowlerProvider, region));
+                String checks = request.option("prowlerChecks", null);
+                if (checks == null || checks.isBlank()) {
+                    checks = request.option("checks", null);
+                }
+                findings.addAll(prowlerRunner.scan(prowlerProvider, region, checks));
             }
             if (isLiveAwsTarget(target, provider)) {
                 findings.addAll(awsLive.scan(

@@ -74,7 +74,7 @@ public class SemgrepRulesetService {
         out.put("count", items.size());
         out.put("rulesets", items);
         out.put("bundled", bundled);
-        out.put("cue", "Semgrep project ruleset registry — not Semgrep App / Registry SaaS sync");
+        out.put("cue", "Semgrep project ruleset registry — App catalog sync via /integrations/semgrep (Wave 86)");
         return out;
     }
 
@@ -103,6 +103,7 @@ public class SemgrepRulesetService {
         e.setLanguagesJson(writeJson(parseStringList(body.get("languages"))));
         e.setBundled(false);
         e.setEnabled(body.get("enabled") == null || Boolean.parseBoolean(String.valueOf(body.get("enabled"))));
+        e.setSource("MANUAL");
         e.setCreatedAt(Instant.now());
         e.setUpdatedAt(Instant.now());
         e.setCreatedBy(actor);
@@ -381,6 +382,7 @@ public class SemgrepRulesetService {
             e.setConfigsJson(writeJson(List.of(b.get("configs"))));
             e.setBundled(true);
             e.setEnabled(true);
+            e.setSource("BUNDLED");
             e.setCreatedAt(now);
             e.setUpdatedAt(now);
             e.setCreatedBy("system");
@@ -431,6 +433,8 @@ public class SemgrepRulesetService {
         m.put("languages", parseConfigs(e.getLanguagesJson()));
         m.put("bundled", e.isBundled());
         m.put("enabled", e.isEnabled());
+        m.put("externalId", e.getExternalId());
+        m.put("source", e.getSource());
         m.put("createdAt", e.getCreatedAt() == null ? null : e.getCreatedAt().toString());
         m.put("updatedAt", e.getUpdatedAt() == null ? null : e.getUpdatedAt().toString());
         m.put("createdBy", e.getCreatedBy());

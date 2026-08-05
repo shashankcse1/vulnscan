@@ -89,8 +89,12 @@ export function ScanDetailPage() {
   }
 
   async function runOpaGate() {
-    const policy = window.prompt('OPA gate policy (release|strict)', 'release') || 'release'
-    const result = await run(`OPA gate (${policy})`, () => ScansApi.opaGate(id, policy))
+    const policy = window.prompt('OPA gate policy (release|strict|ci) — catalog decision log', 'release') || 'release'
+    let result = await run(`OPA catalog gate (${policy})`, () =>
+      ScansApi.opaGateCatalog(id, { policy }).catch(() => null))
+    if (!result) {
+      result = await run(`OPA gate (${policy})`, () => ScansApi.opaGate(id, policy))
+    }
     if (result) setGate({ ...result, opa: true })
   }
 

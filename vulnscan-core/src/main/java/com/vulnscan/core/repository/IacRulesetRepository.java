@@ -12,5 +12,8 @@ public interface IacRulesetRepository extends JpaRepository<IacRulesetEntity, UU
     List<IacRulesetEntity> findByTenantIdOrTenantIdIsNullOrderByNameAsc(UUID tenantId);
     List<IacRulesetEntity> findByEnabledTrueOrderByNameAsc();
     Optional<IacRulesetEntity> findByTenantIdIsNullAndNameIgnoreCase(String name);
+    Optional<IacRulesetEntity> findByExternalId(String externalId);
+    Optional<IacRulesetEntity> findByTenantIdAndExternalId(UUID tenantId, String externalId);
     long countByBundledTrue();
+    long countBySource(String source);
 }

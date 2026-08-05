@@ -11,5 +11,8 @@ public interface NucleiTemplatesetRepository extends JpaRepository<NucleiTemplat
     List<NucleiTemplatesetEntity> findByTenantIdIsNullOrderByNameAsc();
     List<NucleiTemplatesetEntity> findByTenantIdOrTenantIdIsNullOrderByNameAsc(UUID tenantId);
     Optional<NucleiTemplatesetEntity> findByTenantIdIsNullAndNameIgnoreCase(String name);
+    Optional<NucleiTemplatesetEntity> findByExternalId(String externalId);
+    Optional<NucleiTemplatesetEntity> findByTenantIdAndExternalId(UUID tenantId, String externalId);
     long countByBundledTrue();
+    long countBySource(String source);
 }
