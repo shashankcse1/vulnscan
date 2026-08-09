@@ -1,6 +1,10 @@
 # VulnScan
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Production-oriented vulnerability scanning platform (Spring Boot): code, containers, registries, IaC, **secret leak detection in repos**, Kubernetes, network/web/API, licenses, SBOM, provenance, agent gaps, and Zero Trust — with **external tools when present** and **real builtin engines when not**.
+
+Licensed under the [MIT License](LICENSE).
 
 Secrets scanning finds credentials **hardcoded or printed/logged in source** (e.g. `System.out.println(password)`, `console.log(apiKey)`). It is **not** a vault/secret-management product.
 
@@ -424,3 +428,7 @@ export VULNSCAN_OIDC_AUDIENCE='vulnscan-api'                       # optional au
 Prod uses PostgreSQL + Flyway (`ddl-auto=validate`). Startup fails if path roots are empty or neither API key nor OIDC/SAML is configured. K8s sample ConfigMap sets `VULNSCAN_EDR_ACTIONS=false` and `VULNSCAN_ALLOWED_PATHS`. PoC walkthrough: `samples/poc/README.md`.
 
 See `docs/DESIGN.md` for architecture and competitive positioning.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

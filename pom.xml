@@ -17,6 +17,14 @@
     <packaging>pom</packaging>
     <name>VulnScan</name>
     <description>Vulnerability scanning platform for web apps, Kubernetes, containers, and Java code</description>
+    <url>https://github.com/shashankcse1/vulnscan</url>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <modules>
         <module>vulnscan-core</module>
