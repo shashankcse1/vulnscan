@@ -45,8 +45,11 @@ public class ProwlerEvaluateService {
         boolean dryRun = body == null || body.get("dryRun") == null
                 || Boolean.parseBoolean(String.valueOf(body.get("dryRun")));
         boolean forceSeed = body != null && Boolean.parseBoolean(String.valueOf(body.get("forceSeed")));
+        String preferred = body != null && body.get("mode") != null
+                ? String.valueOf(body.get("mode")).trim().toUpperCase(Locale.ROOT) : "CATALOG";
+        boolean wantLive = "LIVE".equals(preferred) || "BINARY".equals(preferred);
 
-        ensureCatalog(tenantId, actor, forceSeed);
+        ensureCatalog(tenantId, actor, forceSeed || wantLive);
 
         boolean binary = false;
         ProwlerRunner runner = prowlerRunnerProvider.getIfAvailable();
@@ -76,21 +79,30 @@ public class ProwlerEvaluateService {
             }
         }
 
+        String mode;
+        if (wantLive && binary) mode = "live-binary";
+        else if (wantLive) mode = "live-fallback-catalog";
+        else mode = binary ? "binary-available" : "catalog-eval";
+
         if (!dryRun) {
-            auditService.record("PROWLER_EVALUATE", actor, "ProwlerEvaluate", null,
+            auditService.record("PROWLER_EVALUATE", actor, "ProwlerEvaluate", mode,
                     "failed=" + failed.size(), tenantId);
         }
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("dryRun", dryRun);
-        out.put("mode", binary ? "binary-available" : "catalog-eval");
+        out.put("mode", mode);
+        out.put("preferredMode", preferred);
         out.put("evaluated", checks.size());
         out.put("passed", pass);
         out.put("failed", failed.size());
         out.put("failedChecks", failed);
-        out.put("binaryScan", Map.of("available", binary));
-        out.put("wave", 301);
-        out.put("cue", CUE);
+        out.put("binaryScan", Map.of("available", binary, "liveRequested", wantLive));
+        // Wave 381 deepens LIVE mode; catalog-only callers keep Wave 301 identity
+        out.put("wave", wantLive ? 381 : 301);
+        out.put("cue", wantLive
+                ? "Prowler LIVE evaluate lite — optional binary + catalog fallback; not Prowler Cloud / not Wiz CSPM"
+                : CUE);
         return out;
     }
 

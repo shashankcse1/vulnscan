@@ -8,3 +8,16 @@ deny:
   - GPL-3.0
   - AGPL-3.0
   - SSPL-1.0
+# Wave 357 — optional license groups (merged with built-ins)
+groups:
+  permissive:
+    - Apache-2.0
+    - MIT
+    - BSD-3-Clause
+    - BSD-2-Clause
+    - ISC
+  copyleft:
+    - GPL-3.0
+    - AGPL-3.0
+  proprietary-risk:
+    - SSPL-1.0

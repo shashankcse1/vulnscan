@@ -36,7 +36,7 @@ class EuEvidenceGapGateApiTest {
                         .content("{\"failOn\":[\"CRA\",\"NIS2\"],\"maxGaps\":999,\"dryRun\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.euEvidenceGate.passed").value(true))
-                .andExpect(jsonPath("$.euEvidenceGate.wave").value(332))
+                .andExpect(jsonPath("$.euEvidenceGate.wave").value(530))
                 .andExpect(jsonPath("$.euEvidenceGate.gapCount").value(notNullValue()));
 
         mvc.perform(post("/api/v1/compliance/eu/evidence-gap-gate/evaluate")
@@ -53,6 +53,6 @@ class EuEvidenceGapGateApiTest {
                         .content("{\"failOn\":[\"SARIF\"],\"maxGaps\":0,\"dryRun\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.euEvidenceGate.passed").value(false))
-                .andExpect(jsonPath("$.euEvidenceGate.wave").value(332));
+                .andExpect(jsonPath("$.euEvidenceGate.wave").value(530));
     }
 }

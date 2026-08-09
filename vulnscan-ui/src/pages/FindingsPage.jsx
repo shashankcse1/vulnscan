@@ -13,21 +13,38 @@ export function FindingsPage() {
   const nav = useNavigate()
   const [severity, setSeverity] = useState('')
   const [category, setCategory] = useState('')
+  const [status, setStatus] = useState('')
+  const [branch, setBranch] = useState('')
+  const [projectVersion, setProjectVersion] = useState('')
+  const [scopeMode, setScopeMode] = useState(false)
   const [reachableOnly, setReachableOnly] = useState(false)
   const [query, setQuery] = useState('')
   const [pageSize, setPageSize] = useState(50)
   const [page, setPage] = useState(0)
-  // severity/category/reachable/q/limit/page are all sent to the server (GET /findings); it
-  // returns at most `pageSize` rows for this page, so we can't know the total page count —
-  // Next stays enabled as long as the page came back full.
+  // severity/category/status/reachable/q/limit/page → GET /findings; branch/version → POST by-scope (Wave 345).
   const { data, error, reload } = useAsync(
-    () => FindingsApi.feed({
-      severity, category, reachable: reachableOnly, q: query || undefined, limit: pageSize, page,
-    }),
-    [severity, category, reachableOnly, query, pageSize, page],
+    () => {
+      if (scopeMode && (branch.trim() || projectVersion.trim())) {
+        return FindingsApi.byScope({
+          branch: branch.trim() || undefined,
+          projectVersion: projectVersion.trim() || undefined,
+          limit: pageSize,
+        }).then((r) => r.items || [])
+      }
+      return FindingsApi.feed({
+        severity,
+        category,
+        status: status || undefined,
+        reachable: reachableOnly,
+        q: query || undefined,
+        limit: pageSize,
+        page,
+      })
+    },
+    [severity, category, status, reachableOnly, query, pageSize, page, scopeMode, branch, projectVersion],
   )
   const rows = data || []
-  const hasNext = rows.length >= pageSize
+  const hasNext = !scopeMode && rows.length >= pageSize
   const [busy, setBusy] = useState(false)
   const [actionErr, setActionErr] = useState(null)
   const [msg, setMsg] = useState(null)
@@ -91,14 +108,72 @@ export function FindingsPage() {
               type="button"
               disabled={busy || !rows.length}
               onClick={() => act(async () => {
-                const status = window.prompt('Bulk status for visible page (OPEN|FIXED|ACCEPTED|FALSE_POSITIVE)', 'ACCEPTED')
-                if (!status) return 'Cancelled'
+                const next = window.prompt('Bulk status for visible page (OPEN|FIXED|ACCEPTED|FALSE_POSITIVE)', 'ACCEPTED')
+                if (!next) return 'Cancelled'
                 const ids = rows.map((r) => r.id)
-                const r = await FindingsApi.bulkStatus(ids, status)
+                const r = await FindingsApi.bulkStatus(ids, next)
                 return `Bulk status → ${r.status}: ${r.updated} updated`
               })}
             >
               Bulk status
+            </button>
+            <button
+              className="btn"
+              type="button"
+              disabled={busy}
+              title="Wave 343 — fingerprint auto-resolve dry-run"
+              onClick={() => act(async () => {
+                const currentScanId = window.prompt('Current scan UUID (or leave blank for repositoryId)', '')
+                const repositoryId = currentScanId ? undefined : window.prompt('Repository UUID', '')
+                if (!currentScanId && !repositoryId) return 'Cancelled'
+                const r = await FindingsApi.autoResolve({
+                  dryRun: true,
+                  currentScanId: currentScanId || undefined,
+                  repositoryId: repositoryId || undefined,
+                })
+                const a = r.autoResolve || r
+                return `Auto-resolve dry-run: wouldFix=${a.wouldFix ?? a.fixed ?? 0} wouldReopen=${a.wouldReopen ?? a.reopened ?? 0}`
+              })}
+            >
+              Auto-resolve (dry)
+            </button>
+            <button
+              className="btn"
+              type="button"
+              disabled={busy}
+              title="Wave 344 — expire accepted-risk + reopen"
+              onClick={() => act(async () => {
+                const r = await FindingsApi.expireAndReopen({ dryRun: true, reopenFindings: true })
+                const a = r.acceptedRiskExpiry || r
+                return `Risk expiry dry-run: wouldExpire=${a.wouldExpire ?? 0} wouldReopen=${a.wouldReopen ?? 0}`
+              })}
+            >
+              Expire risks (dry)
+            </button>
+            <button
+              className="btn"
+              type="button"
+              disabled={busy}
+              title="Wave 348 — list import parser SPI formats"
+              onClick={() => act(async () => {
+                const r = await FindingsApi.importParsers()
+                return `Import parsers: ${r.count ?? (r.parsers || []).length} formats`
+              })}
+            >
+              Import parsers
+            </button>
+            <button
+              className="btn"
+              type="button"
+              disabled={busy}
+              title="Wave 360 — multi-feed provenance"
+              onClick={() => act(async () => {
+                const r = await FindingsApi.multiFeedProvenance({ dryRun: true, minEngines: 2 })
+                const a = r.multiFeedProvenance || r
+                return `Multi-feed: ${a.multiFeedCount ?? 0} / ${a.uniqueKeys ?? 0} keys`
+              })}
+            >
+              Multi-feed
             </button>
             <button className="btn" type="button" onClick={reload}>Refresh</button>
           </div>
@@ -112,13 +187,14 @@ export function FindingsPage() {
           <input
             id="fq"
             value={query}
-            onChange={(e) => { setQuery(e.target.value); setPage(0) }}
+            onChange={(e) => { setQuery(e.target.value); setPage(0); setScopeMode(false) }}
             placeholder="severity:CRITICAL kev:true assignee:none"
+            disabled={scopeMode}
           />
         </div>
         <div className="field">
           <label htmlFor="sev">Severity</label>
-          <select id="sev" value={severity} onChange={(e) => { setSeverity(e.target.value); setPage(0) }}>
+          <select id="sev" value={severity} disabled={scopeMode} onChange={(e) => { setSeverity(e.target.value); setPage(0); setScopeMode(false) }}>
             <option value="">All</option>
             {['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFO'].map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -127,7 +203,7 @@ export function FindingsPage() {
         </div>
         <div className="field">
           <label htmlFor="cat">Category</label>
-          <select id="cat" value={category} onChange={(e) => { setCategory(e.target.value); setPage(0) }}>
+          <select id="cat" value={category} disabled={scopeMode} onChange={(e) => { setCategory(e.target.value); setPage(0); setScopeMode(false) }}>
             <option value="">All</option>
             {['CVE', 'SCA', 'SAST', 'DAST', 'SECRET', 'MISCONFIG', 'LICENSE', 'AGENT_GAP', 'ZERO_TRUST', 'NETWORK', 'CORRELATION', 'RUNTIME'].map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -135,8 +211,46 @@ export function FindingsPage() {
           </select>
         </div>
         <div className="field">
+          <label htmlFor="st">Status</label>
+          <select id="st" value={status} disabled={scopeMode} onChange={(e) => { setStatus(e.target.value); setPage(0); setScopeMode(false) }}>
+            <option value="">All</option>
+            {['OPEN', 'FIXED', 'ACCEPTED', 'FALSE_POSITIVE'].map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="branch">Branch (Wave 345)</label>
+          <input
+            id="branch"
+            value={branch}
+            onChange={(e) => { setBranch(e.target.value); setPage(0) }}
+            placeholder="main"
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="pver">Project version</label>
+          <input
+            id="pver"
+            value={projectVersion}
+            onChange={(e) => { setProjectVersion(e.target.value); setPage(0) }}
+            placeholder="1.2.0"
+          />
+        </div>
+        <div className="field">
           <label>
-            <input type="checkbox" checked={reachableOnly} onChange={(e) => { setReachableOnly(e.target.checked); setPage(0) }} /> Reachable only
+            <input
+              type="checkbox"
+              checked={scopeMode}
+              onChange={(e) => { setScopeMode(e.target.checked); setPage(0) }}
+              disabled={!branch.trim() && !projectVersion.trim()}
+            />
+            {' '}Scope filter
+          </label>
+        </div>
+        <div className="field">
+          <label>
+            <input type="checkbox" checked={reachableOnly} disabled={scopeMode} onChange={(e) => { setReachableOnly(e.target.checked); setPage(0); setScopeMode(false) }} /> Reachable only
           </label>
         </div>
         <div className="field">
@@ -179,6 +293,20 @@ export function FindingsPage() {
             label: 'Actions',
             render: (r) => (
               <div className="toolbar" onClick={(e) => e.stopPropagation()}>
+                <button className="btn" type="button" disabled={busy} title="Wave 346 — author OpenVEX (dry)" onClick={() => act(async () => {
+                  const out = await FindingsApi.authorVex({ findingId: r.id, dryRun: true, status: 'not_affected' })
+                  const a = out.openVexAuthor || out
+                  return `VEX dry-run: ${a.statement?.vulnerability || r.cveId || r.id}`
+                })}>
+                  VEX
+                </button>
+                <button className="btn" type="button" disabled={busy} title="Wave 355 — blast radius" onClick={() => act(async () => {
+                  const out = await FindingsApi.blastRadius({ findingId: r.id, cveId: r.cveId })
+                  const a = out.findingBlastRadius || out
+                  return `Blast: ${a.affectedProjects ?? 0} projects (${a.mode || '—'})`
+                })}>
+                  Blast
+                </button>
                 <button className="btn" type="button" disabled={busy} onClick={() => act(async () => {
                   const who = window.prompt('Assignee (user or team)', r.assignee || '')
                   if (!who) return 'Cancelled'

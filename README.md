@@ -8,11 +8,13 @@ Secrets scanning finds credentials **hardcoded or printed/logged in source** (e.
 
 | Sell as | Do not sell as |
 |---------|----------------|
-| Self-hosted **AppSec control plane** in the customer VPC | Full **Wiz/CNAPP** replacement |
-| Unified scans + team dashboard + air-gap builtins | **Snyk-class** SCA/SAST without Trivy/Semgrep/OSV |
-| ASPM-lite (import SARIF) + secrets + Zero Trust gaps | **CrowdStrike/Falcon** endpoint protection |
+| Self-hosted **AppSec / EU evidence control plane** in the customer VPC | Commercial CNAPP SaaS replacement |
+| Unified scans + team dashboard + air-gap builtins | Standalone SCA/SAST without preferred OSS tools on PATH |
+| ASPM-lite (import SARIF) + secrets + Zero Trust gaps | Endpoint protection / EDR agent product |
 
 PoCs should install preferred tools (Trivy, Semgrep/osv-scanner, Gitleaks). Builtins keep scans completing when tools are absent — they are not a substitute for commercial vuln databases alone. See `docs/DESIGN.md` §17.5.
+
+**Continuity packs (Phases 17–24):** usage steps, gate aliases, and demos → [`docs/CONTINUITY_USAGE.md`](docs/CONTINUITY_USAGE.md). Enhancement catalog (8000) is complete — see `docs/ENHANCEMENTS_ALL.md`.
 
 ## Security defaults
 
@@ -56,10 +58,10 @@ PoCs should install preferred tools (Trivy, Semgrep/osv-scanner, Gitleaks). Buil
 - Secret lifecycle: Vault / AWS SM rotate & revoke (`POST /api/v1/findings/{id}/rotate|revoke`)
 - SaaS billing: Stripe checkout + invoices (`/tenants/{id}/billing/checkout`, `/billing/webhook`)
 - Multi-cloud inventory + coverage + graph enrich/blast-radius: `CLOUD_INVENTORY`, `/inventory/*`
-- Wiz-class scans: `AGENTLESS`, `DSPM`, `CIEM`; issues + code-to-cloud: `/api/v1/cnapp/*`
-- Wiz/Falcon posture pack: score, ASM, AI-SPM, threat-intel, lateral, secret blast, VPR, CDR, identity risk, executive brief (`/api/v1/cnapp/posture/score`, … `/executive/brief`) + **Posture** UI
-- Wiz/Falcon advanced pack (24): hygiene, network/data, identity/workload, program intel + **Advanced** UI
-- Wiz/Falcon Wave 7 (10): detect timeline/MITRE/path-evidence/campaigns/owner-coverage/toxic-scoreboard/sensor-drift/unused-entitlements/image-fanout + daily digest (`/api/v1/cnapp/detect/*`, `/digest/daily`) + **Detect** UI
+- Cloud posture scans: `AGENTLESS`, `DSPM`, `CIEM`; issues + code-to-cloud: `/api/v1/cnapp/*`
+- Posture pack: score, ASM, AI-SPM, threat-intel, lateral, secret blast, VPR, CDR, identity risk, executive brief (`/api/v1/cnapp/posture/score`, … `/executive/brief`) + **Posture** UI
+- Advanced pack (24): hygiene, network/data, identity/workload, program intel + **Advanced** UI
+- Wave 7 (10): detect timeline/MITRE/path-evidence/campaigns/owner-coverage/toxic-scoreboard/sensor-drift/unused-entitlements/image-fanout + daily digest (`/api/v1/cnapp/detect/*`, `/digest/daily`) + **Detect** UI
 - Wave 8 continuous detect: `VULNSCAN_CONTINUOUS_DETECT` digest webhook ticks, Issues Wave7 cues, DB campaigns, CLI `daily-digest` / `detect-run`
 - Wave 9 identity depth: SoD / standing-vs-JIT / access-review CSV / trust-path viz (`/api/v1/cnapp/identity/*`) + Access UI
 - Wave 10 ASM depth: ranked surface, port taxonomy, exposure feed (`/api/v1/cnapp/asm/ranked|port-taxonomy|exposure-feed`) + **ASM** UI

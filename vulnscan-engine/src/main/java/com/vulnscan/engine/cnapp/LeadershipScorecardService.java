@@ -510,6 +510,400 @@ public class LeadershipScorecardService {
                 "Nuclei→NIS2 Art.23 early-warning is draft cue — not ProjectDiscovery Cloud / not CSIRT portal."));
         gaps.add(gap("TRUFFLEHOG_EVAL_ART13_LITE", "lite",
                 "TruffleHog→Art.13 evaluate is catalog-heuristic — not TruffleHog Enterprise."));
+        gaps.add(gap("KUBE_HUNTER_ART21_LITE", "lite",
+                "kube-hunter→Art.21 evidence is catalog-heuristic — not Aqua SaaS / not ENISA."));
+        gaps.add(gap("OSQUERY_ART21_LITE", "lite",
+                "osquery→Art.21 evidence is catalog-heuristic — not FleetDM SaaS / not ENISA."));
+        gaps.add(gap("WAZUH_NIS2_EARLY_WARNING_LITE", "lite",
+                "Wazuh→NIS2 Art.23 early-warning is draft cue — not Wazuh Cloud / not CSIRT portal."));
+        gaps.add(gap("EU_GATE_ART21_LITE", "lite",
+                "EU evidence gate Art.21 fail dimension is CI heuristic — not SOAR / not ISMS."));
+        gaps.add(gap("FALCO_EVAL_ART21_LITE", "lite",
+                "Falco evaluate→Art.21 is catalog-heuristic — not Falco daemon / not ENISA."));
+        gaps.add(gap("OPENVEX_ART20_LITE", "lite",
+                "OpenVEX→CRA Art.20 evidence is catalog VEX cues — not OpenVEX SaaS / not notified-body."));
+        gaps.add(gap("FINDING_AUTO_RESOLVE_LITE", "lite",
+                "Auto-resolve on reimport is fingerprint FIXED/reopen — not full DefectDojo engagement engine."));
+        gaps.add(gap("ACCEPTED_RISK_EXPIRY_LITE", "lite",
+                "Accepted-risk expiry + reopen is waiver sweep heuristic — not full GRC exception workflow."));
+        gaps.add(gap("BRANCH_SCOPED_FINDINGS_LITE", "lite",
+                "Branch/version scoped findings use scan optionsJson — not full product-branch CMS."));
+        gaps.add(gap("OPENVEX_AUTHOR_LITE", "lite",
+                "OpenVEX author-from-finding is suppression + statement cue — not OpenVEX SaaS authoring UI."));
+        gaps.add(gap("SBOM_DELTA_ALERT_LITE", "lite",
+                "SBOM delta alert is threshold on diff metrics — not Dependency-Track SaaS alerts."));
+        gaps.add(gap("IMPORT_PARSER_SPI_LITE", "lite",
+                "Import parser SPI v1 covers 10 high-value formats — not DefectDojo 200+ parser parity."));
+        gaps.add(gap("BOM_INVENTORY_SPDX_LITE", "lite",
+                "BOM inventory + SPDX export is component rollup cue — not Dependency-Track SaaS."));
+        gaps.add(gap("VDR_EXPORT_LITE", "lite",
+                "VDR export is finding-derived disclosure cue — not ENISA EVD / not notified-body."));
+        gaps.add(gap("CSAF_VEX_IO_LITE", "lite",
+                "CSAF VEX I/O is import/export cue — not CSAF provider network / not OpenVEX Hub."));
+        gaps.add(gap("SBOM_HASH_INTEGRITY_LITE", "lite",
+                "SBOM hash integrity is presence cue — not binary verify / not Rekor."));
+        gaps.add(gap("COMPONENT_POLICY_CEL_LITE", "lite",
+                "Component policy CEL-lite is rule evaluate — not OPA/Rego SaaS / not DT policy engine."));
+        gaps.add(gap("FINDING_BLAST_SBOM_VEX_GATE_LITE", "lite",
+                "Finding blast + gate failOn SBOM/VEX is CI heuristic — not Wiz attack-path / not SOAR."));
+        gaps.add(gap("LICENSE_GROUPS_LITE", "lite",
+                "License groups are permissive/copyleft cues — not FOSSA/Mend SaaS policy packs."));
+        gaps.add(gap("SPDX_CDX_CONVERT_LITE", "lite",
+                "SPDX↔CycloneDX convert is structural JSON — not full SPDX tooling / not DT SaaS."));
+        gaps.add(gap("SBOM_FRESHNESS_SLO_LITE", "lite",
+                "SBOM freshness SLO is target % / max stale — not Dependency-Track SaaS alerts."));
+        gaps.add(gap("MULTI_FEED_PROVENANCE_LITE", "lite",
+                "Multi-feed provenance is engine agreement cue — not DT multi-analyzer SaaS."));
+        gaps.add(gap("SBOM_EXPLORER_LITE", "lite",
+                "SBOM explorer is component search across BOMs — not DT portfolio UI SaaS."));
+        gaps.add(gap("EU_GATE_LICENSE_LITE", "lite",
+                "EU evidence gate failOn LICENSE is denied-license heuristic — not SOAR / not FOSSA."));
+        gaps.add(gap("GUAC_COLLECTOR_LITE", "lite",
+                "GUAC collector is in-memory SBOM/VEX edges — not GUAC Neo4j / not Cypher required."));
+        gaps.add(gap("OPENSF_SCORECARD_LITE", "lite",
+                "OpenSSF Scorecard evaluate is seeded check scores — not scorecard.dev SaaS / not GitHub App."));
+        gaps.add(gap("ALLSTAR_POLICY_LITE", "lite",
+                "AllStar policy bridge is seeded org policy cues — not live AllStar GitHub App."));
+        gaps.add(gap("SLSA_LEVEL_TRACKER_LITE", "lite",
+                "SLSA level tracker is per-subject board — not Sigstore Rekor / not Fulcio SaaS."));
+        gaps.add(gap("ATTESTATION_STORE_LAB_LITE", "lite",
+                "Attestation store lab is Cosign/Syft/SLSA cue inventory — not Rekor transparency."));
+        gaps.add(gap("RELEASE_CHECKLIST_LITE", "lite",
+                "Release checklist orchestrates Scorecard/AllStar/SLSA/air-gap cues — not CD release SaaS."));
+        gaps.add(gap("CHAINGUARD_ART13_BOARD_LITE", "lite",
+                "Chainguard→Art.13 board is minimal-base recommendation cue — not Chainguard Enforce SaaS."));
+        gaps.add(gap("ZIZMOR_GHA_EVAL_LITE", "lite",
+                "zizmor GHA evaluate is seeded workflow findings — not zizmor SaaS / not GHAS."));
+        gaps.add(gap("ATTACK_PATH_CANVAS_LITE", "lite",
+                "Attack-path canvas is nodes/edges from ranked paths — not Neo4j product / not Wiz canvas."));
+        gaps.add(gap("SCORECARD_ART13_EVIDENCE_LITE", "lite",
+                "Scorecard→Art.13 evidence tags failing checks — not scorecard.dev SaaS."));
+        gaps.add(gap("GUAC_BLAST_RADIUS_LITE", "lite",
+                "GUAC blast-radius is BFS on in-memory edges — not Neo4j Cypher / not Wiz blast."));
+        gaps.add(gap("EU_GATE_SCORECARD_SLSA_RELEASE_LITE", "lite",
+                "EU evidence gate failOn SCORECARD|SLSA|RELEASE is CI heuristic — not SOAR / not CD SaaS."));
+        gaps.add(gap("SCOUTSUITE_EVAL_LITE", "lite",
+                "Scout Suite evaluate is seeded multi-cloud findings — not Scout Suite SaaS / not Wiz CSPM."));
+        gaps.add(gap("STEAMPIPE_QUERY_LITE", "lite",
+                "Steampipe query is seeded SQL posture catalog — not live Steampipe / not Powerpipe SaaS."));
+        gaps.add(gap("OPENSCAP_INGEST_LITE", "lite",
+                "OpenSCAP ingest is XCCDF/XML cue + seeded baselines — not OpenSCAP SaaS / not SCAP workbench."));
+        gaps.add(gap("PROWLER_LIVE_EVAL_LITE", "lite",
+                "Prowler LIVE evaluate is optional binary + catalog fallback — not Prowler Cloud / not Wiz."));
+        gaps.add(gap("KUBESCAPE_LIVE_EVAL_LITE", "lite",
+                "Kubescape LIVE evaluate is optional cluster binary + catalog fallback — not Wiz KSPM / not ARMO."));
+        gaps.add(gap("CLOUD_ASSET_TIMELINE_LITE", "lite",
+                "Cloud asset timeline merges inventory + ASM history — not Wiz asset CRM / not commercial ASM."));
+        gaps.add(gap("ASM_EXPOSURE_WATCH_LITE", "lite",
+                "ASM exposure watch is snapshot + high-risk public cues — not continuous commercial ASM SaaS."));
+        gaps.add(gap("TOXIC_COMBO_LIBRARY_LITE", "lite",
+                "Toxic-combo library is editable in-memory YAML rules — not Wiz rule editor SaaS."));
+        gaps.add(gap("CSPM_CONTROL_MAP_LITE", "lite",
+                "CSPM control map is CIS/NIST/NIS2 crosswalk cues — not GRC SaaS / not notified-body."));
+        gaps.add(gap("ADMISSION_REPORT_COLLECTOR_LITE", "lite",
+                "Admission report collector is report-only Gatekeeper/Kyverno cues — not live admission webhook."));
+        gaps.add(gap("CSPM_EVIDENCE_BOARD_LITE", "lite",
+                "CSPM evidence board aggregates multi-sensor Art.21 cues — not Wiz CSPM board SaaS."));
+        gaps.add(gap("ATTACK_PATH_CSPM_EXPORT_LITE", "lite",
+                "Attack-path CSPM export is Graphviz/JSON cue — not Neo4j / not Wiz export SaaS."));
+        gaps.add(gap("EU_GATE_CSPM_KSPM_LITE", "lite",
+                "EU evidence gate failOn CSPM|KSPM is CI heuristic — not SOAR / not Wiz policy engine."));
+        gaps.add(gap("WAZUH_EVAL_ART21_LITE", "lite",
+                "Wazuh evaluate→Art.21 is catalog-heuristic — not Wazuh Cloud / not ENISA."));
+        gaps.add(gap("FALCO_CI_GATE_LITE", "lite",
+                "Falco CI gate is CRITICAL/HIGH fail threshold — not Falco daemon / not SOAR."));
+        gaps.add(gap("OSQUERY_JOB_QUEUE_LITE", "lite",
+                "osquery job queue is in-memory schedule + evaluate run — not FleetDM / not Kolide."));
+        gaps.add(gap("RUNTIME_JOIN_SCORE_LITE", "lite",
+                "Runtime join scores are confidence heuristics — not Falcon sensor correlation SaaS."));
+        gaps.add(gap("RUNTIME_KILL_CHAIN_LITE", "lite",
+                "Runtime kill-chain is process→image→CVE cue — not Falcon OverWatch / not Wiz kill-chain."));
+        gaps.add(gap("EBPF_INGEST_CONTRACT_LITE", "lite",
+                "eBPF ingest contract normalizes Tetragon/Tracee events — not Tetragon SaaS / not Falco daemon."));
+        gaps.add(gap("CONTAINER_DRIFT_LITE", "lite",
+                "Container drift compares running image vs SBOM — not Wiz drift SaaS."));
+        gaps.add(gap("RUNTIME_SUPPRESSION_SYNC_LITE", "lite",
+                "Runtime suppression sync maps FP cues to ASPM status — not SOAR / not full ASPM SaaS."));
+        gaps.add(gap("RUNTIME_STIX_EXPORT_LITE", "lite",
+                "Runtime STIX export is indicator bundle cue — not TAXII server / not MISP SaaS."));
+        gaps.add(gap("RUNTIME_ATTACK_HEATMAP_LITE", "lite",
+                "Runtime ATT&CK heatmap is tactic counts — not ATT&CK Navigator SaaS."));
+        gaps.add(gap("RUNTIME_INCIDENT_TIMELINE_LITE", "lite",
+                "Runtime incident timeline merges multi-sensor events — not SOAR / not Falcon timeline."));
+        gaps.add(gap("RUNTIME_EVIDENCE_BOARD_LITE", "lite",
+                "Runtime evidence board aggregates multi-sensor Art.21 cues — not Falcon/Sysdig console."));
+        gaps.add(gap("EU_GATE_RUNTIME_CDR_LITE", "lite",
+                "EU evidence gate failOn RUNTIME|CDR|FALCO is CI heuristic — not SOAR / not Falcon policy."));
+        gaps.add(gap("RUNTIME_PLAYBOOK_TEMPLATES_LITE", "lite",
+                "Runtime playbook templates are CDR response cues — not SOAR engine / not Falcon Fusion."));
+        gaps.add(gap("CI_PIPELINE_PLAN_LITE", "lite",
+                "CI pipeline plan is forge-agnostic step cues — not GHAS SaaS / not SecObserve Cloud."));
+        gaps.add(gap("CI_PR_ANNOTATE_LITE", "lite",
+                "PR annotate is Check/SARIF annotation cues — not GHAS PR UX / dryRun default."));
+        gaps.add(gap("CI_PATH_OWNERS_LITE", "lite",
+                "Path-owners map is CODEOWNERS + path filter cues — not GitHub CODEOWNERS SaaS."));
+        gaps.add(gap("CI_SCA_CACHE_LITE", "lite",
+                "Incremental SCA cache is fingerprint reuse cues — not Dependabot cache / not GHAS."));
+        gaps.add(gap("CI_POLICY_PACK_STORE_LITE", "lite",
+                "Policy pack store is versioned Rego/CEL cues — not OPA SaaS / not Styra."));
+        gaps.add(gap("CI_BREAK_GLASS_LITE", "lite",
+                "Break-glass is dual-control timed override — not SOAR / not permanent bypass SaaS."));
+        gaps.add(gap("FIX_PR_METRICS_LITE", "lite",
+                "Fix-PR metrics are merge-rate / time-to-fix cues — not Dependabot analytics SaaS."));
+        gaps.add(gap("SCA_REACHABILITY_DEEPEN_LITE", "lite",
+                "SCA reachability deepen is JVM/Node call-graph cues — not Snyk Reachability SaaS."));
+        gaps.add(gap("PUSH_PROTECTION_FORGE_LITE", "lite",
+                "Push-protection forge is Gitea/Bitbucket secret cues — not GHAS secret scanning SaaS."));
+        gaps.add(gap("DX_SDK_STATUS_LITE", "lite",
+                "DX SDK status is OpenAPI/SDK stub cues — not full springdoc portal / not GHAS DX."));
+        gaps.add(gap("WEBHOOK_OUTBOX_LITE", "lite",
+                "Webhook outbox is poison-queue list/replay cues — not full event-bus SaaS."));
+        gaps.add(gap("CI_DX_EVIDENCE_BOARD_LITE", "lite",
+                "CI/DX evidence board aggregates pipeline+annotate+break-glass cues — not GHAS / not SOAR."));
+        gaps.add(gap("EU_GATE_CI_DX_PIPELINE_LITE", "lite",
+                "EU evidence gate failOn CI|DX|PIPELINE is CI heuristic — not GHAS policy / not SOAR."));
+        gaps.add(gap("EU_EVIDENCE_COMPLETENESS_LITE", "lite",
+                "EU evidence completeness scorer is CRA/NIS2/DORA cues — not notified-body / not ENISA."));
+        gaps.add(gap("EU_EVIDENCE_WIZARD_LITE", "lite",
+                "EU evidence wizard is journey step cues — not GRC SaaS / not notified-body workflow."));
+        gaps.add(gap("CRA_ART11_BINDER_LITE", "lite",
+                "CRA Art.11 binder is CVD/incident→DoC cues — not ENISA filing / not PSIRT SaaS."));
+        gaps.add(gap("DORA_TLPT_CAMPAIGN_LITE", "lite",
+                "DORA TLPT campaign is supervisory pack lifecycle cues — not ESMA/ECB live filing."));
+        gaps.add(gap("NIS2_CSIRT_TEMPLATES_LITE", "lite",
+                "NIS2 CSIRT templates are Art.23 early-warning shells — not ENISA / not live CSIRT filing."));
+        gaps.add(gap("EU_AUDITOR_REPLAY_PACK_LITE", "lite",
+                "Auditor replay pack is sneakernet kit cues — not GRC auditor SaaS / not eIDAS."));
+        gaps.add(gap("EU_COUNSEL_I18N_COMPLETENESS_LITE", "lite",
+                "Counsel i18n completeness is DE/FR/NL coverage cues — not TMS / not legal translation SaaS."));
+        gaps.add(gap("MSSP_WHITELABEL_PDF_LITE", "lite",
+                "MSSP PDF white-label is brand/header cues — not MSSP SaaS / not TDE multi-tenant."));
+        gaps.add(gap("EU_AUTHORITY_EDELIVERY_SIM_LITE", "lite",
+                "Authority eDelivery sim is AS4 dry-run cues — not live eDelivery / not ENISA gateway."));
+        gaps.add(gap("CRA_MANUFACTURER_PORTAL_BOARD_LITE", "lite",
+                "CRA manufacturer portal board is public link-map cues — not CMS / not ERP / not PLM."));
+        gaps.add(gap("EU_MULTI_ENTITY_ROLLUP_LITE", "lite",
+                "EU multi-entity rollup is entity×product×readiness cues — not national registry / not ISMS."));
+        gaps.add(gap("EU_PRODUCTIZATION_BOARD_LITE", "lite",
+                "EU productization board aggregates DOC/PORTAL/AUTHORITY/TLPT cues — not notified-body."));
+        gaps.add(gap("EU_GATE_DOC_PORTAL_AUTHORITY_TLPT_LITE", "lite",
+                "EU evidence gate failOn DOC|PORTAL|AUTHORITY|TLPT is CI heuristic — not ENISA / not eIDAS."));
+        gaps.add(gap("FINDINGS_SCALE_SUITE_LITE", "lite",
+                "Findings scale suite is 1M-class plan/run cues — not real 1M CI / not perf SaaS."));
+        gaps.add(gap("FINDING_KEYSET_BATCH_LITE", "lite",
+                "Finding keyset/batch is cursor + seed cues — not search SaaS / not Elasticsearch."));
+        gaps.add(gap("TENANT_BACKUP_AUTOMATION_LITE", "lite",
+                "Tenant backup automation is export/schedule cues — not Velero / not pgBackRest SaaS."));
+        gaps.add(gap("TENANT_RESTORE_AUTOMATION_LITE", "lite",
+                "Tenant restore automation is NDJSON replay dry-run — not PG dump SaaS / not Velero."));
+        gaps.add(gap("MULTI_REGION_HEALTH_LITE", "lite",
+                "Multi-region health is peer/actuator cues — not global LB SaaS / not mesh product."));
+        gaps.add(gap("FINDINGS_EXCEL_EXPORT_LITE", "lite",
+                "Findings Excel export is xlsx/CSV-wrap cues — not Apache POI Excel SaaS."));
+        gaps.add(gap("CODECHARTA_EXPORT_LITE", "lite",
+                "CodeCharta export is cc.json-ish finding cues — not CodeCharta SaaS product."));
+        gaps.add(gap("SLACK_TEAMS_DIGEST_DEEPEN_LITE", "lite",
+                "Slack/Teams digest deepen is Block Kit/Adaptive Card cues — not Enterprise Grid SaaS."));
+        gaps.add(gap("FINDING_NOTES_LITE", "lite",
+                "Finding notes are pinned/private note-type cues — not DefectDojo notes SaaS."));
+        gaps.add(gap("FARADAY_IMPORT_DEEPEN_LITE", "lite",
+                "Faraday import deepen is import-mapped cues — not agent dispatcher / not bi-sync SaaS."));
+        gaps.add(gap("FINDING_LIST_SLO_LITE", "lite",
+                "Finding list SLO is latency/page-budget cues — not APM SaaS / not Datadog."));
+        gaps.add(gap("SCALE_POLISH_BOARD_LITE", "lite",
+                "Scale/polish board aggregates SCALE|BACKUP|HEALTH|EXPORT cues — not DR SaaS."));
+        gaps.add(gap("EU_GATE_SCALE_BACKUP_HEALTH_EXPORT_LITE", "lite",
+                "EU evidence gate failOn SCALE|BACKUP|HEALTH|EXPORT is CI heuristic — not DR / not APM."));
+        gaps.add(gap("REFERENCE_KIT_SELF_CHECK_LITE", "lite",
+                "Reference kit self-check is samples/reference acceptance cues — not notified-body / not ENISA."));
+        gaps.add(gap("AIRGAP_KIT_COMPLETENESS_LITE", "lite",
+                "Air-gap kit completeness is trust-root/offline-pack cues — not accredited air-gap cert."));
+        gaps.add(gap("AUDIT_LOG_EXPORT_LITE", "lite",
+                "Audit log export is NDJSON/CEF SIEM cues — not Splunk / not SIEM SaaS."));
+        gaps.add(gap("PROMETHEUS_METRICS_CATALOG_LITE", "lite",
+                "Prometheus metrics catalog is actuator metric cues — not Grafana Cloud / not Datadog."));
+        gaps.add(gap("RATE_LIMIT_ABUSE_BOARD_LITE", "lite",
+                "Rate-limit abuse board is API quota/CIDR cues — not WAF SaaS / not bot management."));
+        gaps.add(gap("TENANT_ISOLATION_PROBE_LITE", "lite",
+                "Tenant isolation probe is MSSP fail-closed cues — not MSSP SaaS / not TDE."));
+        gaps.add(gap("CAPSULE_VERIFY_BATCH_DEEPEN_LITE", "lite",
+                "Capsule verify-batch deepen is offline/--local batch cues — not eIDAS / not Rekor."));
+        gaps.add(gap("GOLDEN_PATH_SLA_BOARD_LITE", "lite",
+                "Golden-path SLA board is step latency/SLA cues — not SOAR / not journey SaaS."));
+        gaps.add(gap("WEEK_OPS_CALENDAR_DEEPEN_LITE", "lite",
+                "Week-ops calendar deepen is ICS event cues — not calendar SaaS / not Exchange."));
+        gaps.add(gap("POLICY_PACK_DRIFT_LITE", "lite",
+                "Policy pack drift is Rego/CEL version drift cues — not OPA SaaS / not Styra."));
+        gaps.add(gap("FINDING_DEDUPE_DEEPEN_LITE", "lite",
+                "Finding dedupe deepen is fingerprint merge cues — not DefectDojo dedupe SaaS."));
+        gaps.add(gap("OPERATOR_EVIDENCE_BOARD_LITE", "lite",
+                "Operator evidence board aggregates OPS|AIRGAP|ISOLATION|METRICS cues — not SOAR."));
+        gaps.add(gap("EU_GATE_OPS_AIRGAP_ISOLATION_METRICS_LITE", "lite",
+                "EU evidence gate failOn OPS|AIRGAP|ISOLATION|METRICS is CI heuristic — not Datadog / not TDE."));
+        gaps.add(gap("CONNECTOR_HEALTH_BOARD_LITE", "lite",
+                "Connector health board is Jira/SNOW/Slack/forge status cues — not ITSM SaaS / not Enterprise Grid."));
+        gaps.add(gap("EVIDENCE_RETENTION_POLICY_LITE", "lite",
+                "Evidence retention policy is retention/purge plan cues — not DLP / not legal-hold SaaS."));
+        gaps.add(gap("CAPABILITY_MATRIX_LITE", "lite",
+                "Capability matrix is shipped capability cues — not feature-flag SaaS / not LaunchDarkly."));
+        gaps.add(gap("DR_RUNBOOK_LITE", "lite",
+                "DR runbook is failover/restore checklist cues — not Velero / not multi-region DR SaaS."));
+        gaps.add(gap("SECRETS_ROTATION_CHECKLIST_LITE", "lite",
+                "Secrets rotation checklist is API/DB/forge token cues — not vault SaaS / not HSM."));
+        gaps.add(gap("RBAC_MATRIX_EXPORT_LITE", "lite",
+                "RBAC matrix export is role×endpoint coverage cues — not full IAM / not IdP directory SaaS."));
+        gaps.add(gap("CONFIG_DRIFT_LITE", "lite",
+                "Config drift is application.yml/env cue diffs — not GitOps SaaS / not Consul."));
+        gaps.add(gap("SELF_SCAN_CVE_BOARD_LITE", "lite",
+                "Self-scan CVE board is control-plane dependency CVE cues — not full self-SCA SaaS."));
+        gaps.add(gap("SHIPPED_OSS_LICENSE_BOARD_LITE", "lite",
+                "Shipped OSS license board is bundled OSS license cues — not FOSSA / not license SaaS."));
+        gaps.add(gap("SUPPORT_BUNDLE_LITE", "lite",
+                "Support bundle is logs/config/version manifest cues — not remote support SaaS / not RMM."));
+        gaps.add(gap("UPGRADE_READINESS_LITE", "lite",
+                "Upgrade readiness is Flyway/schema/API compatibility cues — not CD upgrade SaaS."));
+        gaps.add(gap("INTEGRATION_HEALTH_BOARD_LITE", "lite",
+                "Integration health board aggregates CONNECTOR|RETENTION|RBAC|UPGRADE cues — not ITSM."));
+        gaps.add(gap("EU_GATE_CONNECTOR_RETENTION_RBAC_UPGRADE_LITE", "lite",
+                "EU evidence gate failOn CONNECTOR|RETENTION|RBAC|UPGRADE is CI heuristic — not CD / not IAM SaaS."));
+        gaps.add(gap("DATA_RESIDENCY_POLICY_LITE", "lite",
+                "Data residency policy is EU locality/region cues — not GDPR SaaS / not DPA product."));
+        gaps.add(gap("TRANSFER_IMPACT_CHECKLIST_LITE", "lite",
+                "Transfer-impact checklist is Schrems/TIA documentation cues — not DPIA SaaS / not SCCs product."));
+        gaps.add(gap("TENANT_SOFT_BOUNDARY_ATTEST_LITE", "lite",
+                "Tenant soft-boundary attest is row/API scope cues — not MSSP SaaS / not TDE."));
+        gaps.add(gap("TENANT_BACKUP_CUSTODY_LITE", "lite",
+                "Tenant backup custody is hash/chain/restore attest cues — not Velero / not DR SaaS."));
+        gaps.add(gap("WEBHOOK_DELIVERY_SLO_LITE", "lite",
+                "Webhook delivery SLO is outbox latency/retry cues — not EventBridge / not webhook SaaS."));
+        gaps.add(gap("IMPORT_PARSER_COVERAGE_LITE", "lite",
+                "Import parser coverage is SPI format coverage cues — not DefectDojo 200+ parsers."));
+        gaps.add(gap("ASPM_CORRELATION_BOARD_LITE", "lite",
+                "ASPM correlation board is multi-feed/fingerprint join cues — not DefectDojo SaaS."));
+        gaps.add(gap("CRA_PORTAL_ARTIFACT_FRESHNESS_LITE", "lite",
+                "CRA portal artifact freshness is DoC/SBOM/CSAF age cues — not CMS / not portal SaaS."));
+        gaps.add(gap("EU_ENTITY_RESIDENCY_ROLLUP_LITE", "lite",
+                "EU entity residency rollup is entity×region cues — not MSSP SaaS / not TDE."));
+        gaps.add(gap("EU_EVALUATOR_RFP_PACK_LITE", "lite",
+                "Evaluator RFP pack is procurement questionnaire cues — not Gartner MQ / not notified-body."));
+        gaps.add(gap("EU_SOVEREIGN_SCORECARD_BRIDGE_LITE", "lite",
+                "Sovereign scorecard bridge is leadership→sovereign narrative cues — not Gartner MQ."));
+        gaps.add(gap("SOVEREIGN_TRUST_BOARD_LITE", "lite",
+                "Sovereign trust board aggregates RESIDENCY|BOUNDARY|WEBHOOK|ASPM cues — not Gartner."));
+        gaps.add(gap("EU_GATE_RESIDENCY_BOUNDARY_WEBHOOK_ASPM_LITE", "lite",
+                "EU evidence gate failOn RESIDENCY|BOUNDARY|WEBHOOK|ASPM is CI heuristic — not Gartner / not TDE."));
+        gaps.add(gap("CONTINUOUS_ASSURANCE_PULSE_LITE", "lite",
+                "Continuous assurance pulse is freshness/SLA pulse cues — not SOAR / not ENISA."));
+        gaps.add(gap("EU_SLA_ASSURANCE_BOARD_LITE", "lite",
+                "EU SLA assurance board is SLA/ops pulse cues — not PagerDuty / not SOAR."));
+        gaps.add(gap("COUNSEL_HANDOFF_PACK_LITE", "lite",
+                "Counsel handoff pack is gap-brief/handoff cues — not law-firm DMS / not eIDAS."));
+        gaps.add(gap("QES_HANDOFF_DEEPEN_LITE", "lite",
+                "QES handoff deepen is QES attach/handoff cues — not eIDAS TSP / not HSM."));
+        gaps.add(gap("AUTHORITY_HANDOFF_PACK_LITE", "lite",
+                "Authority handoff pack is NIS2 notify/capsule cues — not ENISA live filing."));
+        gaps.add(gap("AUDITOR_HANDOFF_ENRICH_LITE", "lite",
+                "Auditor handoff enrich is bundle/replay enrich cues — not notified-body cert."));
+        gaps.add(gap("READINESS_TREND_ASSURANCE_LITE", "lite",
+                "Readiness trend assurance is trend/alert cues — not BI SaaS / not Gartner."));
+        gaps.add(gap("MANUFACTURER_CONTINUOUS_PORTAL_LITE", "lite",
+                "Manufacturer continuous portal is portal refresh cues — not CMS / not marketing SaaS."));
+        gaps.add(gap("ARTICLE_COUNSEL_BRIDGE_LITE", "lite",
+                "Article counsel bridge is Art.↔counsel narrative cues — not law-firm DMS."));
+        gaps.add(gap("GOLDEN_PATH_ASSURANCE_LITE", "lite",
+                "Golden-path assurance is golden-path step cues — not SOAR / not journey SaaS."));
+        gaps.add(gap("CAPSULE_HANDOFF_VERIFY_LITE", "lite",
+                "Capsule handoff verify is offline/--local verify cues — not eIDAS / not Rekor."));
+        gaps.add(gap("CONTINUOUS_ASSURANCE_BOARD_LITE", "lite",
+                "Continuous assurance board aggregates ASSURANCE|COUNSEL|HANDOFF|TREND cues — not SOAR."));
+        gaps.add(gap("EU_GATE_ASSURANCE_COUNSEL_HANDOFF_TREND_LITE", "lite",
+                "EU evidence gate failOn ASSURANCE|COUNSEL|HANDOFF|TREND is CI heuristic — not ENISA / not SOAR."));
+        gaps.add(gap("CRA_ART13_CHECKLIST_LITE", "lite",
+                "Art.13 checklist is essential-requirements per SKU cues — not notified-body cert."));
+        gaps.add(gap("CRA_ART11_OBLIGATION_CALENDAR_LITE", "lite",
+                "Art.11 obligation calendar is manufacturer ICS cues — not calendar SaaS."));
+        gaps.add(gap("CRA_SUPPORT_PERIOD_COUNTDOWN_LITE", "lite",
+                "Support-period countdown is portal badge sync cues — not CMS SaaS."));
+        gaps.add(gap("CRA_PRODUCT_CLASS_TAXONOMY_LITE", "lite",
+                "CRA product class taxonomy is default/important/critical cues — not market surveillance SaaS."));
+        gaps.add(gap("CRA_DOC_LOCALE_SHELL_LITE", "lite",
+                "DoC locale shell is DE/FR/NL/ES/IT shells — not eIDAS / not TSP."));
+        gaps.add(gap("CRA_DOC_REVISION_DIFF_LITE", "lite",
+                "DoC revision diff is hash-chain auditor replay cues — not eIDAS seal."));
+        gaps.add(gap("CRA_CVD_INTAKE_SLA_LITE", "lite",
+                "CVD intake SLA is intake→finding + SLA clock cues — not CVD platform SaaS."));
+        gaps.add(gap("CRA_CVD_EMBARGO_TIMER_LITE", "lite",
+                "CVD embargo timer is coordinated disclosure embargo cues — not CVD SaaS / not ENISA."));
+        gaps.add(gap("CRA_ART14_UPDATE_PUBLISH_LITE", "lite",
+                "Art.14 update publish is security update checklist cues — not app-store SaaS."));
+        gaps.add(gap("CRA_ART21_POLICY_TEMPLATES_LITE", "lite",
+                "Art.21 policy templates are vuln handling policy cues — not GRC SaaS."));
+        gaps.add(gap("CRA_MANUFACTURER_RACI_LITE", "lite",
+                "Manufacturer RACI is contact/role registry cues — not CRM SaaS."));
+        gaps.add(gap("CRA_MANUFACTURER_BOARD_LITE", "lite",
+                "CRA manufacturer board aggregates ART13|CVD|DOC|SUPPORT cues — not notified-body."));
+        gaps.add(gap("EU_GATE_ART13_CVD_DOCSHELL_SUPPORT_LITE", "lite",
+                "EU evidence gate failOn ART13|CVD|DOCSHELL|SUPPORT is CI heuristic — not notified-body / not ENISA."));
+        gaps.add(gap("ENHANCEMENT_BACKLOG_CATALOG_LITE", "lite",
+                "Enhancement backlog catalog activates 8000 niche cues — not Gartner / not full dedicated deepen."));
+        gaps.add(gap("ENHANCEMENT_BACKLOG_BOARD_LITE", "lite",
+                "Enhancement backlog board aggregates ENH catalog sensors — not SOAR / not MQ."));
+        gaps.add(gap("EU_GATE_ENH_LITE", "lite",
+                "EU evidence gate failOn ENH is CI heuristic over 8000-item catalog — not Gartner."));
+        gaps.add(gap("ENHANCEMENT_BACKLOG_WAVE2_LITE", "lite",
+                "E1001–E2000 wave-2 catalog cues deepen niche backlog — not Gartner / not SOAR."));
+        gaps.add(gap("ENHANCEMENT_BACKLOG_WAVE3_LITE", "lite",
+                "E2001–E3000 wave-3 catalog cues deepen niche backlog — not Gartner / not SOAR."));
+        gaps.add(gap("ENHANCEMENT_BACKLOG_WAVE4_5K_LITE", "lite",
+                "E3001–E8000 next-5000 catalog cues deepen niche backlog — not Gartner / not SOAR."));
+        gaps.add(gap("ENHANCEMENT_BATCH_ENHANCE_ALL_LITE", "lite",
+                "Batch enhance-all walks E0001–E8000 evaluate+deepen chunks — not full REST packs / not Gartner."));
+        gaps.add(gap("ENHANCEMENT_EVAL_BUYER_LITE", "lite",
+                "EVAL_BUYER Phase 17 is competitive/diligence/ROI/PoC/GA cue packs — not Gartner MQ / not SOAR."));
+        gaps.add(gap("EU_GATE_EVAL_BUYER_LITE", "lite",
+                "EU evidence gate failOn EVAL|BUYER is CI heuristic over EVAL_BUYER board — not Gartner."));
+        gaps.add(gap("NIS2_ENTITY_CLASSIFIER_LITE", "lite",
+                "NIS2 entity classifier wizard is local classification cues — not ENISA filing."));
+        gaps.add(gap("NIS2_ENTITY_CONTINUITY_BOARD_LITE", "lite",
+                "NIS2 entity continuity board aggregates CLASSIF|ART23|CSIRT|XBORDER — not national CSIRT sync."));
+        gaps.add(gap("EU_GATE_CLASSIF_ART23_CSIRT_XBORDER_LITE", "lite",
+                "EU evidence gate failOn CLASSIF|ART23|CSIRT|XBORDER is CI heuristic — not ENISA / not eDelivery."));
+        gaps.add(gap("DORA_ICT_REGISTER_LITE", "lite",
+                "DORA ICT risk register deepen is ownership cues — not GRC SaaS / not ESMA filing."));
+        gaps.add(gap("DORA_ICT_CONTINUITY_BOARD_LITE", "lite",
+                "DORA ICT continuity board aggregates ICTREG|TPP|MAJOR|RESIL — not TLPT consultancy SaaS."));
+        gaps.add(gap("EU_GATE_ICTREG_TPP_MAJOR_RESIL_LITE", "lite",
+                "EU evidence gate failOn ICTREG|TPP|MAJOR|RESIL is CI heuristic — not ESMA/ECB live filing."));
+        gaps.add(gap("SOVEREIGN_RESIDENCY_DSL_LITE", "lite",
+                "Sovereign residency policy DSL is region allowlist cues — not GDPR SaaS / not DPA product."));
+        gaps.add(gap("SOVEREIGN_CONTINUITY_BOARD_LITE", "lite",
+                "Sovereign continuity board aggregates LOCALITY|SCHREMS|EGRESS|OFFFEED — not HSM / not eIDAS."));
+        gaps.add(gap("EU_GATE_LOCALITY_SCHREMS_EGRESS_OFFFEED_LITE", "lite",
+                "EU evidence gate failOn LOCALITY|SCHREMS|EGRESS|OFFFEED is CI heuristic — not Schrems legal advice."));
+        gaps.add(gap("ASPM_FINDING_LIFECYCLE_LITE", "lite",
+                "ASPM finding lifecycle deepen is triage/dedupe/ownership cues — not SOAR / not GHAS Advanced Security."));
+        gaps.add(gap("ASPM_FINDING_LIFECYCLE_BOARD_LITE", "lite",
+                "ASPM finding lifecycle board aggregates TRIAGE|DEDUPE|OWNR|FSLA — not ticket SaaS bi-sync product."));
+        gaps.add(gap("EU_GATE_TRIAGE_DEDUPE_OWNR_FSLA_LITE", "lite",
+                "EU evidence gate failOn TRIAGE|DEDUPE|OWNR|FSLA is CI heuristic — not GHAS / not DefectDojo SaaS."));
+        gaps.add(gap("SBOM_VEX_CONTINUITY_LITE", "lite",
+                "SBOM/VEX continuity deepen is BOM/VDR/CSAF/CEL cues — not Dependency-Track SaaS / not Rekor."));
+        gaps.add(gap("SBOM_VEX_CONTINUITY_BOARD_LITE", "lite",
+                "SBOM/VEX continuity board aggregates BOMINV|VDR|CSAF|CELIC — not SCA marketplace product."));
+        gaps.add(gap("EU_GATE_BOMINV_VDR_CSAF_CELIC_LITE", "lite",
+                "EU evidence gate failOn BOMINV|VDR|CSAF|CELIC is CI heuristic — not live NVD/OSV SaaS."));
+        gaps.add(gap("SUPPLY_CHAIN_CONTINUITY_LITE", "lite",
+                "Supply-chain continuity deepen is GUAC/blast/AllStar/zizmor cues — not Neo4j SaaS / not Rekor."));
+        gaps.add(gap("SUPPLY_CHAIN_CONTINUITY_BOARD_LITE", "lite",
+                "Supply-chain continuity board aggregates GUAC|BLAST|ALLSTAR|ZIZMOR — not GUAC SaaS product."));
+        gaps.add(gap("EU_GATE_GUAC_BLAST_ALLSTAR_ZIZMOR_LITE", "lite",
+                "EU evidence gate failOn GUAC|BLAST|ALLSTAR|ZIZMOR is CI heuristic — not Sigstore Rekor."));
+        gaps.add(gap("CSPM_KSPM_CONTINUITY_LITE", "lite",
+                "CSPM/KSPM continuity deepen is Scout/Steampipe/toxic/admission cues — not Wiz SaaS."));
+        gaps.add(gap("CSPM_KSPM_CONTINUITY_BOARD_LITE", "lite",
+                "CSPM/KSPM continuity board aggregates SCOUT|STEAM|TOXIC|ADMITR — not live admission webhook."));
+        gaps.add(gap("EU_GATE_SCOUT_STEAM_TOXIC_ADMITR_LITE", "lite",
+                "EU evidence gate failOn SCOUT|STEAM|TOXIC|ADMITR is CI heuristic — not Wiz / not Falco daemon."));
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("gaps", gaps);

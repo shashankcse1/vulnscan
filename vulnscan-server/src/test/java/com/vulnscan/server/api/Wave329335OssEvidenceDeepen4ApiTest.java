@@ -70,7 +70,7 @@ class Wave329335OssEvidenceDeepen4ApiTest {
                         .content("{\"failOn\":[\"ART20\"],\"minArt20Evidence\":1,\"maxGaps\":0,\"dryRun\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.euEvidenceGate.passed").value(true))
-                .andExpect(jsonPath("$.euEvidenceGate.wave").value(332))
+                .andExpect(jsonPath("$.euEvidenceGate.wave").value(530))
                 .andExpect(jsonPath("$.euEvidenceGate.frameworks.art20Sca.art20Met").value(greaterThanOrEqualTo(1)));
 
         mvc.perform(post("/api/v1/compliance/nis2/incidents/from-nuclei")

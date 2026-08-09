@@ -1055,6 +1055,17 @@ export const PoliciesApi = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+  /** Wave 341 — OpenVEX evaluate → CRA Art.20 */
+  openVexEvaluate: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/integrations/openvex/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  openVexArt20Evidence: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/compliance/cra/art20/evidence/from-openvex', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   /** Wave 107 — SPDX License List catalog sync */
   spdxLists: (params = {}) => {
     const q = new URLSearchParams()
@@ -1528,6 +1539,17 @@ export const PoliciesApi = {
     if (category) q.set('category', category)
     return api(`/api/v1/integrations/kube-hunter/cache/lookup?${q}`)
   },
+  /** Wave 336 — kube-hunter evaluate → NIS2 Art.21 */
+  kubeHunterEvaluate: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/integrations/kube-hunter/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  kubeHunterArt21Evidence: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/compliance/nis2/art21/evidence/from-kube-hunter', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   /** Wave 114 — Prowler CSPM provider / check catalog sync */
   prowlerProviders: (params = {}) => {
     const q = new URLSearchParams()
@@ -1663,6 +1685,17 @@ export const PoliciesApi = {
     if (mitre) q.set('mitre', mitre)
     return api(`/api/v1/integrations/falco/cache/lookup?${q}`)
   },
+  /** Wave 340 — Falco evaluate → NIS2 Art.21 */
+  falcoEvaluate: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/integrations/falco/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  falcoArt21Evidence: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/compliance/nis2/art21/evidence/from-falco', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   /** Wave 121 — Kyverno / Gatekeeper policy catalog sync */
   kyvernoPacks: (params = {}) => {
     const q = new URLSearchParams()
@@ -3285,6 +3318,17 @@ export const PoliciesApi = {
     if (platform) q.set('platform', platform)
     return api(`/api/v1/integrations/osquery/cache/lookup?${q}`)
   },
+  /** Wave 337 — osquery evaluate → NIS2 Art.21 */
+  osqueryEvaluate: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/integrations/osquery/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  osqueryArt21Evidence: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/compliance/nis2/art21/evidence/from-osquery', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   /** Wave 119 — Wazuh rule-pack / rule catalog sync */
   wazuhPacks: (params = {}) => {
     const q = new URLSearchParams()
@@ -3330,6 +3374,406 @@ export const PoliciesApi = {
     if (mitre) q.set('mitre', mitre)
     return api(`/api/v1/integrations/wazuh/cache/lookup?${q}`)
   },
+  /** Wave 338 — Wazuh → NIS2 Art.23 early-warning */
+  wazuhNis2EarlyWarning: (body = { forceSeed: true, dryRun: true }) =>
+    api('/api/v1/compliance/nis2/incidents/from-wazuh', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 306/318/332/339/355 — EU evidence gap CI gate */
+  euEvidenceGapGateEvaluate: (body = { failOn: ['CRA', 'NIS2'], maxGaps: 0, dryRun: true }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 350 — BOM inventory */
+  bomInventory: (body = { limit: 50 }) =>
+    api('/api/v1/sboms/inventory', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 351 — VDR export */
+  vdrExport: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/vdr/export', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 352 — CSAF VEX export */
+  csafVexExport: (body = { dryRun: true }) =>
+    api('/api/v1/vex/csaf/export', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 353 — SBOM hash integrity */
+  sbomHashIntegrity: (body = { dryRun: true, minCoveragePercent: 0 }) =>
+    api('/api/v1/sboms/hash-integrity/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 355 — gate failOn SBOM+VEX */
+  euEvidenceGateSbomVex: (body = {
+    failOn: ['SBOM', 'VEX'], maxGaps: 999, dryRun: true, maxStaleSboms: 999, minVexStatements: 0,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 357 — license groups */
+  licenseGroups: () => api('/api/v1/licenses/groups'),
+  licenseGroupsClassify: (body = { dryRun: true }) =>
+    api('/api/v1/licenses/groups/classify', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 359 — freshness SLO */
+  sbomFreshnessSlo: (body = { dryRun: true, minFreshnessPercent: 0, maxStale: 999 }) =>
+    api('/api/v1/sboms/freshness-slo/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 361 — SBOM explorer */
+  sbomExplore: (body = { limit: 50 }) =>
+    api('/api/v1/sboms/explore', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 362 — gate failOn LICENSE */
+  euEvidenceGateLicense: (body = {
+    failOn: ['LICENSE'], maxGaps: 999, dryRun: true, maxDeniedLicenses: 999,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 364 — GUAC collector lite */
+  guacCollect: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/supply-chain/guac/collect', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 365 — OpenSSF Scorecard */
+  openssfScorecardEvaluate: (body = { dryRun: true, forceSeed: true, minScore: 5 }) =>
+    api('/api/v1/integrations/openssf-scorecard/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 366 — AllStar */
+  allStarEvaluate: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/allstar/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 367 — SLSA level board */
+  slsaLevelBoard: (body = { minLevel: 2 }) =>
+    api('/api/v1/supply-chain/slsa/level-tracker/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 369 — release checklist */
+  releaseChecklist: (body = { dryRun: true, maxFailedChecks: 99, minScore: 0, minSlsaLevel: 0 }) =>
+    api('/api/v1/supply-chain/release-checklist/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 371 — Chainguard→Art.13 board */
+  chainguardArt13Board: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/chainguard/art13/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 372 — zizmor GHA evaluate */
+  zizmorEvaluate: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/zizmor/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 373 — attack-path canvas */
+  attackPathCanvas: (body = { limit: 10 }) =>
+    api('/api/v1/cnapp/attack-paths/canvas', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 374 — Scorecard→Art.13 design tags */
+  designTagsFromScorecard: (body = { dryRun: true, forceSeed: true, minScore: 5 }) =>
+    api('/api/v1/compliance/cra/design-tags/from-scorecard', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 375 — GUAC blast-radius */
+  guacBlastRadius: (body = { forceSeed: true, maxHops: 3, seed: 'portfolio:default' }) =>
+    api('/api/v1/supply-chain/guac/blast-radius', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 376 — gate failOn SCORECARD|SLSA|RELEASE */
+  euEvidenceGateScorecardSlsaRelease: (body = {
+    failOn: ['SCORECARD', 'SLSA', 'RELEASE'], maxGaps: 999, dryRun: true,
+    maxScorecardFailures: 999, maxSlsaBelowMin: 999, maxFailedChecks: 99, minScore: 0, minSlsaLevel: 0,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 378 — Scout Suite evaluate */
+  scoutSuiteEvaluate: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/scoutsuite/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 379 — Steampipe query */
+  steampipeQuery: (body = { dryRun: true, forceSeed: true, queryId: 'aws_public_s3' }) =>
+    api('/api/v1/integrations/steampipe/query', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 380 — OpenSCAP ingest */
+  openScapIngest: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/openscap/ingest', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 381 — Prowler LIVE */
+  prowlerEvaluateLive: (body = { dryRun: true, forceSeed: true, mode: 'LIVE' }) =>
+    api('/api/v1/integrations/prowler/evaluate/live', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 382 — Kubescape LIVE */
+  kubescapeEvaluateLive: (body = { dryRun: true, forceSeed: true, mode: 'LIVE' }) =>
+    api('/api/v1/integrations/kubescape/evaluate/live', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 388 — CSPM evidence board */
+  cspmBoard: (body = { dryRun: true }) =>
+    api('/api/v1/cnapp/cspm/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 390 — gate failOn CSPM|KSPM */
+  euEvidenceGateCspmKspm: (body = {
+    failOn: ['CSPM', 'KSPM'], maxGaps: 999, dryRun: true, maxCspmFails: 999, minCspmSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 392 — Wazuh evaluate */
+  wazuhEvaluate: (body = { dryRun: true, forceSeed: true }) =>
+    api('/api/v1/integrations/wazuh/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 393 — Falco CI gate */
+  falcoCiGate: (body = { dryRun: true, maxCritical: 999, maxHigh: 999 }) =>
+    api('/api/v1/integrations/falco/ci-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 403 — runtime evidence board */
+  runtimeBoard: (body = { dryRun: true }) =>
+    api('/api/v1/cnapp/runtime/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 404 — gate failOn RUNTIME|CDR|FALCO */
+  euEvidenceGateRuntimeCdr: (body = {
+    failOn: ['RUNTIME', 'CDR', 'FALCO'], maxGaps: 999, dryRun: true,
+    maxRuntimeFails: 999, minRuntimeSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 406 — CI pipeline plan */
+  ciPipelinePlan: (body = { dryRun: true, forge: 'github' }) =>
+    api('/api/v1/ci/pipeline/plan', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 408 — PR annotate */
+  ciPrAnnotate: (body = { dryRun: true }) =>
+    api('/api/v1/ci/pr/annotate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 418 — CI/DX evidence board */
+  ciDxBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ci/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 418 — gate failOn CI|DX|PIPELINE */
+  euEvidenceGateCiDx: (body = {
+    failOn: ['CI', 'DX', 'PIPELINE'], maxGaps: 999, dryRun: true,
+    maxCiFails: 999, minCiSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 420 — EU evidence completeness */
+  euEvidenceCompleteness: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/eu/evidence/completeness', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 421 — EU evidence wizard */
+  euEvidenceWizard: (body = { dryRun: true, role: 'manufacturer' }) =>
+    api('/api/v1/compliance/eu/evidence/wizard', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 431 — EU productization board */
+  euProductizationBoard: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/eu/productization/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 432 — gate failOn DOC|PORTAL|AUTHORITY|TLPT */
+  euEvidenceGateProductization: (body = {
+    failOn: ['DOC', 'PORTAL', 'AUTHORITY', 'TLPT'], maxGaps: 999, dryRun: true,
+    maxProductizationFails: 999, minProductizationSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 434 — findings scale suite plan */
+  findingsScaleSuitePlan: (body = { dryRun: true, labCap: 10000 }) =>
+    api('/api/v1/scale/findings/suite/plan', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 445 — scale/polish board */
+  scalePolishBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/scale-polish/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 446 — gate failOn SCALE|BACKUP|HEALTH|EXPORT */
+  euEvidenceGateScalePolish: (body = {
+    failOn: ['SCALE', 'BACKUP', 'HEALTH', 'EXPORT'], maxGaps: 999, dryRun: true,
+    maxScalePolishFails: 999, minScalePolishSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 448 — reference kit self-check */
+  referenceKitSelfCheck: (body = { dryRun: true }) =>
+    api('/api/v1/ops/reference-kit/self-check', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 459 — operator evidence board */
+  operatorBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/operator/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 460 — gate failOn OPS|AIRGAP|ISOLATION|METRICS */
+  euEvidenceGateOperator: (body = {
+    failOn: ['OPS', 'AIRGAP', 'ISOLATION', 'METRICS'], maxGaps: 999, dryRun: true,
+    maxOperatorFails: 999, minOperatorSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 462 — connector health */
+  connectorHealth: (body = { dryRun: true }) =>
+    api('/api/v1/ops/connectors/health', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 473 — integration health board */
+  integrationHealthBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/integration-health/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 474 — gate failOn CONNECTOR|RETENTION|RBAC|UPGRADE */
+  euEvidenceGateIntegration: (body = {
+    failOn: ['CONNECTOR', 'RETENTION', 'RBAC', 'UPGRADE'], maxGaps: 999, dryRun: true,
+    maxIntegrationFails: 999, minIntegrationSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 476 — data residency */
+  dataResidencyEvaluate: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/eu/residency/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 487 — sovereign trust board */
+  sovereignTrustBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/sovereign-trust/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 488 — gate failOn RESIDENCY|BOUNDARY|WEBHOOK|ASPM */
+  euEvidenceGateSovereign: (body = {
+    failOn: ['RESIDENCY', 'BOUNDARY', 'WEBHOOK', 'ASPM'], maxGaps: 999, dryRun: true,
+    maxSovereignFails: 999, minSovereignSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 490 — continuous assurance pulse */
+  continuousAssurancePulse: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/eu/continuous/assurance-pulse', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 501 — continuous assurance board */
+  continuousAssuranceBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/continuous-assurance/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 502 — gate failOn ASSURANCE|COUNSEL|HANDOFF|TREND */
+  euEvidenceGateAssurance: (body = {
+    failOn: ['ASSURANCE', 'COUNSEL', 'HANDOFF', 'TREND'], maxGaps: 999, dryRun: true,
+    maxAssuranceFails: 999, minAssuranceSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 504 — CRA Art.13 checklist */
+  craArt13Checklist: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/cra/art13/checklist', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 515 — CRA manufacturer board */
+  craManufacturerBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/cra-manufacturer/board', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 516 — gate failOn ART13|CVD|DOCSHELL|SUPPORT */
+  euEvidenceGateCraMfg: (body = {
+    failOn: ['ART13', 'CVD', 'DOCSHELL', 'SUPPORT'], maxGaps: 999, dryRun: true,
+    maxCraMfgFails: 999, minCraMfgSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  /** Wave 518 — enhancement catalog sync (1000) */
+  enhancementCatalogSync: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/catalog/sync', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 529 — enhancement backlog board (2000) */
+  enhancementBacklogBoard: (body = { dryRun: true, from: 1, to: 8000 }) =>
+    api('/api/v1/ops/enhancements/board', { method: 'POST', body: JSON.stringify(body) }),
+  doraIctRiskRegister: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/dora/ict/risk-register', { method: 'POST', body: JSON.stringify(body) }),
+  doraTppConcentrationBoard: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/dora/tpp/concentration-board', { method: 'POST', body: JSON.stringify(body) }),
+  doraMajorIncidentPack: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/dora/incident/major-pack', { method: 'POST', body: JSON.stringify(body) }),
+  doraTlptReadinessScorer: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/dora/tlpt/readiness-scorer', { method: 'POST', body: JSON.stringify(body) }),
+  doraIctContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/dora-ict/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateDoraIct: (body = {
+    failOn: ['ICTREG', 'TPP', 'MAJOR', 'RESIL'], maxGaps: 999, dryRun: true,
+    maxDoraIctFails: 999, minDoraIctSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  sovereignResidencyPolicyDsl: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sovereign/residency/policy-dsl', { method: 'POST', body: JSON.stringify(body) }),
+  sovereignTransferImpactWizard: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sovereign/tia/wizard', { method: 'POST', body: JSON.stringify(body) }),
+  sovereignAirGapUsbManifest: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sovereign/airgap/usb-manifest', { method: 'POST', body: JSON.stringify(body) }),
+  sovereignOfflineCveFreshness: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sovereign/offline/cve-freshness', { method: 'POST', body: JSON.stringify(body) }),
+  sovereignContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/sovereign/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateSovereign: (body = {
+    failOn: ['LOCALITY', 'SCHREMS', 'EGRESS', 'OFFFEED'], maxGaps: 999, dryRun: true,
+    maxSovereignFails: 999, minSovereignSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  aspmUniversalParserSpi: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/aspm/parser/universal-spi', { method: 'POST', body: JSON.stringify(body) }),
+  aspmFingerprintV2: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/aspm/fingerprint/v2', { method: 'POST', body: JSON.stringify(body) }),
+  aspmFindingSlaClocks: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/aspm/sla/clocks', { method: 'POST', body: JSON.stringify(body) }),
+  aspmAutoTriagePlaybooks: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/aspm/triage/playbooks', { method: 'POST', body: JSON.stringify(body) }),
+  aspmFindingLifecycleBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/aspm-lifecycle/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateAspmLifecycle: (body = {
+    failOn: ['TRIAGE', 'DEDUPE', 'OWNR', 'FSLA'], maxGaps: 999, dryRun: true,
+    maxAspmLifecycleFails: 999, minAspmLifecycleSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  sbomBomInventoryGraph: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sbom/inventory/graph', { method: 'POST', body: JSON.stringify(body) }),
+  sbomCyclonedxVdrAuthoring: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sbom/vdr/cyclonedx-author', { method: 'POST', body: JSON.stringify(body) }),
+  sbomCsafVexRoundTrip: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sbom/vex/csaf-roundtrip', { method: 'POST', body: JSON.stringify(body) }),
+  sbomOpenVexAuthorPreview: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/sbom/vex/openvex-preview', { method: 'POST', body: JSON.stringify(body) }),
+  sbomVexContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/sbom-vex/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateSbomVex: (body = {
+    failOn: ['BOMINV', 'VDR', 'CSAF', 'CELIC'], maxGaps: 999, dryRun: true,
+    maxSbomVexFails: 999, minSbomVexSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  supplyGuacCollectorAdapter: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/supply/guac/collector-adapter', { method: 'POST', body: JSON.stringify(body) }),
+  supplyBlastRadiusQuery: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/supply/blast-radius/query', { method: 'POST', body: JSON.stringify(body) }),
+  supplyAllStarPostureSync: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/supply/allstar/posture-sync', { method: 'POST', body: JSON.stringify(body) }),
+  supplyZizmorActionsBridge: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/supply/zizmor/actions-bridge', { method: 'POST', body: JSON.stringify(body) }),
+  supplyChainContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/supply-chain/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateSupply: (body = {
+    failOn: ['GUAC', 'BLAST', 'ALLSTAR', 'ZIZMOR'], maxGaps: 999, dryRun: true,
+    maxSupplyFails: 999, minSupplySensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  cspmScoutSuiteImport: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/cspm/scout/import', { method: 'POST', body: JSON.stringify(body) }),
+  cspmSteampipeSqlLibrary: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/cspm/steampipe/sql-library', { method: 'POST', body: JSON.stringify(body) }),
+  cspmToxicComboLibrary: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/cspm/toxic-combo/library', { method: 'POST', body: JSON.stringify(body) }),
+  kspmAdmissionReportOnly: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/kspm/admission/report-only', { method: 'POST', body: JSON.stringify(body) }),
+  cspmKspmContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/cspm-kspm/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateCspmKspm: (body = {
+    failOn: ['SCOUT', 'STEAM', 'TOXIC', 'ADMITR'], maxGaps: 999, dryRun: true,
+    maxCspmKspmFails: 999, minCspmKspmSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  nis2EntityClassifierWizard: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/nis2/entity/classifier-wizard', { method: 'POST', body: JSON.stringify(body) }),
+  nis2Art23SlaHeatmaps: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/nis2/art23/sla-heatmaps', { method: 'POST', body: JSON.stringify(body) }),
+  nis2CsirtDirectoryImport: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/nis2/csirt/directory-import', { method: 'POST', body: JSON.stringify(body) }),
+  nis2CrossBorderEntityRollup: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/nis2/entity/cross-border-rollup', { method: 'POST', body: JSON.stringify(body) }),
+  nis2EntityContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/nis2-entity/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateNis2Entity: (body = {
+    failOn: ['CLASSIF', 'ART23', 'CSIRT', 'XBORDER'], maxGaps: 999, dryRun: true,
+    maxNis2EntityFails: 999, minNis2EntitySensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementEvalCompetitiveMatrix: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/eval/competitive-matrix', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementEvalBuyerDiligence: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/eval/buyer-diligence', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementEvalRoiCalculator: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/eval/roi-calculator', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementEvalPocChecklist: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/eval/poc-checklist', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementGaReadiness: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/ga/readiness', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementEvalBuyerBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/enhancements/eval-buyer/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateEvalBuyer: (body = {
+    failOn: ['EVAL', 'BUYER'], maxGaps: 999, dryRun: true,
+    maxEvalFails: 999, minEvalSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementBatchEnhanceAll: (body = { dryRun: true, from: 1, to: 8000, batchSize: 250 }) =>
+    api('/api/v1/enhancements/batch/enhance-all', { method: 'POST', body: JSON.stringify(body) }),
+  enhancementBatchStatus: (body = { dryRun: true }) =>
+    api('/api/v1/enhancements/batch/status', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 530 — gate failOn ENH (8000 catalog) */
+  euEvidenceGateEnh: (body = {
+    failOn: ['ENH'], maxGaps: 999, dryRun: true,
+    maxEnhFails: 999, minEnhSensors: 1, enhFrom: 1, enhTo: 8000,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
   /** Wave 68 — Sonar quality profiles lite */
   qualityProfiles: (params = {}) => {
     const q = new URLSearchParams()
@@ -3958,6 +4402,33 @@ export const FindingsApi = {
   addComment: (id, body) =>
     api(`/api/v1/findings/${id}/comments`, { method: 'POST', body: JSON.stringify({ body }) }),
   activity: (id) => api(`/api/v1/findings/${id}/activity`),
+  /** Wave 343 — auto-resolve fixed findings on reimport */
+  autoResolve: (body = { dryRun: true }) =>
+    api('/api/v1/findings/auto-resolve', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 344 — expire accepted-risk waivers and reopen ACCEPTED findings */
+  expireAndReopen: (body = { dryRun: true, reopenFindings: true }) =>
+    api('/api/v1/suppressions/expire-and-reopen', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 345 — list findings by branch / projectVersion scope */
+  byScope: (body = {}) =>
+    api('/api/v1/findings/by-scope', { method: 'POST', body: JSON.stringify(body) }),
+  tagScanScope: (scanId, body = {}) =>
+    api(`/api/v1/scans/${scanId}/scope`, { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 346 — author OpenVEX statement from a finding */
+  authorVex: (body = { dryRun: true }) =>
+    api('/api/v1/vex/author', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 347 — SBOM delta threshold alerts */
+  sbomDeltaAlert: (body = { dryRun: true }) =>
+    api('/api/v1/sboms/delta-alert/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  sbomDeltaRecent: (limit = 20) =>
+    api(`/api/v1/sboms/delta-alert/recent?limit=${limit}`),
+  /** Wave 348 — import parser SPI registry */
+  importParsers: () => api('/api/v1/imports/parsers'),
+  /** Wave 355 — CVE/package blast radius */
+  blastRadius: (body = {}) =>
+    api('/api/v1/findings/blast-radius', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 360 — multi-feed provenance */
+  multiFeedProvenance: (body = { dryRun: true, minEngines: 2 }) =>
+    api('/api/v1/findings/multi-feed-provenance', { method: 'POST', body: JSON.stringify(body) }),
 }
 
 export const MetricsApi = {
@@ -4310,7 +4781,50 @@ export const OpsApi = {
     api(`/api/v1/sboms/reeval-stale?limit=${limit}`, { method: 'POST', body: '{}' }),
   sbomReevalCompare: (id) =>
     api(`/api/v1/sboms/${id}/reeval/compare`, { method: 'POST', body: '{}' }),
+  /** Wave 350 — continuous BOM inventory */
+  bomInventory: (body = { limit: 50 }) =>
+    api('/api/v1/sboms/inventory', { method: 'POST', body: JSON.stringify(body) }),
+  spdxExport: (id) => api(`/api/v1/sboms/${id}/export/spdx`),
+  /** Wave 353 — hash integrity */
+  sbomHashIntegrity: (body = { dryRun: true, minCoveragePercent: 0 }) =>
+    api('/api/v1/sboms/hash-integrity/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 354 — component policy CEL-lite */
+  componentPolicy: (body = { dryRun: true }) =>
+    api('/api/v1/sboms/component-policy/evaluate', { method: 'POST', body: JSON.stringify(body) }),
   webhookTest: () => api('/api/v1/webhooks/test', { method: 'POST', body: '{}' }),
+}
+
+/** Wave 350–355 — SBOM/SCA Phase 1 helpers */
+export const SbomPhase1Api = {
+  inventory: (body = { limit: 50 }) =>
+    api('/api/v1/sboms/inventory', { method: 'POST', body: JSON.stringify(body) }),
+  spdxExport: (id) => api(`/api/v1/sboms/${id}/export/spdx`),
+  vdrExport: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/vdr/export', { method: 'POST', body: JSON.stringify(body) }),
+  csafVexImport: (body = { dryRun: true }) =>
+    api('/api/v1/vex/csaf/import', { method: 'POST', body: JSON.stringify(body) }),
+  csafVexExport: (body = { dryRun: true }) =>
+    api('/api/v1/vex/csaf/export', { method: 'POST', body: JSON.stringify(body) }),
+  hashIntegrity: (body = { dryRun: true, minCoveragePercent: 0 }) =>
+    api('/api/v1/sboms/hash-integrity/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  componentPolicy: (body = { dryRun: true }) =>
+    api('/api/v1/sboms/component-policy/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  evidenceGateSbomVex: (body = { failOn: ['SBOM', 'VEX'], maxGaps: 999, dryRun: true, maxStaleSboms: 999, minVexStatements: 0 }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  /** Wave 357–361 Phase 1b */
+  licenseGroups: () => api('/api/v1/licenses/groups'),
+  licenseGroupsClassify: (body = { dryRun: true }) =>
+    api('/api/v1/licenses/groups/classify', { method: 'POST', body: JSON.stringify(body) }),
+  sbomConvert: (body = { dryRun: true }) =>
+    api('/api/v1/sboms/convert', { method: 'POST', body: JSON.stringify(body) }),
+  freshnessSlo: (body = { dryRun: true, minFreshnessPercent: 0, maxStale: 999 }) =>
+    api('/api/v1/sboms/freshness-slo/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  multiFeedProvenance: (body = { dryRun: true, minEngines: 2 }) =>
+    api('/api/v1/findings/multi-feed-provenance', { method: 'POST', body: JSON.stringify(body) }),
+  sbomExplore: (body = { limit: 50 }) =>
+    api('/api/v1/sboms/explore', { method: 'POST', body: JSON.stringify(body) }),
+  evidenceGateLicense: (body = { failOn: ['LICENSE'], maxGaps: 999, dryRun: true, maxDeniedLicenses: 999 }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
 }
 
 export const RuntimeApi = {

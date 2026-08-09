@@ -191,6 +191,27 @@ public class Nis2Art21MeasuresService {
                 "NIS2_ART21_EVIDENCE_FROM_KYVERNO", 325);
     }
 
+    /** Apply kube-hunter finding evidence cues to Art.21 measures (Wave 336). */
+    public List<Map<String, Object>> applyEvidenceFromKubeHunter(List<Map<String, Object>> mappings,
+                                                                   UUID tenantId, String actor) {
+        return applyEvidence(mappings, tenantId, actor, "kube-hunter vuln", "controlId",
+                "NIS2_ART21_EVIDENCE_FROM_KUBE_HUNTER", 336);
+    }
+
+    /** Apply osquery finding evidence cues to Art.21 measures (Wave 337). */
+    public List<Map<String, Object>> applyEvidenceFromOsquery(List<Map<String, Object>> mappings,
+                                                                UUID tenantId, String actor) {
+        return applyEvidence(mappings, tenantId, actor, "osquery query", "controlId",
+                "NIS2_ART21_EVIDENCE_FROM_OSQUERY", 337);
+    }
+
+    /** Apply Falco finding evidence cues to Art.21 measures (Wave 340). */
+    public List<Map<String, Object>> applyEvidenceFromFalco(List<Map<String, Object>> mappings,
+                                                              UUID tenantId, String actor) {
+        return applyEvidence(mappings, tenantId, actor, "Falco rule", "controlId",
+                "NIS2_ART21_EVIDENCE_FROM_FALCO", 340);
+    }
+
     private List<Map<String, Object>> applyEvidence(List<Map<String, Object>> mappings,
                                                     UUID tenantId, String actor,
                                                     String sourceLabel, String idKey,

@@ -88,7 +88,7 @@ class Wave315321OssEvidenceDeepen2ApiTest {
                         .content("{\"failOn\":[\"SARIF\"],\"maxGaps\":0,\"dryRun\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.euEvidenceGate.passed").value(false))
-                .andExpect(jsonPath("$.euEvidenceGate.wave").value(332))
+                .andExpect(jsonPath("$.euEvidenceGate.wave").value(530))
                 .andExpect(jsonPath("$.euEvidenceGate.frameworks.sarifMerge").exists());
 
         mvc.perform(post("/api/v1/aspm/sarif-merge/sync")

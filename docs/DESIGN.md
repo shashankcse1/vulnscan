@@ -808,6 +808,2893 @@ Honest scope for all days: **self-hosted control plane** over inventory/findings
 
 **Wave 335 (shipped):** **HonestGaps + docs + demo** — six new codes; demo `wave329-335-eu-oss-evidence-deepen4-demo.sh`.
 
+**Wave 336 (shipped):** **kube-hunter evaluate → NIS2 Art.21** — `POST …/kube-hunter/evaluate` + `…/art21/evidence/from-kube-hunter`.
+
+**Wave 337 (shipped):** **osquery evaluate → NIS2 Art.21** — `POST …/osquery/evaluate` + `…/art21/evidence/from-osquery`.
+
+**Wave 338 (shipped):** **Wazuh → NIS2 Art.23 early-warning** — `POST …/nis2/incidents/from-wazuh`.
+
+**Wave 339 (shipped):** **Evidence-gate Art.21 fail dimension** — `failOn:["ART21"]` / `MEASURES` with `minArt21Present`.
+
+**Wave 340 (shipped):** **Falco evaluate → NIS2 Art.21** — `POST …/falco/evaluate` + `…/art21/evidence/from-falco`.
+
+**Wave 341 (shipped):** **OpenVEX evaluate → CRA Art.20** — `POST …/openvex/evaluate` + `…/art20/evidence/from-openvex`.
+
+**Wave 342 (shipped):** **HonestGaps + docs + demo** — six new codes; demo `wave336-342-eu-oss-evidence-deepen5-demo.sh`.
+
+**Wave 343 (shipped):** **Auto-resolve fixed findings on reimport** — `POST /api/v1/findings/auto-resolve` (fingerprint FIXED + reopen; SecObserve/DefectDojo deepen).
+
+**Wave 344 (shipped):** **Accepted-risk expiry + reopen** — `POST /api/v1/suppressions/expire-and-reopen` (expire-sweep then reopen ACCEPTED by fingerprint).
+
+**Wave 345 (shipped):** **Branch/version scoped findings** — `POST /api/v1/findings/by-scope` + `POST /api/v1/scans/{id}/scope` (optionsJson `branch`/`projectVersion`).
+
+**Wave 346 (shipped):** **OpenVEX author from finding** — `POST /api/v1/vex/author` (statement cue + optional suppression/accept).
+
+**Wave 347 (shipped):** **BOM delta alerts** — `POST /api/v1/sboms/delta-alert/evaluate` + `GET …/delta-alert/recent` (threshold on SbomDiff).
+
+**Wave 348 (shipped):** **Universal import parser SPI v1** — `GET /api/v1/imports/parsers` + `useSpi=true` on import scan (10 built-in formats).
+
+**Wave 349 (shipped):** **HonestGaps + Findings UI + docs + demo** — six ASPM Phase 0 codes; demo `wave343-349-aspm-parity-phase0-demo.sh`.
+
+**Wave 350 (shipped):** **Continuous BOM inventory + SPDX export lite** — `POST /api/v1/sboms/inventory` + `GET /api/v1/sboms/{id}/export/spdx`.
+
+**Wave 351 (shipped):** **VDR export lite** — `POST /api/v1/compliance/vdr/export` (finding-derived CRA Art.20/Art.11 cue).
+
+**Wave 352 (shipped):** **CSAF VEX I/O lite** — `POST /api/v1/vex/csaf/import|export` + recent imports.
+
+**Wave 353 (shipped):** **SBOM hash integrity cues** — `POST /api/v1/sboms/hash-integrity/evaluate`.
+
+**Wave 354 (shipped):** **Component policy CEL-lite** — `POST /api/v1/sboms/component-policy/evaluate` (REQUIRE_HASH / DENY_LICENSE / REQUIRE_PURL).
+
+**Wave 355 (shipped):** **Finding blast-radius + gate `failOn:SBOM|VEX`** — `POST /api/v1/findings/blast-radius`; evidence-gate wave **355**.
+
+**Wave 356 (shipped):** **HonestGaps + UI + docs + demo** — six Phase 1 codes; demo `wave350-356-sbom-sca-phase1-demo.sh`.
+
+**Wave 357 (shipped):** **License groups lite** — `GET /api/v1/licenses/groups` + `POST …/groups/classify` (permissive/copyleft cues).
+
+**Wave 358 (shipped):** **SPDX ↔ CycloneDX convert** — `POST /api/v1/sboms/convert` (optional persist).
+
+**Wave 359 (shipped):** **SBOM freshness SLO** — `POST /api/v1/sboms/freshness-slo/evaluate` (target freshness % / max stale).
+
+**Wave 360 (shipped):** **Multi-feed matching provenance** — `POST /api/v1/findings/multi-feed-provenance`.
+
+**Wave 361 (shipped):** **SBOM explorer API** — `POST /api/v1/sboms/explore` (component search).
+
+**Wave 362 (shipped):** **Evidence-gate `failOn:LICENSE`** — denied-license dimension; gate wave **362**.
+
+**Wave 363 (shipped):** **HonestGaps + UI + docs + demo** — six Phase 1b codes; demo `wave357-363-sbom-sca-phase1b-demo.sh`.
+
+**Wave 364 (shipped):** **GUAC collector adapter lite** — `POST /api/v1/supply-chain/guac/collect|query` (in-memory SBOM/VEX/Scorecard edges).
+
+**Wave 365 (shipped):** **OpenSSF Scorecard evaluate** — `POST /api/v1/integrations/openssf-scorecard/sync|evaluate` + summary.
+
+**Wave 366 (shipped):** **AllStar policy bridge** — `POST /api/v1/integrations/allstar/sync|evaluate` + summary.
+
+**Wave 367 (shipped):** **SLSA level tracker** — `POST /api/v1/supply-chain/slsa/level-tracker/sync|board`.
+
+**Wave 368 (shipped):** **Attestation store lab** — `POST /api/v1/supply-chain/attestations/store/sync|inventory`.
+
+**Wave 369 (shipped):** **Release checklist + air-gap verify cues** — `POST /api/v1/supply-chain/release-checklist/evaluate`.
+
+**Wave 370 (shipped):** **HonestGaps + UI + docs + demo** — six Phase 2 codes; demo `wave364-370-supply-chain-phase2-demo.sh`.
+
+**Wave 371 (shipped):** **Chainguard→CRA Art.13 board** — `POST /api/v1/integrations/chainguard/art13/board` + design-tags from Chainguard.
+
+**Wave 372 (shipped):** **zizmor GHA security evaluate** — `POST /api/v1/integrations/zizmor/sync|evaluate` + Art.13 design-tags.
+
+**Wave 373 (shipped):** **Attack-path canvas API** — `POST /api/v1/cnapp/attack-paths/canvas` (nodes/edges from ranked paths).
+
+**Wave 374 (shipped):** **Scorecard→Art.13 evidence** — `POST /api/v1/compliance/cra/design-tags/from-scorecard`.
+
+**Wave 375 (shipped):** **GUAC blast-radius deepen** — `POST /api/v1/supply-chain/guac/blast-radius` (BFS hops).
+
+**Wave 376 (shipped):** **Evidence-gate `failOn:SCORECARD|SLSA|RELEASE`** — gate wave **376**.
+
+**Wave 377 (shipped):** **HonestGaps + UI + docs + demo** — six Phase 2b codes; demo `wave371-377-supply-chain-phase2b-demo.sh`.
+
+**Wave 378 (shipped):** **Scout Suite evaluate lite** — `POST /api/v1/integrations/scoutsuite/evaluate` + IMPORT `scoutsuite-json`.
+
+**Wave 379 (shipped):** **Steampipe saved posture queries** — `POST /api/v1/integrations/steampipe/sync|query` + `GET …/queries`.
+
+**Wave 380 (shipped):** **OpenSCAP baseline ingest** — `POST /api/v1/integrations/openscap/ingest` + IMPORT `openscap-json`.
+
+**Wave 381 (shipped):** **Prowler LIVE evaluate deepen** — `POST /api/v1/integrations/prowler/evaluate/live` (`mode=LIVE` + catalog fallback).
+
+**Wave 382 (shipped):** **Kubescape LIVE evaluate deepen** — `POST /api/v1/integrations/kubescape/evaluate/live`.
+
+**Wave 383 (shipped):** **Cloud asset change timeline** — `POST /api/v1/cnapp/assets/timeline`.
+
+**Wave 384 (shipped):** **ASM exposure continuous watcher** — `POST /api/v1/cnapp/asm/exposure/watch` + summary.
+
+**Wave 385 (shipped):** **Toxic-combo YAML library** — `GET|POST /api/v1/cnapp/toxic-combos` + reload/evaluate.
+
+**Wave 386 (shipped):** **CSPM control → CIS/NIST/NIS2 map** — `POST /api/v1/compliance/cspm/control-map/sync|…`.
+
+**Wave 387 (shipped):** **Admission report-only collector** — `POST /api/v1/integrations/admission/report-ingest` (not live webhook).
+
+**Wave 388 (shipped):** **CSPM evidence board → Art.21** — `POST /api/v1/cnapp/cspm/board` + `…/art21/evidence/from-cspm-board`.
+
+**Wave 389 (shipped):** **Attack-path canvas CSPM join/export** — `includeCspm` + `POST …/canvas/export`.
+
+**Wave 390 (shipped):** **Evidence-gate `failOn:CSPM|KSPM`** — gate wave **390**.
+
+**Wave 391 (shipped):** **HonestGaps + UI + docs + demo** — Phase 3 codes; demo `wave378-391-cspm-phase3-demo.sh`.
+
+**Wave 392 (shipped):** **Wazuh evaluate → Art.21** — `POST /api/v1/integrations/wazuh/evaluate` + `…/art21/evidence/from-wazuh`.
+
+**Wave 393 (shipped):** **Falco rule CI gate** — `POST /api/v1/integrations/falco/ci-gate/evaluate`.
+
+**Wave 394 (shipped):** **osquery job queue** — `POST|GET /api/v1/integrations/osquery/jobs` + `…/jobs/{id}/run`.
+
+**Wave 395 (shipped):** **Runtime join confidence scores** — `POST /api/v1/cnapp/runtime/join-scores`.
+
+**Wave 396 (shipped):** **Process→image→CVE kill-chain** — `POST /api/v1/cnapp/runtime/kill-chain`.
+
+**Wave 397 (shipped):** **eBPF ingest contract (Tetragon/Tracee)** — `POST /api/v1/runtime/ebpf/ingest` + summary.
+
+**Wave 398 (shipped):** **Container drift (running vs SBOM)** — `POST /api/v1/cnapp/runtime/container-drift`.
+
+**Wave 399 (shipped):** **Runtime suppression → ASPM** — `POST /api/v1/cnapp/runtime/suppressions/sync`.
+
+**Wave 400 (shipped):** **STIX lite SOC handoff** — `POST /api/v1/cnapp/runtime/stix/export`.
+
+**Wave 401 (shipped):** **ATT&CK heatmap deepen** — `POST /api/v1/cnapp/runtime/attack-heatmap`.
+
+**Wave 402 (shipped):** **Multi-sensor incident timeline** — `POST /api/v1/cnapp/runtime/incident-timeline`.
+
+**Wave 403 (shipped):** **Runtime evidence board → Art.21** — `POST /api/v1/cnapp/runtime/board` + from-runtime-board.
+
+**Wave 404 (shipped):** **Evidence-gate `failOn:RUNTIME|CDR|FALCO`** — gate wave **404** (superseded by 418).
+
+**Wave 405 (shipped):** **CDR playbook templates + HonestGaps + UI + docs + demo** — `wave392-405-runtime-phase4-demo.sh`.
+
+**Wave 406 (shipped):** **GH Actions matrix pipeline plan** — `POST /api/v1/ci/pipeline/plan` (`forge=github`).
+
+**Wave 407 (shipped):** **GitLab component parity** — same plan service (`forge=gitlab` → wave 407).
+
+**Wave 408 (shipped):** **PR annotate lite** — `POST /api/v1/ci/pr/annotate`.
+
+**Wave 409 (shipped):** **Path owners / CODEOWNERS map** — `POST /api/v1/ci/path-owners`.
+
+**Wave 410 (shipped):** **Incremental SCA cache** — `POST /api/v1/ci/sca-cache/plan` + GET summary.
+
+**Wave 411 (shipped):** **Versioned policy pack store** — `POST|GET /api/v1/ci/policy-packs` + bind.
+
+**Wave 412 (shipped):** **Break-glass dual-control** — `POST /api/v1/ci/break-glass/request|…/approve` + active.
+
+**Wave 413 (shipped):** **Fix-PR success metrics** — `POST /api/v1/ci/fix-pr/metrics`.
+
+**Wave 414 (shipped):** **SCA reachability deepen** — `POST /api/v1/ci/sca/reachability/deepen`.
+
+**Wave 415 (shipped):** **Secrets push-protection forge** — `POST /api/v1/ci/push-protection/evaluate`.
+
+**Wave 416 (shipped):** **OpenAPI/SDK status lite** — `GET /api/v1/ci/dx/sdk-status`.
+
+**Wave 417 (shipped):** **Webhook outbox / poison-queue** — `GET|POST /api/v1/ci/webhooks/outbox` + replay.
+
+**Wave 418 (shipped):** **Evidence-gate `failOn:CI|DX|PIPELINE`** + CI/DX board — gate wave **418** (superseded by 432).
+
+**Wave 419 (shipped):** **HonestGaps + UI deepen16 + docs + demo** — `wave406-419-ci-dx-phase5-demo.sh`.
+
+**Wave 420 (shipped):** **Unified EU evidence completeness scorer** — `POST /api/v1/compliance/eu/evidence/completeness`.
+
+**Wave 421 (shipped):** **EU evidence productization wizard** — `POST /api/v1/compliance/eu/evidence/wizard`.
+
+**Wave 422 (shipped):** **CRA Art.11 CVD/incident binder** — `POST|GET /api/v1/compliance/cra/art11/binder`.
+
+**Wave 423 (shipped):** **DORA TLPT campaign binder** — `POST …/dora/tlpt/campaigns/sync|evaluate`.
+
+**Wave 424 (shipped):** **NIS2 CSIRT templates** — `GET …/nis2/csirt/templates` + render.
+
+**Wave 425 (shipped):** **Auditor replay pack** — `POST /api/v1/compliance/eu/auditor-pack/replay|export`.
+
+**Wave 426 (shipped):** **Counsel i18n completeness** — `POST …/counsel-pack/i18n/completeness`.
+
+**Wave 427 (shipped):** **MSSP PDF white-label** — `POST /api/v1/compliance/mssp/white-label/pdf/preview`.
+
+**Wave 428 (shipped):** **Authority eDelivery simulation** — `POST …/authority/edelivery/simulate`.
+
+**Wave 429 (shipped):** **CRA manufacturer portal board** — `POST /api/v1/compliance/cra/portal/board`.
+
+**Wave 430 (shipped):** **EU multi-entity rollup** — `POST /api/v1/compliance/eu/entities/rollup`.
+
+**Wave 431 (shipped):** **EU productization evidence board** — `POST /api/v1/compliance/eu/productization/board`.
+
+**Wave 432 (shipped):** **Evidence-gate `failOn:DOC|PORTAL|AUTHORITY|TLPT`** — gate wave **432** (superseded by 446).
+
+**Wave 433 (shipped):** **HonestGaps + UI deepen17 + docs + demo** — `wave420-433-eu-productization-phase6-demo.sh`.
+
+**Wave 434 (shipped):** **Findings scale suite** — `POST /api/v1/scale/findings/suite/plan|run` + summary.
+
+**Wave 435 (shipped):** **Finding keyset + batch seed** — `POST /api/v1/findings/keyset` + `…/batch/seed`.
+
+**Wave 436 (shipped):** **Tenant backup automation** — `POST /api/v1/tenants/backup/plan|run` + runs.
+
+**Wave 437 (shipped):** **Tenant restore automation** — `POST /api/v1/tenants/restore/plan|run` (dryRun default).
+
+**Wave 438 (shipped):** **Multi-region health** — `POST /api/v1/ops/multi-region/health/evaluate` + summary.
+
+**Wave 439 (shipped):** **Findings Excel export** — `POST /api/v1/findings/export.xlsx`.
+
+**Wave 440 (shipped):** **CodeCharta export** — `POST /api/v1/exports/codecharta`.
+
+**Wave 441 (shipped):** **Slack/Teams digest deepen** — `POST /api/v1/digests/channels/preview|run`.
+
+**Wave 442 (shipped):** **Finding notes** — `GET|POST /api/v1/findings/{id}/notes`.
+
+**Wave 443 (shipped):** **Faraday workspace import deepen** — `POST …/faraday/workspaces/import-deepen`.
+
+**Wave 444 (shipped):** **Finding list SLO** — `POST /api/v1/scale/findings/list-slo/evaluate`.
+
+**Wave 445 (shipped):** **Scale/polish evidence board** — `POST /api/v1/ops/scale-polish/board`.
+
+**Wave 446 (shipped):** **Evidence-gate `failOn:SCALE|BACKUP|HEALTH|EXPORT`** — gate wave **446** (superseded by 460).
+
+**Wave 447 (shipped):** **HonestGaps + UI deepen18 + docs + demo** — `wave434-447-scale-polish-phase7-demo.sh`.
+
+**Wave 448 (shipped):** **Reference kit self-check** — `POST /api/v1/ops/reference-kit/self-check`.
+
+**Wave 449 (shipped):** **Air-gap kit completeness** — `POST /api/v1/ops/airgap-kit/completeness`.
+
+**Wave 450 (shipped):** **Audit log export** — `POST /api/v1/ops/audit-log/export`.
+
+**Wave 451 (shipped):** **Prometheus metrics catalog** — `POST /api/v1/ops/prometheus/catalog`.
+
+**Wave 452 (shipped):** **Rate-limit / abuse board** — `POST /api/v1/ops/rate-limit/board`.
+
+**Wave 453 (shipped):** **Tenant isolation probe** — `POST /api/v1/ops/tenant-isolation/probe`.
+
+**Wave 454 (shipped):** **Capsule verify-batch deepen** — `POST /api/v1/ops/capsules/verify-batch/deepen`.
+
+**Wave 455 (shipped):** **Golden-path SLA board** — `POST /api/v1/ops/golden-path/sla/board`.
+
+**Wave 456 (shipped):** **Week-ops calendar deepen** — `POST /api/v1/ops/week-ops/calendar/deepen`.
+
+**Wave 457 (shipped):** **Policy pack drift** — `POST /api/v1/ops/policy-packs/drift`.
+
+**Wave 458 (shipped):** **Finding dedupe deepen** — `POST /api/v1/ops/findings/dedupe/deepen`.
+
+**Wave 459 (shipped):** **Operator evidence board** — `POST /api/v1/ops/operator/board`.
+
+**Wave 460 (shipped):** **Evidence-gate `failOn:OPS|AIRGAP|ISOLATION|METRICS`** — gate wave **460** (superseded by 474).
+
+**Wave 461 (shipped):** **HonestGaps + UI deepen19 + docs + demo** — `wave448-461-operator-platform-phase8-demo.sh`.
+
+**Wave 462 (shipped):** **Connector health board** — `POST /api/v1/ops/connectors/health`.
+
+**Wave 463 (shipped):** **Evidence retention policy** — `POST /api/v1/ops/evidence-retention/evaluate`.
+
+**Wave 464 (shipped):** **Capability matrix** — `POST /api/v1/ops/capabilities/matrix`.
+
+**Wave 465 (shipped):** **DR runbook** — `POST /api/v1/ops/dr/runbook`.
+
+**Wave 466 (shipped):** **Secrets rotation checklist** — `POST /api/v1/ops/secrets/rotation/checklist`.
+
+**Wave 467 (shipped):** **RBAC matrix export** — `POST /api/v1/ops/rbac/matrix/export`.
+
+**Wave 468 (shipped):** **Config drift** — `POST /api/v1/ops/config/drift`.
+
+**Wave 469 (shipped):** **Self-scan CVE board** — `POST /api/v1/ops/self-scan/cve/board`.
+
+**Wave 470 (shipped):** **Shipped OSS license board** — `POST /api/v1/ops/shipped-oss/licenses`.
+
+**Wave 471 (shipped):** **Support bundle** — `POST /api/v1/ops/support-bundle/generate`.
+
+**Wave 472 (shipped):** **Upgrade readiness** — `POST /api/v1/ops/upgrade/readiness`.
+
+**Wave 473 (shipped):** **Integration health evidence board** — `POST /api/v1/ops/integration-health/board`.
+
+**Wave 474 (shipped):** **Evidence-gate `failOn:CONNECTOR|RETENTION|RBAC|UPGRADE`** — gate wave **474** (superseded by 488).
+
+**Wave 475 (shipped):** **HonestGaps + UI deepen20 + docs + demo** — `wave462-475-integration-health-phase9-demo.sh`.
+
+**Wave 476 (shipped):** **Data residency policy** — `POST /api/v1/compliance/eu/residency/evaluate`.
+
+**Wave 477 (shipped):** **Transfer-impact checklist** — `POST /api/v1/compliance/eu/transfer-impact/evaluate`.
+
+**Wave 478 (shipped):** **Tenant soft-boundary attest** — `POST /api/v1/ops/tenant-boundary/attest`.
+
+**Wave 479 (shipped):** **Tenant backup custody** — `POST /api/v1/ops/tenant-backup/custody`.
+
+**Wave 480 (shipped):** **Webhook delivery SLO** — `POST /api/v1/ops/webhooks/delivery-slo/evaluate`.
+
+**Wave 481 (shipped):** **Import parser coverage** — `POST /api/v1/ops/imports/parser-coverage`.
+
+**Wave 482 (shipped):** **ASPM correlation board** — `POST /api/v1/ops/aspm/correlation/board`.
+
+**Wave 483 (shipped):** **CRA portal artifact freshness** — `POST /api/v1/compliance/cra/portal/artifact-freshness`.
+
+**Wave 484 (shipped):** **Entity residency rollup** — `POST /api/v1/compliance/eu/entities/residency-rollup`.
+
+**Wave 485 (shipped):** **Evaluator RFP pack** — `POST /api/v1/compliance/eu/evaluator/rfp-pack`.
+
+**Wave 486 (shipped):** **Sovereign scorecard bridge** — `POST /api/v1/compliance/eu/sovereign/scorecard-bridge`.
+
+**Wave 487 (shipped):** **Sovereign trust evidence board** — `POST /api/v1/ops/sovereign-trust/board`.
+
+**Wave 488 (shipped):** **Evidence-gate `failOn:RESIDENCY|BOUNDARY|WEBHOOK|ASPM`** — gate wave **488** (superseded by 502).
+
+**Wave 489 (shipped):** **HonestGaps + UI deepen21 + docs + demo** — `wave476-489-eu-sovereign-trust-phase10-demo.sh`.
+
+**Wave 490 (shipped):** **Continuous assurance pulse** — `POST /api/v1/compliance/eu/continuous/assurance-pulse`.
+
+**Wave 491 (shipped):** **SLA assurance board** — `POST /api/v1/compliance/eu/sla/assurance-board`.
+
+**Wave 492 (shipped):** **Counsel handoff pack** — `POST /api/v1/compliance/eu/counsel/handoff-pack`.
+
+**Wave 493 (shipped):** **QES handoff deepen** — `POST /api/v1/compliance/eu/qes/handoff-deepen`.
+
+**Wave 494 (shipped):** **Authority handoff pack** — `POST /api/v1/compliance/nis2/authority/handoff-pack`.
+
+**Wave 495 (shipped):** **Auditor handoff enrich** — `POST /api/v1/compliance/eu/auditor/handoff-enrich`.
+
+**Wave 496 (shipped):** **Readiness trend assurance** — `POST /api/v1/compliance/eu/trends/assurance`.
+
+**Wave 497 (shipped):** **Manufacturer continuous portal** — `POST /api/v1/compliance/cra/portal/continuous-cue`.
+
+**Wave 498 (shipped):** **Article↔counsel bridge** — `POST /api/v1/compliance/eu/articles/counsel-bridge`.
+
+**Wave 499 (shipped):** **Golden-path assurance** — `POST /api/v1/compliance/eu/golden-path/assurance`.
+
+**Wave 500 (shipped):** **Capsule handoff verify** — `POST /api/v1/ops/capsules/handoff-verify`.
+
+**Wave 501 (shipped):** **Continuous assurance evidence board** — `POST /api/v1/ops/continuous-assurance/board`.
+
+**Wave 502 (shipped):** **Evidence-gate `failOn:ASSURANCE|COUNSEL|HANDOFF|TREND`** — gate wave **502** (superseded by 516).
+
+**Wave 503 (shipped):** **HonestGaps + UI deepen22 + docs + demo** — `wave490-503-eu-continuous-assurance-phase11-demo.sh`.
+
+**Wave 504 (shipped):** **Art.13 checklist** — `POST /api/v1/compliance/cra/art13/checklist` (E0001).
+
+**Wave 505 (shipped):** **Art.11 obligation calendar** — `POST /api/v1/compliance/cra/art11/obligation-calendar` (E0002).
+
+**Wave 506 (shipped):** **Support-period countdown** — `POST /api/v1/compliance/cra/support-period/countdown` (E0003).
+
+**Wave 507 (shipped):** **Product class taxonomy** — `POST /api/v1/compliance/cra/product-class/taxonomy` (E0004).
+
+**Wave 508 (shipped):** **DoC locale shell** — `POST /api/v1/compliance/cra/doc/locale-shell` (E0005).
+
+**Wave 509 (shipped):** **DoC revision diff** — `POST /api/v1/compliance/cra/doc/revision-diff` (E0006).
+
+**Wave 510 (shipped):** **CVD intake SLA** — `POST /api/v1/compliance/cra/cvd/intake-sla` (E0007).
+
+**Wave 511 (shipped):** **CVD embargo timer** — `POST /api/v1/compliance/cra/cvd/embargo-timer` (E0008).
+
+**Wave 512 (shipped):** **Art.14 update publish** — `POST /api/v1/compliance/cra/art14/update-publish` (E0009).
+
+**Wave 513 (shipped):** **Art.21 policy templates** — `POST /api/v1/compliance/cra/art21/policy-templates` (E0010).
+
+**Wave 514 (shipped):** **Manufacturer RACI** — `POST /api/v1/compliance/cra/manufacturer/raci` (E0011).
+
+**Wave 515 (shipped):** **CRA manufacturer evidence board** — `POST /api/v1/ops/cra-manufacturer/board`.
+
+**Wave 516 (shipped):** **Evidence-gate `failOn:ART13|CVD|DOCSHELL|SUPPORT`** — gate wave **516** (superseded by 530).
+
+**Wave 517 (shipped):** **HonestGaps + UI deepen23 + docs + demo** — `wave504-517-cra-manufacturer-phase12-demo.sh`.
+
+**Wave 518 (shipped):** **Enhancement catalog sync** — `POST /api/v1/enhancements/catalog/sync` (loads all **1000** items).
+
+**Wave 519 (shipped):** **Evaluate one** — `POST /api/v1/enhancements/evaluate`.
+
+**Wave 520 (shipped):** **Evaluate range** — `POST /api/v1/enhancements/evaluate-range`.
+
+**Wave 521 (shipped):** **Domain rollup** — `POST /api/v1/enhancements/domains/rollup`.
+
+**Wave 522 (shipped):** **Priority board** — `POST /api/v1/enhancements/priority/board`.
+
+**Wave 523 (shipped):** **Progress** — `POST /api/v1/enhancements/progress`.
+
+**Wave 524 (shipped):** **Batch activate** — `POST /api/v1/enhancements/batch/activate`.
+
+**Wave 525 (shipped):** **Gaps export** — `POST /api/v1/enhancements/gaps/export`.
+
+**Wave 526 (shipped):** **Demo meta** — `POST /api/v1/enhancements/demo/meta`.
+
+**Wave 527 (shipped):** **CI dimension** — `POST /api/v1/enhancements/ci/dimension`.
+
+**Wave 528 (shipped):** **UI deepen24** — catalog/board/ENH gate actions.
+
+**Wave 529 (shipped):** **Enhancement backlog board** — `POST /api/v1/ops/enhancements/board`.
+
+**Wave 530 (shipped):** **Evidence-gate `failOn:ENH`** — gate wave **530** (catalog covers E0001–E1000).
+
+**Wave 531 (shipped):** **HonestGaps + docs + demo** — `wave518-531-enhancement-backlog-catalog-phase13-demo.sh`.
+
+
+**Wave 532 (shipped):** **Dedicated deepen batch Phase 14** — E0016–E0026 (11 items) via `EnhancementBatchPhase14Registrar` (cra-residual-risk-statement-authoring-workflow…).
+
+
+**Wave 533 (shipped):** **Dedicated deepen batch Phase 15** — E0027–E0037 (11 items) via `EnhancementBatchPhase15Registrar` (cra-market-surveillance-response-pack-template…).
+
+
+**Wave 534 (shipped):** **Dedicated deepen batch Phase 16** — E0038–E0048 (11 items) via `EnhancementBatchPhase16Registrar` (doc-qr-code-to-public-portal-meta-offline-capabl…).
+
+
+**Wave 535 (shipped):** **Dedicated deepen batch Phase 17** — E0049–E0059 (11 items) via `EnhancementBatchPhase17Registrar` (export-cra-readiness-to-counsel-markdown-pack…).
+
+
+**Wave 536 (shipped):** **Dedicated deepen batch Phase 18** — E0060–E0070 (11 items) via `EnhancementBatchPhase18Registrar` (nis2-incident-tabletop-scenario-library…).
+
+
+**Wave 537 (shipped):** **Dedicated deepen batch Phase 19** — E0071–E0081 (11 items) via `EnhancementBatchPhase19Registrar` (nis2-training-completion-evidence-importer…).
+
+
+**Wave 538 (shipped):** **Dedicated deepen batch Phase 20** — E0082–E0092 (11 items) via `EnhancementBatchPhase20Registrar` (incident-lessons-learned-template-library…).
+
+
+**Wave 539 (shipped):** **Dedicated deepen batch Phase 21** — E0093–E0103 (11 items) via `EnhancementBatchPhase21Registrar` (nis2-control-testing-sampling-planner…).
+
+
+**Wave 540 (shipped):** **Dedicated deepen batch Phase 22** — E0104–E0114 (11 items) via `EnhancementBatchPhase22Registrar` (ict-third-party-register-concentration-board-har…).
+
+
+**Wave 541 (shipped):** **Dedicated deepen batch Phase 23** — E0115–E0125 (11 items) via `EnhancementBatchPhase23Registrar` (dora-business-impact-analysis-template-pack…).
+
+
+**Wave 542 (shipped):** **Dedicated deepen batch Phase 24** — E0126–E0136 (11 items) via `EnhancementBatchPhase24Registrar` (cloud-concentration-risk-calculator-cues…).
+
+
+**Wave 543 (shipped):** **Dedicated deepen batch Phase 25** — E0137–E0147 (11 items) via `EnhancementBatchPhase25Registrar` (dora-ict-asset-criticality-classifier…).
+
+
+**Wave 544 (shipped):** **Dedicated deepen batch Phase 26** — E0148–E0158 (11 items) via `EnhancementBatchPhase26Registrar` (supervisory-dialogue-q-a-binder…).
+
+
+**Wave 545 (shipped):** **Dedicated deepen batch Phase 27** — E0159–E0169 (11 items) via `EnhancementBatchPhase27Registrar` (tenant-soft-boundary-stress-suite-expand…).
+
+
+**Wave 546 (shipped):** **Dedicated deepen batch Phase 28** — E0170–E0180 (11 items) via `EnhancementBatchPhase28Registrar` (sovereign-pen-test-scope-template…).
+
+
+**Wave 547 (shipped):** **Dedicated deepen batch Phase 29** — E0181–E0191 (11 items) via `EnhancementBatchPhase29Registrar` (offline-capsule-courier-workflow-cues…).
+
+
+**Wave 548 (shipped):** **Dedicated deepen batch Phase 30** — E0192–E0202 (11 items) via `EnhancementBatchPhase30Registrar` (sovereign-mode-ui-banner-capability-matrix…).
+
+
+**Wave 549 (shipped):** **Dedicated deepen batch Phase 31** — E0203–E0213 (11 items) via `EnhancementBatchPhase31Registrar` (cross-scanner-fingerprint-v2-with-analyst-overri…).
+
+
+**Wave 550 (shipped):** **Dedicated deepen batch Phase 32** — E0214–E0224 (11 items) via `EnhancementBatchPhase32Registrar` (source-file-deep-link-generators-per-tool…).
+
+
+**Wave 551 (shipped):** **Dedicated deepen batch Phase 33** — E0225–E0235 (11 items) via `EnhancementBatchPhase33Registrar` (reachability-badge-join-jvm-node-lite…).
+
+
+**Wave 552 (shipped):** **Dedicated deepen batch Phase 34** — E0236–E0246 (11 items) via `EnhancementBatchPhase34Registrar` (import-mapping-templates-marketplace-local…).
+
+
+**Wave 553 (shipped):** **Dedicated deepen batch Phase 35** — E0247–E0257 (11 items) via `EnhancementBatchPhase35Registrar` (scanner-coverage-heatmap-by-product…).
+
+
+**Wave 554 (shipped):** **Dedicated deepen batch Phase 36** — E0258–E0268 (11 items) via `EnhancementBatchPhase36Registrar` (affected-projects-by-cve-query-deepen…).
+
+
+**Wave 555 (shipped):** **Dedicated deepen batch Phase 37** — E0269–E0279 (11 items) via `EnhancementBatchPhase37Registrar` (vex-not-affected-auto-suppress-audit…).
+
+
+**Wave 556 (shipped):** **Dedicated deepen batch Phase 38** — E0280–E0290 (11 items) via `EnhancementBatchPhase38Registrar` (sca-reachability-call-graph-lite-expand…).
+
+
+**Wave 557 (shipped):** **Dedicated deepen batch Phase 39** — E0291–E0301 (11 items) via `EnhancementBatchPhase39Registrar` (sbom-for-firmware-ota-cues…).
+
+
+**Wave 558 (shipped):** **Dedicated deepen batch Phase 40** — E0302–E0312 (11 items) via `EnhancementBatchPhase40Registrar` (blast-radius-who-ships-x-query-api…).
+
+
+**Wave 559 (shipped):** **Dedicated deepen batch Phase 41** — E0313–E0323 (11 items) via `EnhancementBatchPhase41Registrar` (build-system-inventory-github-gitlab-jenkins…).
+
+
+**Wave 560 (shipped):** **Dedicated deepen batch Phase 42** — E0324–E0334 (11 items) via `EnhancementBatchPhase42Registrar` (supply-chain-tabletop-scenarios…).
+
+
+**Wave 561 (shipped):** **Dedicated deepen batch Phase 43** — E0335–E0345 (11 items) via `EnhancementBatchPhase43Registrar` (upstream-advisory-watch-rss-offline…).
+
+
+**Wave 562 (shipped):** **Dedicated deepen batch Phase 44** — E0346–E0356 (11 items) via `EnhancementBatchPhase44Registrar` (openssf-best-practices-badge-ingest…).
+
+
+**Wave 563 (shipped):** **Dedicated deepen batch Phase 45** — E0357–E0367 (11 items) via `EnhancementBatchPhase45Registrar` (public-exposure-continuous-watcher-cues…).
+
+
+**Wave 564 (shipped):** **Dedicated deepen batch Phase 46** — E0368–E0378 (11 items) via `EnhancementBatchPhase46Registrar` (cspm-evidence-board-eu-gate-harden…).
+
+
+**Wave 565 (shipped):** **Dedicated deepen batch Phase 47** — E0379–E0389 (11 items) via `EnhancementBatchPhase47Registrar` (cloudtrail-activity-log-ingest-lite…).
+
+
+**Wave 566 (shipped):** **Dedicated deepen batch Phase 48** — E0390–E0400 (11 items) via `EnhancementBatchPhase48Registrar` (k8s-etcd-encryption-posture-cues…).
+
+
+**Wave 567 (shipped):** **Dedicated deepen batch Phase 49** — E0401–E0411 (11 items) via `EnhancementBatchPhase49Registrar` (wazuh-evaluate-art-21-bridge-deepen…).
+
+
+**Wave 568 (shipped):** **Dedicated deepen batch Phase 50** — E0412–E0422 (11 items) via `EnhancementBatchPhase50Registrar` (cdr-playbook-templates-library-expand…).
+
+
+**Wave 569 (shipped):** **Dedicated deepen batch Phase 51** — E0423–E0433 (11 items) via `EnhancementBatchPhase51Registrar` (runtime-policy-pack-versioning…).
+
+
+**Wave 570 (shipped):** **Dedicated deepen batch Phase 52** — E0434–E0444 (11 items) via `EnhancementBatchPhase52Registrar` (syscall-allowlist-suggest-local…).
+
+
+**Wave 571 (shipped):** **Dedicated deepen batch Phase 53** — E0445–E0455 (11 items) via `EnhancementBatchPhase53Registrar` (runtime-webhook-outbox-for-alerts…).
+
+
+**Wave 572 (shipped):** **Dedicated deepen batch Phase 54** — E0456–E0466 (11 items) via `EnhancementBatchPhase54Registrar` (scan-caching-incremental-sca…).
+
+
+**Wave 573 (shipped):** **Dedicated deepen batch Phase 55** — E0467–E0477 (11 items) via `EnhancementBatchPhase55Registrar` (devcontainer-scan-recipe…).
+
+
+**Wave 574 (shipped):** **Dedicated deepen batch Phase 56** — E0478–E0488 (11 items) via `EnhancementBatchPhase56Registrar` (parallel-scan-orchestration-cues…).
+
+
+**Wave 575 (shipped):** **Dedicated deepen batch Phase 57** — E0489–E0499 (11 items) via `EnhancementBatchPhase57Registrar` (developer-nps-feedback-widget-local…).
+
+
+**Wave 576 (shipped):** **Dedicated deepen batch Phase 58** — E0500–E0510 (11 items) via `EnhancementBatchPhase58Registrar` (ci-golden-path-sla-for-prs…).
+
+
+**Wave 577 (shipped):** **Dedicated deepen batch Phase 59** — E0511–E0521 (11 items) via `EnhancementBatchPhase59Registrar` (severity-override-policy-dsl…).
+
+
+**Wave 578 (shipped):** **Dedicated deepen batch Phase 60** — E0522–E0532 (11 items) via `EnhancementBatchPhase60Registrar` (policy-decision-explain-ui…).
+
+
+**Wave 579 (shipped):** **Dedicated deepen batch Phase 61** — E0533–E0543 (11 items) via `EnhancementBatchPhase61Registrar` (custom-risk-score-weights-ui…).
+
+
+**Wave 580 (shipped):** **Dedicated deepen batch Phase 62** — E0544–E0554 (11 items) via `EnhancementBatchPhase62Registrar` (policy-training-quiz-for-developers…).
+
+
+**Wave 581 (shipped):** **Dedicated deepen batch Phase 63** — E0555–E0565 (11 items) via `EnhancementBatchPhase63Registrar` (portal-multi-product-catalog-ux…).
+
+
+**Wave 582 (shipped):** **Dedicated deepen batch Phase 64** — E0566–E0576 (11 items) via `EnhancementBatchPhase64Registrar` (portal-mirror-for-air-gap-customers…).
+
+
+**Wave 583 (shipped):** **Dedicated deepen batch Phase 65** — E0577–E0587 (11 items) via `EnhancementBatchPhase65Registrar` (portal-broken-link-checker…).
+
+
+**Wave 584 (shipped):** **Dedicated deepen batch Phase 66** — E0588–E0598 (11 items) via `EnhancementBatchPhase66Registrar` (portal-staging-vs-prod-sync…).
+
+
+**Wave 585 (shipped):** **Dedicated deepen batch Phase 67** — E0599–E0609 (11 items) via `EnhancementBatchPhase67Registrar` (portal-link-to-private-evidence-auth…).
+
+
+**Wave 586 (shipped):** **Dedicated deepen batch Phase 68** — E0610–E0620 (11 items) via `EnhancementBatchPhase68Registrar` (outside-counsel-share-link-timeboxed…).
+
+
+**Wave 587 (shipped):** **Dedicated deepen batch Phase 69** — E0621–E0631 (11 items) via `EnhancementBatchPhase69Registrar` (counsel-approval-gates-before-portal-publish…).
+
+
+**Wave 588 (shipped):** **Dedicated deepen batch Phase 70** — E0632–E0642 (11 items) via `EnhancementBatchPhase70Registrar` (dual-control-for-counsel-pack-release…).
+
+
+**Wave 589 (shipped):** **Dedicated deepen batch Phase 71** — E0643–E0653 (11 items) via `EnhancementBatchPhase71Registrar` (counsel-pack-version-diff…).
+
+
+**Wave 590 (shipped):** **Dedicated deepen batch Phase 72** — E0654–E0664 (11 items) via `EnhancementBatchPhase72Registrar` (per-tenant-branding-tokens…).
+
+
+**Wave 591 (shipped):** **Dedicated deepen batch Phase 73** — E0665–E0675 (11 items) via `EnhancementBatchPhase73Registrar` (multi-tenant-leadership-rollup…).
+
+
+**Wave 592 (shipped):** **Dedicated deepen batch Phase 74** — E0676–E0686 (11 items) via `EnhancementBatchPhase74Registrar` (soft-tenant-boundary-attest-expand…).
+
+
+**Wave 593 (shipped):** **Dedicated deepen batch Phase 75** — E0687–E0697 (11 items) via `EnhancementBatchPhase75Registrar` (tenant-demo-data-seeder…).
+
+
+**Wave 594 (shipped):** **Dedicated deepen batch Phase 76** — E0698–E0708 (11 items) via `EnhancementBatchPhase76Registrar` (tenant-rbac-matrix-export-batch…).
+
+
+**Wave 595 (shipped):** **Dedicated deepen batch Phase 77** — E0709–E0719 (11 items) via `EnhancementBatchPhase77Registrar` (upgrade-readiness-flyway-checks-expand…).
+
+
+**Wave 596 (shipped):** **Dedicated deepen batch Phase 78** — E0720–E0730 (11 items) via `EnhancementBatchPhase78Registrar` (ops-runbook-markdown-generator…).
+
+
+**Wave 597 (shipped):** **Dedicated deepen batch Phase 79** — E0731–E0741 (11 items) via `EnhancementBatchPhase79Registrar` (smtp-deliverability-probe…).
+
+
+**Wave 598 (shipped):** **Dedicated deepen batch Phase 80** — E0742–E0752 (11 items) via `EnhancementBatchPhase80Registrar` (break-glass-admin-session-recording-cue…).
+
+
+**Wave 599 (shipped):** **Dedicated deepen batch Phase 81** — E0753–E0763 (11 items) via `EnhancementBatchPhase81Registrar` (slack-block-kit-digest-templates…).
+
+
+**Wave 600 (shipped):** **Dedicated deepen batch Phase 82** — E0764–E0774 (11 items) via `EnhancementBatchPhase82Registrar` (integration-health-board-expand-connectors…).
+
+
+**Wave 601 (shipped):** **Dedicated deepen batch Phase 83** — E0775–E0785 (11 items) via `EnhancementBatchPhase83Registrar` (dependency-track-push-adapter-deepen…).
+
+
+**Wave 602 (shipped):** **Dedicated deepen batch Phase 84** — E0786–E0796 (11 items) via `EnhancementBatchPhase84Registrar` (issue-auto-close-on-resolve-deepen…).
+
+
+**Wave 603 (shipped):** **Dedicated deepen batch Phase 85** — E0797–E0807 (11 items) via `EnhancementBatchPhase85Registrar` (partner-api-keys-scoped…).
+
+
+**Wave 604 (shipped):** **Dedicated deepen batch Phase 86** — E0808–E0818 (11 items) via `EnhancementBatchPhase86Registrar` (export-scheduling-cron-board…).
+
+
+**Wave 605 (shipped):** **Dedicated deepen batch Phase 87** — E0819–E0829 (11 items) via `EnhancementBatchPhase87Registrar` (export-custody-receipt-generator…).
+
+
+**Wave 606 (shipped):** **Dedicated deepen batch Phase 88** — E0830–E0840 (11 items) via `EnhancementBatchPhase88Registrar` (gdpr-erase-export-exceptions-log…).
+
+
+**Wave 607 (shipped):** **Dedicated deepen batch Phase 89** — E0841–E0851 (11 items) via `EnhancementBatchPhase89Registrar` (export-metrics-for-ops…).
+
+
+**Wave 608 (shipped):** **Dedicated deepen batch Phase 90** — E0852–E0862 (11 items) via `EnhancementBatchPhase90Registrar` (keyboard-first-triage-mode…).
+
+
+**Wave 609 (shipped):** **Dedicated deepen batch Phase 91** — E0863–E0873 (11 items) via `EnhancementBatchPhase91Registrar` (inline-severity-edit-with-audit…).
+
+
+**Wave 610 (shipped):** **Dedicated deepen batch Phase 92** — E0874–E0884 (11 items) via `EnhancementBatchPhase92Registrar` (job-progress-center…).
+
+
+**Wave 611 (shipped):** **Dedicated deepen batch Phase 93** — E0885–E0895 (11 items) via `EnhancementBatchPhase93Registrar` (print-styles-for-dossiers…).
+
+
+**Wave 612 (shipped):** **Dedicated deepen batch Phase 94** — E0896–E0906 (11 items) via `EnhancementBatchPhase94Registrar` (ui-checklist-for-wcag-aa…).
+
+
+**Wave 613 (shipped):** **Dedicated deepen batch Phase 95** — E0907–E0917 (11 items) via `EnhancementBatchPhase95Registrar` (async-export-workers-deepen…).
+
+
+**Wave 614 (shipped):** **Dedicated deepen batch Phase 96** — E0918–E0928 (11 items) via `EnhancementBatchPhase96Registrar` (load-test-k6-recipes-expand…).
+
+
+**Wave 615 (shipped):** **Dedicated deepen batch Phase 97** — E0929–E0939 (11 items) via `EnhancementBatchPhase97Registrar` (batch-gate-evaluate-api…).
+
+
+**Wave 616 (shipped):** **Dedicated deepen batch Phase 98** — E0940–E0950 (11 items) via `EnhancementBatchPhase98Registrar` (orphan-scan-cleanup-jobs…).
+
+
+**Wave 617 (shipped):** **Dedicated deepen batch Phase 99** — E0951–E0961 (11 items) via `EnhancementBatchPhase99Registrar` (evaluator-rfp-pack-expand-to-200-qs…).
+
+
+**Wave 618 (shipped):** **Dedicated deepen batch Phase 100** — E0962–E0972 (11 items) via `EnhancementBatchPhase100Registrar` (roi-calculator-cues-time-saved…).
+
+
+**Wave 619 (shipped):** **Dedicated deepen batch Phase 101** — E0973–E0983 (11 items) via `EnhancementBatchPhase101Registrar` (public-sector-tender-annex-templates…).
+
+
+**Wave 620 (shipped):** **Dedicated deepen batch Phase 102** — E0984–E0994 (11 items) via `EnhancementBatchPhase102Registrar` (export-control-dual-use-faq…).
+
+
+**Wave 621 (shipped):** **Dedicated deepen batch Phase 103** — E0995–E1000 (6 items) via `EnhancementBatchPhase103Registrar` (bug-bounty-scope-template…).
+
+
+**Wave 622 (shipped):** **Enhancement catalog Phase 14 expand** — catalog grows to E0001–E2000 (`enhancements-1000.json` count=2000); `POST /api/v1/enhancements/catalog/sync` passes at 2000.
+
+**Wave 623 (shipped):** **Wave-2 evaluate** — `POST /api/v1/enhancements/evaluate` covers E1001–E2000 ids.
+
+**Wave 624 (shipped):** **Wave-2 evaluate-range** — range clamps to 2000; domain expected 100/domain.
+
+**Wave 625 (shipped):** **Domain rollup 20×100** — `POST /api/v1/enhancements/domains/rollup`.
+
+**Wave 626 (shipped):** **Priority board wave-2** — P0/P1/P2 counts include E1001–E2000.
+
+**Wave 627 (shipped):** **Progress totals 2000** — `POST /api/v1/enhancements/progress`.
+
+**Wave 628 (shipped):** **Batch activate wave-2** — activate ranges within 1–2000.
+
+**Wave 629 (shipped):** **Gaps export wave-2** — HonestGaps stubs for E1001+.
+
+**Wave 630 (shipped):** **Demo meta Phase 14** — `wave622-635-enhancement-backlog-catalog-phase14-demo.sh`.
+
+**Wave 631 (shipped):** **CI dimension 2000** — catalog+domain rollup CI cue.
+
+**Wave 632 (shipped):** **UI deepen24 ENH 2000** — EuCompliancePage + client defaults to 2000.
+
+**Wave 633 (shipped):** **Enhancement board 2000** — `POST /api/v1/ops/enhancements/board` default to=2000.
+
+**Wave 634 (shipped):** **Evidence-gate `failOn:ENH` covers 2000** — API response wave remains **530**; catalog covers E0001–E2000.
+
+**Wave 635 (shipped):** **HonestGaps + docs Phase 14** — `ENHANCEMENT_BACKLOG_WAVE2_LITE` + `docs/ENHANCEMENTS_2000.md` + REFERENCE_DEPLOY.
+
+
+
+**Wave 636 (shipped):** **Dedicated deepen batch Phase 105** — E1001–E1011 (11 items) via `EnhancementBatchPhase105Registrar` (sku-level-cra-residual-risk-narrative-diff-cues…).
+
+
+**Wave 637 (shipped):** **Dedicated deepen batch Phase 106** — E1012–E1022 (11 items) via `EnhancementBatchPhase106Registrar` (market-surveillance-q-a-binder-index…).
+
+
+**Wave 638 (shipped):** **Dedicated deepen batch Phase 107** — E1023–E1033 (11 items) via `EnhancementBatchPhase107Registrar` (eu-declaration-annex-field-completeness-ci…).
+
+
+**Wave 639 (shipped):** **Dedicated deepen batch Phase 108** — E1034–E1044 (11 items) via `EnhancementBatchPhase108Registrar` (secure-by-design-checklist-drift-vs-last-release…).
+
+
+**Wave 640 (shipped):** **Dedicated deepen batch Phase 109** — E1045–E1055 (11 items) via `EnhancementBatchPhase109Registrar` (essential-requirements-gap-owner-assignment…).
+
+
+**Wave 641 (shipped):** **Dedicated deepen batch Phase 110** — E1056–E1066 (11 items) via `EnhancementBatchPhase110Registrar` (supply-chain-nis2-clause-library-for-ict-vendors…).
+
+
+**Wave 642 (shipped):** **Dedicated deepen batch Phase 111** — E1067–E1077 (11 items) via `EnhancementBatchPhase111Registrar` (essential-vs-important-entity-classifier-cues…).
+
+
+**Wave 643 (shipped):** **Dedicated deepen batch Phase 112** — E1078–E1088 (11 items) via `EnhancementBatchPhase112Registrar` (nis2-raci-for-authority-liaison-roles…).
+
+
+**Wave 644 (shipped):** **Dedicated deepen batch Phase 113** — E1089–E1099 (11 items) via `EnhancementBatchPhase113Registrar` (entity-scope-change-approval-workflow…).
+
+
+**Wave 645 (shipped):** **Dedicated deepen batch Phase 114** — E1100–E1110 (11 items) via `EnhancementBatchPhase114Registrar` (nis2-ga-readiness-freeze-board…).
+
+
+**Wave 646 (shipped):** **Dedicated deepen batch Phase 115** — E1111–E1121 (11 items) via `EnhancementBatchPhase115Registrar` (microenterprise-dora-lite-profile-cues…).
+
+
+**Wave 647 (shipped):** **Dedicated deepen batch Phase 116** — E1122–E1132 (11 items) via `EnhancementBatchPhase116Registrar` (ict-change-freeze-window-planner…).
+
+
+**Wave 648 (shipped):** **Dedicated deepen batch Phase 117** — E1133–E1143 (11 items) via `EnhancementBatchPhase117Registrar` (ict-provider-criticality-tier-board…).
+
+
+**Wave 649 (shipped):** **Dedicated deepen batch Phase 118** — E1144–E1154 (11 items) via `EnhancementBatchPhase118Registrar` (register-approval-dual-control-queue…).
+
+
+**Wave 650 (shipped):** **Dedicated deepen batch Phase 119** — E1155–E1165 (11 items) via `EnhancementBatchPhase119Registrar` (cross-border-transfer-deny-list-board…).
+
+
+**Wave 651 (shipped):** **Dedicated deepen batch Phase 120** — E1166–E1176 (11 items) via `EnhancementBatchPhase120Registrar` (offline-crl-freshness-board-lite…).
+
+
+**Wave 652 (shipped):** **Dedicated deepen batch Phase 121** — E1177–E1187 (11 items) via `EnhancementBatchPhase121Registrar` (offline-sbom-import-quarantine-cues…).
+
+
+**Wave 653 (shipped):** **Dedicated deepen batch Phase 122** — E1188–E1198 (11 items) via `EnhancementBatchPhase122Registrar` (sovereign-multi-site-rollup-board…).
+
+
+**Wave 654 (shipped):** **Dedicated deepen batch Phase 123** — E1199–E1209 (11 items) via `EnhancementBatchPhase123Registrar` (air-gap-tabletop-scenario-library…).
+
+
+**Wave 655 (shipped):** **Dedicated deepen batch Phase 124** — E1210–E1220 (11 items) via `EnhancementBatchPhase124Registrar` (finding-suppression-expiry-calendar…).
+
+
+**Wave 656 (shipped):** **Dedicated deepen batch Phase 125** — E1221–E1231 (11 items) via `EnhancementBatchPhase125Registrar` (multi-tenant-finding-template-share…).
+
+
+**Wave 657 (shipped):** **Dedicated deepen batch Phase 126** — E1232–E1242 (11 items) via `EnhancementBatchPhase126Registrar` (risk-register-crosswalk-stubs…).
+
+
+**Wave 658 (shipped):** **Dedicated deepen batch Phase 127** — E1243–E1253 (11 items) via `EnhancementBatchPhase127Registrar` (aspm-exception-dual-control-deepen…).
+
+
+**Wave 659 (shipped):** **Dedicated deepen batch Phase 128** — E1254–E1264 (11 items) via `EnhancementBatchPhase128Registrar` (sbom-publish-cadence-drift-ci…).
+
+
+**Wave 660 (shipped):** **Dedicated deepen batch Phase 129** — E1265–E1275 (11 items) via `EnhancementBatchPhase129Registrar` (sbom-supplier-attestation-intake…).
+
+
+**Wave 661 (shipped):** **Dedicated deepen batch Phase 130** — E1276–E1286 (11 items) via `EnhancementBatchPhase130Registrar` (vex-embargo-timer-cues-lite…).
+
+
+**Wave 662 (shipped):** **Dedicated deepen batch Phase 131** — E1287–E1297 (11 items) via `EnhancementBatchPhase131Registrar` (component-owner-assignment-wizard…).
+
+
+**Wave 663 (shipped):** **Dedicated deepen batch Phase 132** — E1298–E1308 (11 items) via `EnhancementBatchPhase132Registrar` (component-reachability-ci-gate…).
+
+
+**Wave 664 (shipped):** **Dedicated deepen batch Phase 133** — E1309–E1319 (11 items) via `EnhancementBatchPhase133Registrar` (graph-export-size-budget-warnings…).
+
+
+**Wave 665 (shipped):** **Dedicated deepen batch Phase 134** — E1320–E1330 (11 items) via `EnhancementBatchPhase134Registrar` (supply-ga-readiness-freeze…).
+
+
+**Wave 666 (shipped):** **Dedicated deepen batch Phase 135** — E1331–E1341 (11 items) via `EnhancementBatchPhase135Registrar` (provenance-auditor-replay-pack…).
+
+
+**Wave 667 (shipped):** **Dedicated deepen batch Phase 136** — E1342–E1352 (11 items) via `EnhancementBatchPhase136Registrar` (supplier-kpi-sparkline-export…).
+
+
+**Wave 668 (shipped):** **Dedicated deepen batch Phase 137** — E1353–E1363 (11 items) via `EnhancementBatchPhase137Registrar` (cloud-tag-taxonomy-migrate-wizard…).
+
+
+**Wave 669 (shipped):** **Dedicated deepen batch Phase 138** — E1364–E1374 (11 items) via `EnhancementBatchPhase138Registrar` (posture-portal-badge-stale-detector…).
+
+
+**Wave 670 (shipped):** **Dedicated deepen batch Phase 139** — E1375–E1385 (11 items) via `EnhancementBatchPhase139Registrar` (benchmark-evidence-checksum-ledger…).
+
+
+**Wave 671 (shipped):** **Dedicated deepen batch Phase 140** — E1386–E1396 (11 items) via `EnhancementBatchPhase140Registrar` (k8s-resource-quota-drift-ci…).
+
+
+**Wave 672 (shipped):** **Dedicated deepen batch Phase 141** — E1397–E1407 (11 items) via `EnhancementBatchPhase141Registrar` (cloud-checksum-ledger-board…).
+
+
+**Wave 673 (shipped):** **Dedicated deepen batch Phase 142** — E1408–E1418 (11 items) via `EnhancementBatchPhase142Registrar` (correlation-confidence-scoreboard…).
+
+
+**Wave 674 (shipped):** **Dedicated deepen batch Phase 143** — E1419–E1429 (11 items) via `EnhancementBatchPhase143Registrar` (runtime-multi-language-notices…).
+
+
+**Wave 675 (shipped):** **Dedicated deepen batch Phase 144** — E1430–E1440 (11 items) via `EnhancementBatchPhase144Registrar` (alert-tag-consistency-ci…).
+
+
+**Wave 676 (shipped):** **Dedicated deepen batch Phase 145** — E1441–E1451 (11 items) via `EnhancementBatchPhase145Registrar` (runtime-checksum-verify-dry-run…).
+
+
+**Wave 677 (shipped):** **Dedicated deepen batch Phase 146** — E1452–E1462 (11 items) via `EnhancementBatchPhase146Registrar` (ci-cache-warm-planner-deepen…).
+
+
+**Wave 678 (shipped):** **Dedicated deepen batch Phase 147** — E1463–E1473 (11 items) via `EnhancementBatchPhase147Registrar` (pr-dual-control-for-policy-waive…).
+
+
+**Wave 679 (shipped):** **Dedicated deepen batch Phase 148** — E1474–E1484 (11 items) via `EnhancementBatchPhase148Registrar` (ci-after-action-templates…).
+
+
+**Wave 680 (shipped):** **Dedicated deepen batch Phase 149** — E1485–E1495 (11 items) via `EnhancementBatchPhase149Registrar` (developer-kpi-mttf-lite…).
+
+
+**Wave 681 (shipped):** **Dedicated deepen batch Phase 150** — E1496–E1506 (11 items) via `EnhancementBatchPhase150Registrar` (ci-tabletop-scenario-library…).
+
+
+**Wave 682 (shipped):** **Dedicated deepen batch Phase 151** — E1507–E1517 (11 items) via `EnhancementBatchPhase151Registrar` (policy-tabletop-inject-library…).
+
+
+**Wave 683 (shipped):** **Dedicated deepen batch Phase 152** — E1518–E1528 (11 items) via `EnhancementBatchPhase152Registrar` (gate-ci-explainability-deepen…).
+
+
+**Wave 684 (shipped):** **Dedicated deepen batch Phase 153** — E1529–E1539 (11 items) via `EnhancementBatchPhase153Registrar` (policy-sparkline-for-waives…).
+
+
+**Wave 685 (shipped):** **Dedicated deepen batch Phase 154** — E1540–E1550 (11 items) via `EnhancementBatchPhase154Registrar` (gate-provenance-link-board…).
+
+
+**Wave 686 (shipped):** **Dedicated deepen batch Phase 155** — E1551–E1561 (11 items) via `EnhancementBatchPhase155Registrar` (public-badge-stale-detector-deepen…).
+
+
+**Wave 687 (shipped):** **Dedicated deepen batch Phase 156** — E1562–E1572 (11 items) via `EnhancementBatchPhase156Registrar` (portal-false-positive-feedback…).
+
+
+**Wave 688 (shipped):** **Dedicated deepen batch Phase 157** — E1573–E1583 (11 items) via `EnhancementBatchPhase157Registrar` (customer-sla-holiday-adjuster…).
+
+
+**Wave 689 (shipped):** **Dedicated deepen batch Phase 158** — E1584–E1594 (11 items) via `EnhancementBatchPhase158Registrar` (portal-operator-runbook-index…).
+
+
+**Wave 690 (shipped):** **Dedicated deepen batch Phase 159** — E1595–E1605 (11 items) via `EnhancementBatchPhase159Registrar` (badge-portal-health-board…).
+
+
+**Wave 691 (shipped):** **Dedicated deepen batch Phase 160** — E1606–E1616 (11 items) via `EnhancementBatchPhase160Registrar` (counsel-tabletop-inject-library…).
+
+
+**Wave 692 (shipped):** **Dedicated deepen batch Phase 161** — E1617–E1627 (11 items) via `EnhancementBatchPhase161Registrar` (counsel-checksum-ledger-deepen…).
+
+
+**Wave 693 (shipped):** **Dedicated deepen batch Phase 162** — E1628–E1638 (11 items) via `EnhancementBatchPhase162Registrar` (binder-mock-drill-scoring…).
+
+
+**Wave 694 (shipped):** **Dedicated deepen batch Phase 163** — E1639–E1649 (11 items) via `EnhancementBatchPhase163Registrar` (counsel-drift-vs-last-binder-ci…).
+
+
+**Wave 695 (shipped):** **Dedicated deepen batch Phase 164** — E1650–E1660 (11 items) via `EnhancementBatchPhase164Registrar` (authority-readiness-freeze-board…).
+
+
+**Wave 696 (shipped):** **Dedicated deepen batch Phase 165** — E1661–E1671 (11 items) via `EnhancementBatchPhase165Registrar` (tenant-ga-readiness-freeze…).
+
+
+**Wave 697 (shipped):** **Dedicated deepen batch Phase 166** — E1672–E1682 (11 items) via `EnhancementBatchPhase166Registrar` (mssp-buyer-diligence-pack…).
+
+
+**Wave 698 (shipped):** **Dedicated deepen batch Phase 167** — E1683–E1693 (11 items) via `EnhancementBatchPhase167Registrar` (tenant-enrichment-trust-board…).
+
+
+**Wave 699 (shipped):** **Dedicated deepen batch Phase 168** — E1694–E1704 (11 items) via `EnhancementBatchPhase168Registrar` (mssp-family-rollup-for-orgs…).
+
+
+**Wave 700 (shipped):** **Dedicated deepen batch Phase 169** — E1705–E1715 (11 items) via `EnhancementBatchPhase169Registrar` (ops-tabletop-inject-library…).
+
+
+**Wave 701 (shipped):** **Dedicated deepen batch Phase 170** — E1716–E1726 (11 items) via `EnhancementBatchPhase170Registrar` (upgrade-tag-taxonomy-migrate…).
+
+
+**Wave 702 (shipped):** **Dedicated deepen batch Phase 171** — E1727–E1737 (11 items) via `EnhancementBatchPhase171Registrar` (ops-vs-ci-correlation-board…).
+
+
+**Wave 703 (shipped):** **Dedicated deepen batch Phase 172** — E1738–E1748 (11 items) via `EnhancementBatchPhase172Registrar` (connector-release-freeze-gate…).
+
+
+**Wave 704 (shipped):** **Dedicated deepen batch Phase 173** — E1749–E1759 (11 items) via `EnhancementBatchPhase173Registrar` (ops-secret-rotate-checklist…).
+
+
+**Wave 705 (shipped):** **Dedicated deepen batch Phase 174** — E1760–E1770 (11 items) via `EnhancementBatchPhase174Registrar` (forge-ga-readiness-freeze…).
+
+
+**Wave 706 (shipped):** **Dedicated deepen batch Phase 175** — E1771–E1781 (11 items) via `EnhancementBatchPhase175Registrar` (notify-buyer-diligence-pack…).
+
+
+**Wave 707 (shipped):** **Dedicated deepen batch Phase 176** — E1782–E1792 (11 items) via `EnhancementBatchPhase176Registrar` (ticket-enrichment-trust-board…).
+
+
+**Wave 708 (shipped):** **Dedicated deepen batch Phase 177** — E1793–E1803 (11 items) via `EnhancementBatchPhase177Registrar` (forge-family-rollup-for-projects…).
+
+
+**Wave 709 (shipped):** **Dedicated deepen batch Phase 178** — E1804–E1814 (11 items) via `EnhancementBatchPhase178Registrar` (custody-dual-control-release-queue…).
+
+
+**Wave 710 (shipped):** **Dedicated deepen batch Phase 179** — E1815–E1825 (11 items) via `EnhancementBatchPhase179Registrar` (export-tag-taxonomy-migrate…).
+
+
+**Wave 711 (shipped):** **Dedicated deepen batch Phase 180** — E1826–E1836 (11 items) via `EnhancementBatchPhase180Registrar` (replay-vs-audit-log-board…).
+
+
+**Wave 712 (shipped):** **Dedicated deepen batch Phase 181** — E1837–E1847 (11 items) via `EnhancementBatchPhase181Registrar` (custody-release-freeze-gate…).
+
+
+**Wave 713 (shipped):** **Dedicated deepen batch Phase 182** — E1848–E1858 (11 items) via `EnhancementBatchPhase182Registrar` (export-format-roundtrip-ci…).
+
+
+**Wave 714 (shipped):** **Dedicated deepen batch Phase 183** — E1859–E1869 (11 items) via `EnhancementBatchPhase183Registrar` (a11y-portal-badge-stale…).
+
+
+**Wave 715 (shipped):** **Dedicated deepen batch Phase 184** — E1870–E1880 (11 items) via `EnhancementBatchPhase184Registrar` (workflow-quarantine-aging-alerts…).
+
+
+**Wave 716 (shipped):** **Dedicated deepen batch Phase 185** — E1881–E1891 (11 items) via `EnhancementBatchPhase185Registrar` (ui-handoff-to-counsel-pack…).
+
+
+**Wave 717 (shipped):** **Dedicated deepen batch Phase 186** — E1892–E1902 (11 items) via `EnhancementBatchPhase186Registrar` (a11y-backlog-burn-down…).
+
+
+**Wave 718 (shipped):** **Dedicated deepen batch Phase 187** — E1903–E1913 (11 items) via `EnhancementBatchPhase187Registrar` (perf-kpi-week-over-week-board…).
+
+
+**Wave 719 (shipped):** **Dedicated deepen batch Phase 188** — E1914–E1924 (11 items) via `EnhancementBatchPhase188Registrar` (scale-release-train-freeze…).
+
+
+**Wave 720 (shipped):** **Dedicated deepen batch Phase 189** — E1925–E1935 (11 items) via `EnhancementBatchPhase189Registrar` (slo-faq-for-evaluators…).
+
+
+**Wave 721 (shipped):** **Dedicated deepen batch Phase 190** — E1936–E1946 (11 items) via `EnhancementBatchPhase190Registrar` (perf-provenance-link-board…).
+
+
+**Wave 722 (shipped):** **Dedicated deepen batch Phase 191** — E1947–E1957 (11 items) via `EnhancementBatchPhase191Registrar` (scale-db-pool-planner-lite…).
+
+
+**Wave 723 (shipped):** **Dedicated deepen batch Phase 192** — E1958–E1968 (11 items) via `EnhancementBatchPhase192Registrar` (evaluator-freeze-checklist-audits…).
+
+
+**Wave 724 (shipped):** **Dedicated deepen batch Phase 193** — E1969–E1979 (11 items) via `EnhancementBatchPhase193Registrar` (buyer-after-action-templates…).
+
+
+**Wave 725 (shipped):** **Dedicated deepen batch Phase 194** — E1980–E1990 (11 items) via `EnhancementBatchPhase194Registrar` (procurement-kpi-for-cycle-time…).
+
+
+**Wave 726 (shipped):** **Dedicated deepen batch Phase 195** — E1991–E2000 (10 items) via `EnhancementBatchPhase195Registrar` (evaluator-tabletop-scenario-library…).
+
+
+**Wave 727 (shipped):** **Enhancement catalog Phase 15 expand** — catalog grows to E0001–E3000; sync passes at 3000; domain expected 150/domain.
+
+**Wave 728 (shipped):** **Wave-3 evaluate** — `POST /api/v1/enhancements/evaluate` covers E2001–E3000.
+
+**Wave 729 (shipped):** **Wave-3 evaluate-range** — range clamps to 3000.
+
+**Wave 730 (shipped):** **Domain rollup 20×150** — domain rollup pass criteria.
+
+**Wave 731 (shipped):** **Priority board wave-3** — P0/P1/P2 include E2001–E3000.
+
+**Wave 732 (shipped):** **Progress totals 3000** — catalogActive=3000.
+
+**Wave 733 (shipped):** **Batch activate wave-3** — activate ranges within 1–3000.
+
+**Wave 734 (shipped):** **Gaps export wave-3** — HonestGaps stubs for E2001+.
+
+**Wave 735 (shipped):** **Demo meta Phase 15** — `wave727-740-enhancement-backlog-catalog-phase15-demo.sh`.
+
+**Wave 736 (shipped):** **CI dimension 3000** — catalog+domain rollup CI cue.
+
+**Wave 737 (shipped):** **UI deepen24 ENH 3000** — EuCompliancePage + client defaults to 3000.
+
+**Wave 738 (shipped):** **Enhancement board 3000** — board default to=3000.
+
+**Wave 739 (shipped):** **Evidence-gate `failOn:ENH` covers 3000** — API response wave remains **530**.
+
+**Wave 740 (shipped):** **HonestGaps + docs Phase 15** — `ENHANCEMENT_BACKLOG_WAVE3_LITE` + `docs/ENHANCEMENTS_3000.md`.
+
+
+
+**Wave 741 (shipped):** **Dedicated deepen batch Phase 197** — E2001–E2011 (11 items) via `EnhancementBatchPhase197Registrar` (art-13-residual-risk-wave-3-deepen-cues…).
+
+
+**Wave 742 (shipped):** **Dedicated deepen batch Phase 198** — E2012–E2022 (11 items) via `EnhancementBatchPhase198Registrar` (doc-annex-completeness-ci-board…).
+
+
+**Wave 743 (shipped):** **Dedicated deepen batch Phase 199** — E2023–E2033 (11 items) via `EnhancementBatchPhase199Registrar` (sku-readiness-dual-control-queue-lite…).
+
+
+**Wave 744 (shipped):** **Dedicated deepen batch Phase 200** — E2034–E2044 (11 items) via `EnhancementBatchPhase200Registrar` (security-update-publish-auditor-replay-pack…).
+
+
+**Wave 745 (shipped):** **Dedicated deepen batch Phase 201** — E2045–E2055 (11 items) via `EnhancementBatchPhase201Registrar` (lab-dual-control-release-train-freeze-gate…).
+
+
+**Wave 746 (shipped):** **Dedicated deepen batch Phase 202** — E2056–E2066 (11 items) via `EnhancementBatchPhase202Registrar` (art-21-measure-wave-3-deepen-cues…).
+
+
+**Wave 747 (shipped):** **Dedicated deepen batch Phase 203** — E2067–E2077 (11 items) via `EnhancementBatchPhase203Registrar` (significant-incident-completeness-ci-board…).
+
+
+**Wave 748 (shipped):** **Dedicated deepen batch Phase 204** — E2078–E2088 (11 items) via `EnhancementBatchPhase204Registrar` (authority-handoff-dual-control-queue-lite…).
+
+
+**Wave 749 (shipped):** **Dedicated deepen batch Phase 205** — E2089–E2099 (11 items) via `EnhancementBatchPhase205Registrar` (tabletop-drill-auditor-replay-pack…).
+
+
+**Wave 750 (shipped):** **Dedicated deepen batch Phase 206** — E2100–E2110 (11 items) via `EnhancementBatchPhase206Registrar` (cross-border-contact-release-train-freeze-gate…).
+
+
+**Wave 751 (shipped):** **Dedicated deepen batch Phase 207** — E2111–E2121 (11 items) via `EnhancementBatchPhase207Registrar` (third-party-register-wave-3-deepen-cues…).
+
+
+**Wave 752 (shipped):** **Dedicated deepen batch Phase 208** — E2122–E2132 (11 items) via `EnhancementBatchPhase208Registrar` (concentration-risk-completeness-ci-board…).
+
+
+**Wave 753 (shipped):** **Dedicated deepen batch Phase 209** — E2133–E2143 (11 items) via `EnhancementBatchPhase209Registrar` (exit-plan-dual-control-queue-lite…).
+
+
+**Wave 754 (shipped):** **Dedicated deepen batch Phase 210** — E2144–E2154 (11 items) via `EnhancementBatchPhase210Registrar` (register-completeness-auditor-replay-pack…).
+
+
+**Wave 755 (shipped):** **Dedicated deepen batch Phase 211** — E2155–E2165 (11 items) via `EnhancementBatchPhase211Registrar` (residency-boundary-release-train-freeze-gate…).
+
+
+**Wave 756 (shipped):** **Dedicated deepen batch Phase 212** — E2166–E2176 (11 items) via `EnhancementBatchPhase212Registrar` (offline-bundle-wave-3-deepen-cues…).
+
+
+**Wave 757 (shipped):** **Dedicated deepen batch Phase 213** — E2177–E2187 (11 items) via `EnhancementBatchPhase213Registrar` (sovereign-backup-completeness-ci-board…).
+
+
+**Wave 758 (shipped):** **Dedicated deepen batch Phase 214** — E2188–E2198 (11 items) via `EnhancementBatchPhase214Registrar` (media-custody-dual-control-queue-lite…).
+
+
+**Wave 759 (shipped):** **Dedicated deepen batch Phase 215** — E2199–E2209 (11 items) via `EnhancementBatchPhase215Registrar` (failover-tabletop-auditor-replay-pack…).
+
+
+**Wave 760 (shipped):** **Dedicated deepen batch Phase 216** — E2210–E2220 (11 items) via `EnhancementBatchPhase216Registrar` (duplicate-cluster-release-train-freeze-gate…).
+
+
+**Wave 761 (shipped):** **Dedicated deepen batch Phase 217** — E2221–E2231 (11 items) via `EnhancementBatchPhase217Registrar` (severity-override-wave-3-deepen-cues…).
+
+
+**Wave 762 (shipped):** **Dedicated deepen batch Phase 218** — E2232–E2242 (11 items) via `EnhancementBatchPhase218Registrar` (fingerprint-collision-completeness-ci-board…).
+
+
+**Wave 763 (shipped):** **Dedicated deepen batch Phase 219** — E2243–E2253 (11 items) via `EnhancementBatchPhase219Registrar` (backlog-burn-down-dual-control-queue-lite…).
+
+
+**Wave 764 (shipped):** **Dedicated deepen batch Phase 220** — E2254–E2264 (11 items) via `EnhancementBatchPhase220Registrar` (sbom-diff-noise-auditor-replay-pack…).
+
+
+**Wave 765 (shipped):** **Dedicated deepen batch Phase 221** — E2265–E2275 (11 items) via `EnhancementBatchPhase221Registrar` (license-conflict-release-train-freeze-gate…).
+
+
+**Wave 766 (shipped):** **Dedicated deepen batch Phase 222** — E2276–E2286 (11 items) via `EnhancementBatchPhase222Registrar` (component-alias-wave-3-deepen-cues…).
+
+
+**Wave 767 (shipped):** **Dedicated deepen batch Phase 223** — E2287–E2297 (11 items) via `EnhancementBatchPhase223Registrar` (spdx-validate-completeness-ci-board…).
+
+
+**Wave 768 (shipped):** **Dedicated deepen batch Phase 224** — E2298–E2308 (11 items) via `EnhancementBatchPhase224Registrar` (roundtrip-format-dual-control-queue-lite…).
+
+
+**Wave 769 (shipped):** **Dedicated deepen batch Phase 225** — E2309–E2319 (11 items) via `EnhancementBatchPhase225Registrar` (supplier-tier-auditor-replay-pack…).
+
+
+**Wave 770 (shipped):** **Dedicated deepen batch Phase 226** — E2320–E2330 (11 items) via `EnhancementBatchPhase226Registrar` (attestation-freshness-release-train-freeze-gate…).
+
+
+**Wave 771 (shipped):** **Dedicated deepen batch Phase 227** — E2331–E2341 (11 items) via `EnhancementBatchPhase227Registrar` (exit-plan-drill-wave-3-deepen-cues…).
+
+
+**Wave 772 (shipped):** **Dedicated deepen batch Phase 228** — E2342–E2352 (11 items) via `EnhancementBatchPhase228Registrar` (diligence-questionnaire-completeness-ci-board…).
+
+
+**Wave 773 (shipped):** **Dedicated deepen batch Phase 229** — E2353–E2363 (11 items) via `EnhancementBatchPhase229Registrar` (posture-drift-dual-control-queue-lite…).
+
+
+**Wave 774 (shipped):** **Dedicated deepen batch Phase 230** — E2364–E2374 (11 items) via `EnhancementBatchPhase230Registrar` (benchmark-gap-auditor-replay-pack…).
+
+
+**Wave 775 (shipped):** **Dedicated deepen batch Phase 231** — E2375–E2385 (11 items) via `EnhancementBatchPhase231Registrar` (rbac-overprivilege-release-train-freeze-gate…).
+
+
+**Wave 776 (shipped):** **Dedicated deepen batch Phase 232** — E2386–E2396 (11 items) via `EnhancementBatchPhase232Registrar` (privileged-pod-wave-3-deepen-cues…).
+
+
+**Wave 777 (shipped):** **Dedicated deepen batch Phase 233** — E2397–E2407 (11 items) via `EnhancementBatchPhase233Registrar` (image-provenance-completeness-ci-board…).
+
+
+**Wave 778 (shipped):** **Dedicated deepen batch Phase 234** — E2408–E2418 (11 items) via `EnhancementBatchPhase234Registrar` (alert-flood-dual-control-queue-lite…).
+
+
+**Wave 779 (shipped):** **Dedicated deepen batch Phase 235** — E2419–E2429 (11 items) via `EnhancementBatchPhase235Registrar` (correlation-confidence-auditor-replay-pack…).
+
+
+**Wave 780 (shipped):** **Dedicated deepen batch Phase 236** — E2430–E2440 (11 items) via `EnhancementBatchPhase236Registrar` (acknowledge-queue-release-train-freeze-gate…).
+
+
+**Wave 781 (shipped):** **Dedicated deepen batch Phase 237** — E2441–E2451 (11 items) via `EnhancementBatchPhase237Registrar` (mttd-board-wave-3-deepen-cues…).
+
+
+**Wave 782 (shipped):** **Dedicated deepen batch Phase 238** — E2452–E2462 (11 items) via `EnhancementBatchPhase238Registrar` (pr-annotation-noise-completeness-ci-board…).
+
+
+**Wave 783 (shipped):** **Dedicated deepen batch Phase 239** — E2463–E2473 (11 items) via `EnhancementBatchPhase239Registrar` (fix-hint-library-dual-control-queue-lite…).
+
+
+**Wave 784 (shipped):** **Dedicated deepen batch Phase 240** — E2474–E2484 (11 items) via `EnhancementBatchPhase240Registrar` (flaky-gate-auditor-replay-pack…).
+
+
+**Wave 785 (shipped):** **Dedicated deepen batch Phase 241** — E2485–E2495 (11 items) via `EnhancementBatchPhase241Registrar` (monorepo-rollup-release-train-freeze-gate…).
+
+
+**Wave 786 (shipped):** **Dedicated deepen batch Phase 242** — E2496–E2506 (11 items) via `EnhancementBatchPhase242Registrar` (fix-verify-evidence-wave-3-deepen-cues…).
+
+
+**Wave 787 (shipped):** **Dedicated deepen batch Phase 243** — E2507–E2517 (11 items) via `EnhancementBatchPhase243Registrar` (failon-explain-completeness-ci-board…).
+
+
+**Wave 788 (shipped):** **Dedicated deepen batch Phase 244** — E2518–E2528 (11 items) via `EnhancementBatchPhase244Registrar` (rego-noise-dual-control-queue-lite…).
+
+
+**Wave 789 (shipped):** **Dedicated deepen batch Phase 245** — E2529–E2539 (11 items) via `EnhancementBatchPhase245Registrar` (waive-analytics-auditor-replay-pack…).
+
+
+**Wave 790 (shipped):** **Dedicated deepen batch Phase 246** — E2540–E2550 (11 items) via `EnhancementBatchPhase246Registrar` (pack-import-conflict-release-train-freeze-gate…).
+
+
+**Wave 791 (shipped):** **Dedicated deepen batch Phase 247** — E2551–E2561 (11 items) via `EnhancementBatchPhase247Registrar` (public-badge-stale-wave-3-deepen-cues…).
+
+
+**Wave 792 (shipped):** **Dedicated deepen batch Phase 248** — E2562–E2572 (11 items) via `EnhancementBatchPhase248Registrar` (customer-notice-completeness-ci-board…).
+
+
+**Wave 793 (shipped):** **Dedicated deepen batch Phase 249** — E2573–E2583 (11 items) via `EnhancementBatchPhase249Registrar` (cvd-public-status-dual-control-queue-lite…).
+
+
+**Wave 794 (shipped):** **Dedicated deepen batch Phase 250** — E2584–E2594 (11 items) via `EnhancementBatchPhase250Registrar` (support-badge-sync-auditor-replay-pack…).
+
+
+**Wave 795 (shipped):** **Dedicated deepen batch Phase 251** — E2595–E2605 (11 items) via `EnhancementBatchPhase251Registrar` (offline-cache-release-train-freeze-gate…).
+
+
+**Wave 796 (shipped):** **Dedicated deepen batch Phase 252** — E2606–E2616 (11 items) via `EnhancementBatchPhase252Registrar` (authority-q-a-wave-3-deepen-cues…).
+
+
+**Wave 797 (shipped):** **Dedicated deepen batch Phase 253** — E2617–E2627 (11 items) via `EnhancementBatchPhase253Registrar` (handoff-zip-completeness-ci-board…).
+
+
+**Wave 798 (shipped):** **Dedicated deepen batch Phase 254** — E2628–E2638 (11 items) via `EnhancementBatchPhase254Registrar` (matter-rollup-dual-control-queue-lite…).
+
+
+**Wave 799 (shipped):** **Dedicated deepen batch Phase 255** — E2639–E2649 (11 items) via `EnhancementBatchPhase255Registrar` (liaison-rota-auditor-replay-pack…).
+
+
+**Wave 800 (shipped):** **Dedicated deepen batch Phase 256** — E2650–E2660 (11 items) via `EnhancementBatchPhase256Registrar` (chain-of-custody-release-train-freeze-gate…).
+
+
+**Wave 801 (shipped):** **Dedicated deepen batch Phase 257** — E2661–E2671 (11 items) via `EnhancementBatchPhase257Registrar` (quota-budget-wave-3-deepen-cues…).
+
+
+**Wave 802 (shipped):** **Dedicated deepen batch Phase 258** — E2672–E2682 (11 items) via `EnhancementBatchPhase258Registrar` (no-tde-honest-gap-completeness-ci-board…).
+
+
+**Wave 803 (shipped):** **Dedicated deepen batch Phase 259** — E2683–E2693 (11 items) via `EnhancementBatchPhase259Registrar` (residency-per-tenant-dual-control-queue-lite…).
+
+
+**Wave 804 (shipped):** **Dedicated deepen batch Phase 260** — E2694–E2704 (11 items) via `EnhancementBatchPhase260Registrar` (managed-ops-raci-auditor-replay-pack…).
+
+
+**Wave 805 (shipped):** **Dedicated deepen batch Phase 261** — E2705–E2715 (11 items) via `EnhancementBatchPhase261Registrar` (runbook-freshness-release-train-freeze-gate…).
+
+
+**Wave 806 (shipped):** **Dedicated deepen batch Phase 262** — E2716–E2726 (11 items) via `EnhancementBatchPhase262Registrar` (backup-verify-wave-3-deepen-cues…).
+
+
+**Wave 807 (shipped):** **Dedicated deepen batch Phase 263** — E2727–E2737 (11 items) via `EnhancementBatchPhase263Registrar` (secret-rotate-completeness-ci-board…).
+
+
+**Wave 808 (shipped):** **Dedicated deepen batch Phase 264** — E2738–E2748 (11 items) via `EnhancementBatchPhase264Registrar` (rollback-dry-run-dual-control-queue-lite…).
+
+
+**Wave 809 (shipped):** **Dedicated deepen batch Phase 265** — E2749–E2759 (11 items) via `EnhancementBatchPhase265Registrar` (config-drift-auditor-replay-pack…).
+
+
+**Wave 810 (shipped):** **Dedicated deepen batch Phase 266** — E2760–E2770 (11 items) via `EnhancementBatchPhase266Registrar` (notify-flood-release-train-freeze-gate…).
+
+
+**Wave 811 (shipped):** **Dedicated deepen batch Phase 267** — E2771–E2781 (11 items) via `EnhancementBatchPhase267Registrar` (channel-allowlist-wave-3-deepen-cues…).
+
+
+**Wave 812 (shipped):** **Dedicated deepen batch Phase 268** — E2782–E2792 (11 items) via `EnhancementBatchPhase268Registrar` (pr-annotation-completeness-ci-board…).
+
+
+**Wave 813 (shipped):** **Dedicated deepen batch Phase 269** — E2793–E2803 (11 items) via `EnhancementBatchPhase269Registrar` (delivery-lag-dual-control-queue-lite…).
+
+
+**Wave 814 (shipped):** **Dedicated deepen batch Phase 270** — E2804–E2814 (11 items) via `EnhancementBatchPhase270Registrar` (custody-hash-chain-auditor-replay-pack…).
+
+
+**Wave 815 (shipped):** **Dedicated deepen batch Phase 271** — E2815–E2825 (11 items) via `EnhancementBatchPhase271Registrar` (export-redaction-release-train-freeze-gate…).
+
+
+**Wave 816 (shipped):** **Dedicated deepen batch Phase 272** — E2826–E2836 (11 items) via `EnhancementBatchPhase272Registrar` (retention-exception-wave-3-deepen-cues…).
+
+
+**Wave 817 (shipped):** **Dedicated deepen batch Phase 273** — E2837–E2847 (11 items) via `EnhancementBatchPhase273Registrar` (volume-sparkline-completeness-ci-board…).
+
+
+**Wave 818 (shipped):** **Dedicated deepen batch Phase 274** — E2848–E2858 (11 items) via `EnhancementBatchPhase274Registrar` (archivists-raci-dual-control-queue-lite…).
+
+
+**Wave 819 (shipped):** **Dedicated deepen batch Phase 275** — E2859–E2869 (11 items) via `EnhancementBatchPhase275Registrar` (wizard-abandon-auditor-replay-pack…).
+
+
+**Wave 820 (shipped):** **Dedicated deepen batch Phase 276** — E2870–E2880 (11 items) via `EnhancementBatchPhase276Registrar` (screen-reader-path-release-train-freeze-gate…).
+
+
+**Wave 821 (shipped):** **Dedicated deepen batch Phase 277** — E2881–E2891 (11 items) via `EnhancementBatchPhase277Registrar` (progress-resume-wave-3-deepen-cues…).
+
+
+**Wave 822 (shipped):** **Dedicated deepen batch Phase 278** — E2892–E2902 (11 items) via `EnhancementBatchPhase278Registrar` (theme-template-completeness-ci-board…).
+
+
+**Wave 823 (shipped):** **Dedicated deepen batch Phase 279** — E2903–E2913 (11 items) via `EnhancementBatchPhase279Registrar` (error-budget-burn-dual-control-queue-lite…).
+
+
+**Wave 824 (shipped):** **Dedicated deepen batch Phase 280** — E2914–E2924 (11 items) via `EnhancementBatchPhase280Registrar` (latency-p99-auditor-replay-pack…).
+
+
+**Wave 825 (shipped):** **Dedicated deepen batch Phase 281** — E2925–E2935 (11 items) via `EnhancementBatchPhase281Registrar` (cache-hit-rate-release-train-freeze-gate…).
+
+
+**Wave 826 (shipped):** **Dedicated deepen batch Phase 282** — E2936–E2946 (11 items) via `EnhancementBatchPhase282Registrar` (horizontal-lab-wave-3-deepen-cues…).
+
+
+**Wave 827 (shipped):** **Dedicated deepen batch Phase 283** — E2947–E2957 (11 items) via `EnhancementBatchPhase283Registrar` (burn-alert-narrative-completeness-ci-board…).
+
+
+**Wave 828 (shipped):** **Dedicated deepen batch Phase 284** — E2958–E2968 (11 items) via `EnhancementBatchPhase284Registrar` (scorecard-sparkline-dual-control-queue-lite…).
+
+
+**Wave 829 (shipped):** **Dedicated deepen batch Phase 285** — E2969–E2979 (11 items) via `EnhancementBatchPhase285Registrar` (roi-calculator-auditor-replay-pack…).
+
+
+**Wave 830 (shipped):** **Dedicated deepen batch Phase 286** — E2980–E2990 (11 items) via `EnhancementBatchPhase286Registrar` (export-control-faq-release-train-freeze-gate…).
+
+
+**Wave 831 (shipped):** **Dedicated deepen batch Phase 287** — E2991–E3000 (10 items) via `EnhancementBatchPhase287Registrar` (diligence-pack-wave-3-deepen-cues…).
+
+
+**Wave 832 (shipped):** **Enhancement all-lists complete** — E0001–E3000 catalog flags `shippedDedicated=true`; `docs/ENHANCEMENTS_ALL.md`; progress `allListsComplete=true`.
+
+
+**Wave 833 (shipped):** **Enhancement catalog Phase 16 expand** — catalog grows to E0001–E8000 (+5000); sync passes at 8000; domain expected 400/domain.
+
+**Wave 834 (shipped):** **Next-5000 evaluate** — covers E3001–E8000 ids.
+
+**Wave 835 (shipped):** **Next-5000 evaluate-range** — range clamps to 8000.
+
+**Wave 836 (shipped):** **Domain rollup 20×400** — domain rollup pass criteria.
+
+**Wave 837 (shipped):** **Priority board next-5000** — P0/P1/P2 include E3001–E8000.
+
+**Wave 838 (shipped):** **Progress totals 8000** — catalogActive=8000.
+
+**Wave 839 (shipped):** **Batch activate next-5000** — activate ranges within 1–8000.
+
+**Wave 840 (shipped):** **Gaps export next-5000** — HonestGaps stubs for E3001+.
+
+**Wave 841 (shipped):** **Demo meta Phase 16** — `wave833-846-enhancement-backlog-catalog-phase16-demo.sh`.
+
+**Wave 842 (shipped):** **CI dimension 8000** — catalog+domain rollup CI cue.
+
+**Wave 843 (shipped):** **UI deepen24 ENH 8000** — EuCompliancePage + client defaults to 8000.
+
+**Wave 844 (shipped):** **Enhancement board 8000** — board default to=8000.
+
+**Wave 845 (shipped):** **Evidence-gate `failOn:ENH` covers 8000** — API response wave remains **530**.
+
+**Wave 846 (shipped):** **HonestGaps + docs Phase 16** — `ENHANCEMENT_BACKLOG_WAVE4_5K_LITE` + `docs/ENHANCEMENTS_8000.md`.
+
+
+
+**Wave 847 (shipped):** **Dedicated deepen batch Phase 290** — E3001–E3011 (11 items) via `EnhancementBatchPhase290Registrar` (eu-cra-art-13-checklist-batch-a-deepen-cues…).
+
+
+**Wave 848 (shipped):** **Dedicated deepen batch Phase 291** — E3012–E3022 (11 items) via `EnhancementBatchPhase291Registrar` (eu-cra-support-period-countdown-batch-b-complete…).
+
+
+**Wave 849 (shipped):** **Dedicated deepen batch Phase 292** — E3023–E3033 (11 items) via `EnhancementBatchPhase292Registrar` (eu-cra-doc-annex-batch-c-dual-control-queue…).
+
+
+**Wave 850 (shipped):** **Dedicated deepen batch Phase 293** — E3034–E3044 (11 items) via `EnhancementBatchPhase293Registrar` (eu-cra-cvd-embargo-batch-d-auditor-replay-pack…).
+
+
+**Wave 851 (shipped):** **Dedicated deepen batch Phase 294** — E3045–E3055 (11 items) via `EnhancementBatchPhase294Registrar` (eu-cra-sku-readiness-batch-e-release-train-freez…).
+
+
+**Wave 852 (shipped):** **Dedicated deepen batch Phase 295** — E3056–E3066 (11 items) via `EnhancementBatchPhase295Registrar` (eu-cra-manufacturer-raci-batch-f-kpi-sparkline-e…).
+
+
+**Wave 853 (shipped):** **Dedicated deepen batch Phase 296** — E3067–E3077 (11 items) via `EnhancementBatchPhase296Registrar` (eu-cra-security-update-publish-batch-g-exception…).
+
+
+**Wave 854 (shipped):** **Dedicated deepen batch Phase 297** — E3078–E3088 (11 items) via `EnhancementBatchPhase297Registrar` (eu-cra-conformity-route-batch-h-quarantine-alert…).
+
+
+**Wave 855 (shipped):** **Dedicated deepen batch Phase 298** — E3089–E3099 (11 items) via `EnhancementBatchPhase298Registrar` (eu-cra-lab-dual-control-batch-i-counsel-q-a-stub…).
+
+
+**Wave 856 (shipped):** **Dedicated deepen batch Phase 299** — E3100–E3110 (11 items) via `EnhancementBatchPhase299Registrar` (eu-cra-market-surveillance-batch-j-ga-readiness-…).
+
+
+**Wave 857 (shipped):** **Dedicated deepen batch Phase 300** — E3111–E3121 (11 items) via `EnhancementBatchPhase300Registrar` (eu-cra-art-11-calendar-batch-a-deepen-cues…).
+
+
+**Wave 858 (shipped):** **Dedicated deepen batch Phase 301** — E3122–E3132 (11 items) via `EnhancementBatchPhase301Registrar` (eu-cra-art-14-publish-batch-b-completeness-ci…).
+
+
+**Wave 859 (shipped):** **Dedicated deepen batch Phase 302** — E3133–E3143 (11 items) via `EnhancementBatchPhase302Registrar` (eu-cra-art-21-policy-batch-c-dual-control-queue…).
+
+
+**Wave 860 (shipped):** **Dedicated deepen batch Phase 303** — E3144–E3154 (11 items) via `EnhancementBatchPhase303Registrar` (eu-cra-product-taxonomy-batch-d-auditor-replay-p…).
+
+
+**Wave 861 (shipped):** **Dedicated deepen batch Phase 304** — E3155–E3165 (11 items) via `EnhancementBatchPhase304Registrar` (eu-cra-oem-inheritance-batch-e-release-train-fre…).
+
+
+**Wave 862 (shipped):** **Dedicated deepen batch Phase 305** — E3166–E3176 (11 items) via `EnhancementBatchPhase305Registrar` (eu-cra-recall-decision-tree-batch-f-kpi-sparklin…).
+
+
+**Wave 863 (shipped):** **Dedicated deepen batch Phase 306** — E3177–E3187 (11 items) via `EnhancementBatchPhase306Registrar` (eu-cra-pen-test-binder-batch-g-exception-aging-b…).
+
+
+**Wave 864 (shipped):** **Dedicated deepen batch Phase 307** — E3188–E3198 (11 items) via `EnhancementBatchPhase307Registrar` (eu-cra-doc-qr-offline-batch-h-quarantine-alerts…).
+
+
+**Wave 865 (shipped):** **Dedicated deepen batch Phase 308** — E3199–E3209 (11 items) via `EnhancementBatchPhase308Registrar` (eu-cra-buyer-questionnaire-batch-i-counsel-q-a-s…).
+
+
+**Wave 866 (shipped):** **Dedicated deepen batch Phase 309** — E3210–E3220 (11 items) via `EnhancementBatchPhase309Registrar` (eu-cra-cra-vs-red-matrix-batch-j-ga-readiness-fr…).
+
+
+**Wave 867 (shipped):** **Dedicated deepen batch Phase 310** — E3221–E3231 (11 items) via `EnhancementBatchPhase310Registrar` (eu-cra-consumer-iot-profile-batch-a-deepen-cues…).
+
+
+**Wave 868 (shipped):** **Dedicated deepen batch Phase 311** — E3232–E3242 (11 items) via `EnhancementBatchPhase311Registrar` (eu-cra-dossier-zip-batch-b-completeness-ci…).
+
+
+**Wave 869 (shipped):** **Dedicated deepen batch Phase 312** — E3243–E3253 (11 items) via `EnhancementBatchPhase312Registrar` (eu-cra-freeze-gate-release-batch-c-dual-control-…).
+
+
+**Wave 870 (shipped):** **Dedicated deepen batch Phase 313** — E3254–E3264 (11 items) via `EnhancementBatchPhase313Registrar` (eu-nis2-essential-entity-scope-batch-d-auditor-r…).
+
+
+**Wave 871 (shipped):** **Dedicated deepen batch Phase 314** — E3265–E3275 (11 items) via `EnhancementBatchPhase314Registrar` (eu-nis2-art-21-measure-batch-e-release-train-fre…).
+
+
+**Wave 872 (shipped):** **Dedicated deepen batch Phase 315** — E3276–E3286 (11 items) via `EnhancementBatchPhase315Registrar` (eu-nis2-csirt-notify-batch-f-kpi-sparkline-expor…).
+
+
+**Wave 873 (shipped):** **Dedicated deepen batch Phase 316** — E3287–E3297 (11 items) via `EnhancementBatchPhase316Registrar` (eu-nis2-significant-incident-batch-g-exception-a…).
+
+
+**Wave 874 (shipped):** **Dedicated deepen batch Phase 317** — E3298–E3308 (11 items) via `EnhancementBatchPhase317Registrar` (eu-nis2-entity-group-rollup-batch-h-quarantine-a…).
+
+
+**Wave 875 (shipped):** **Dedicated deepen batch Phase 318** — E3309–E3319 (11 items) via `EnhancementBatchPhase318Registrar` (eu-nis2-authority-handoff-batch-i-counsel-q-a-st…).
+
+
+**Wave 876 (shipped):** **Dedicated deepen batch Phase 319** — E3320–E3330 (11 items) via `EnhancementBatchPhase319Registrar` (eu-nis2-supplier-criticality-batch-j-ga-readines…).
+
+
+**Wave 877 (shipped):** **Dedicated deepen batch Phase 320** — E3331–E3341 (11 items) via `EnhancementBatchPhase320Registrar` (eu-nis2-management-attestation-batch-a-deepen-cu…).
+
+
+**Wave 878 (shipped):** **Dedicated deepen batch Phase 321** — E3342–E3352 (11 items) via `EnhancementBatchPhase321Registrar` (eu-nis2-cross-border-contact-batch-b-completenes…).
+
+
+**Wave 879 (shipped):** **Dedicated deepen batch Phase 322** — E3353–E3363 (11 items) via `EnhancementBatchPhase322Registrar` (eu-nis2-penalty-narrative-batch-c-dual-control-q…).
+
+
+**Wave 880 (shipped):** **Dedicated deepen batch Phase 323** — E3364–E3374 (11 items) via `EnhancementBatchPhase323Registrar` (eu-nis2-sector-energy-batch-d-auditor-replay-pac…).
+
+
+**Wave 881 (shipped):** **Dedicated deepen batch Phase 324** — E3375–E3385 (11 items) via `EnhancementBatchPhase324Registrar` (eu-nis2-sector-health-batch-e-release-train-free…).
+
+
+**Wave 882 (shipped):** **Dedicated deepen batch Phase 325** — E3386–E3396 (11 items) via `EnhancementBatchPhase325Registrar` (eu-nis2-sector-transport-batch-f-kpi-sparkline-e…).
+
+
+**Wave 883 (shipped):** **Dedicated deepen batch Phase 326** — E3397–E3407 (11 items) via `EnhancementBatchPhase326Registrar` (eu-nis2-incident-severity-batch-g-exception-agin…).
+
+
+**Wave 884 (shipped):** **Dedicated deepen batch Phase 327** — E3408–E3418 (11 items) via `EnhancementBatchPhase327Registrar` (eu-nis2-policy-exception-batch-h-quarantine-aler…).
+
+
+**Wave 885 (shipped):** **Dedicated deepen batch Phase 328** — E3419–E3429 (11 items) via `EnhancementBatchPhase328Registrar` (eu-nis2-entity-classifier-batch-i-counsel-q-a-st…).
+
+
+**Wave 886 (shipped):** **Dedicated deepen batch Phase 329** — E3430–E3440 (11 items) via `EnhancementBatchPhase329Registrar` (eu-nis2-retention-calendar-batch-j-ga-readiness-…).
+
+
+**Wave 887 (shipped):** **Dedicated deepen batch Phase 330** — E3441–E3451 (11 items) via `EnhancementBatchPhase330Registrar` (eu-nis2-gap-burn-down-batch-a-deepen-cues…).
+
+
+**Wave 888 (shipped):** **Dedicated deepen batch Phase 331** — E3452–E3462 (11 items) via `EnhancementBatchPhase331Registrar` (eu-nis2-cyber-hygiene-batch-b-completeness-ci…).
+
+
+**Wave 889 (shipped):** **Dedicated deepen batch Phase 332** — E3463–E3473 (11 items) via `EnhancementBatchPhase332Registrar` (eu-nis2-incident-taxonomy-batch-c-dual-control-q…).
+
+
+**Wave 890 (shipped):** **Dedicated deepen batch Phase 333** — E3474–E3484 (11 items) via `EnhancementBatchPhase333Registrar` (eu-nis2-dual-language-notice-batch-d-auditor-rep…).
+
+
+**Wave 891 (shipped):** **Dedicated deepen batch Phase 334** — E3485–E3495 (11 items) via `EnhancementBatchPhase334Registrar` (eu-nis2-liaison-rota-batch-e-release-train-freez…).
+
+
+**Wave 892 (shipped):** **Dedicated deepen batch Phase 335** — E3496–E3506 (11 items) via `EnhancementBatchPhase335Registrar` (eu-nis2-ga-freeze-board-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 893 (shipped):** **Dedicated deepen batch Phase 336** — E3507–E3517 (11 items) via `EnhancementBatchPhase336Registrar` (eu-dora-ict-risk-register-batch-g-exception-agin…).
+
+
+**Wave 894 (shipped):** **Dedicated deepen batch Phase 337** — E3518–E3528 (11 items) via `EnhancementBatchPhase337Registrar` (eu-dora-tlpt-scoping-batch-h-quarantine-alerts…).
+
+
+**Wave 895 (shipped):** **Dedicated deepen batch Phase 338** — E3529–E3539 (11 items) via `EnhancementBatchPhase338Registrar` (eu-dora-third-party-register-batch-i-counsel-q-a…).
+
+
+**Wave 896 (shipped):** **Dedicated deepen batch Phase 339** — E3540–E3550 (11 items) via `EnhancementBatchPhase339Registrar` (eu-dora-major-incident-clock-batch-j-ga-readines…).
+
+
+**Wave 897 (shipped):** **Dedicated deepen batch Phase 340** — E3551–E3561 (11 items) via `EnhancementBatchPhase340Registrar` (eu-dora-resilience-testing-batch-a-deepen-cues…).
+
+
+**Wave 898 (shipped):** **Dedicated deepen batch Phase 341** — E3562–E3572 (11 items) via `EnhancementBatchPhase341Registrar` (eu-dora-exit-plan-batch-b-completeness-ci…).
+
+
+**Wave 899 (shipped):** **Dedicated deepen batch Phase 342** — E3573–E3583 (11 items) via `EnhancementBatchPhase342Registrar` (eu-dora-ict-criticality-batch-c-dual-control-que…).
+
+
+**Wave 900 (shipped):** **Dedicated deepen batch Phase 343** — E3584–E3594 (11 items) via `EnhancementBatchPhase343Registrar` (eu-dora-register-completeness-batch-d-auditor-re…).
+
+
+**Wave 901 (shipped):** **Dedicated deepen batch Phase 344** — E3595–E3605 (11 items) via `EnhancementBatchPhase344Registrar` (eu-dora-fintech-crosswalk-batch-e-release-train-…).
+
+
+**Wave 902 (shipped):** **Dedicated deepen batch Phase 345** — E3606–E3616 (11 items) via `EnhancementBatchPhase345Registrar` (eu-dora-microenterprise-profile-batch-f-kpi-spar…).
+
+
+**Wave 903 (shipped):** **Dedicated deepen batch Phase 346** — E3617–E3627 (11 items) via `EnhancementBatchPhase346Registrar` (eu-dora-subcontract-depth-batch-g-exception-agin…).
+
+
+**Wave 904 (shipped):** **Dedicated deepen batch Phase 347** — E3628–E3638 (11 items) via `EnhancementBatchPhase347Registrar` (eu-dora-incident-classification-batch-h-quaranti…).
+
+
+**Wave 905 (shipped):** **Dedicated deepen batch Phase 348** — E3639–E3649 (11 items) via `EnhancementBatchPhase348Registrar` (eu-dora-testing-exception-batch-i-counsel-q-a-st…).
+
+
+**Wave 906 (shipped):** **Dedicated deepen batch Phase 349** — E3650–E3660 (11 items) via `EnhancementBatchPhase349Registrar` (eu-dora-board-one-pager-batch-j-ga-readiness-fre…).
+
+
+**Wave 907 (shipped):** **Dedicated deepen batch Phase 350** — E3661–E3671 (11 items) via `EnhancementBatchPhase350Registrar` (eu-dora-continuity-rto-batch-a-deepen-cues…).
+
+
+**Wave 908 (shipped):** **Dedicated deepen batch Phase 351** — E3672–E3682 (11 items) via `EnhancementBatchPhase351Registrar` (eu-dora-cmdb-drift-batch-b-completeness-ci…).
+
+
+**Wave 909 (shipped):** **Dedicated deepen batch Phase 352** — E3683–E3693 (11 items) via `EnhancementBatchPhase352Registrar` (eu-dora-training-attestation-batch-c-dual-contro…).
+
+
+**Wave 910 (shipped):** **Dedicated deepen batch Phase 353** — E3694–E3704 (11 items) via `EnhancementBatchPhase353Registrar` (eu-dora-after-action-batch-d-auditor-replay-pack…).
+
+
+**Wave 911 (shipped):** **Dedicated deepen batch Phase 354** — E3705–E3715 (11 items) via `EnhancementBatchPhase354Registrar` (eu-dora-policy-exception-batch-e-release-train-f…).
+
+
+**Wave 912 (shipped):** **Dedicated deepen batch Phase 355** — E3716–E3726 (11 items) via `EnhancementBatchPhase355Registrar` (eu-dora-provider-tier-batch-f-kpi-sparkline-expo…).
+
+
+**Wave 913 (shipped):** **Dedicated deepen batch Phase 356** — E3727–E3737 (11 items) via `EnhancementBatchPhase356Registrar` (eu-dora-portal-badge-batch-g-exception-aging-boa…).
+
+
+**Wave 914 (shipped):** **Dedicated deepen batch Phase 357** — E3738–E3748 (11 items) via `EnhancementBatchPhase357Registrar` (eu-dora-testing-evidence-batch-h-quarantine-aler…).
+
+
+**Wave 915 (shipped):** **Dedicated deepen batch Phase 358** — E3749–E3759 (11 items) via `EnhancementBatchPhase358Registrar` (eu-dora-exit-drill-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 916 (shipped):** **Dedicated deepen batch Phase 359** — E3760–E3770 (11 items) via `EnhancementBatchPhase359Registrar` (sovereign-residency-boundary-batch-j-ga-readines…).
+
+
+**Wave 917 (shipped):** **Dedicated deepen batch Phase 360** — E3771–E3781 (11 items) via `EnhancementBatchPhase360Registrar` (sovereign-region-pin-batch-a-deepen-cues…).
+
+
+**Wave 918 (shipped):** **Dedicated deepen batch Phase 361** — E3782–E3792 (11 items) via `EnhancementBatchPhase361Registrar` (sovereign-offline-bundle-batch-b-completeness-ci…).
+
+
+**Wave 919 (shipped):** **Dedicated deepen batch Phase 362** — E3793–E3803 (11 items) via `EnhancementBatchPhase362Registrar` (sovereign-egress-deny-batch-c-dual-control-queue…).
+
+
+**Wave 920 (shipped):** **Dedicated deepen batch Phase 363** — E3804–E3814 (11 items) via `EnhancementBatchPhase363Registrar` (sovereign-sovereign-backup-batch-d-auditor-repla…).
+
+
+**Wave 921 (shipped):** **Dedicated deepen batch Phase 364** — E3815–E3825 (11 items) via `EnhancementBatchPhase364Registrar` (sovereign-data-classification-batch-e-release-tr…).
+
+
+**Wave 922 (shipped):** **Dedicated deepen batch Phase 365** — E3826–E3836 (11 items) via `EnhancementBatchPhase365Registrar` (sovereign-media-custody-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 923 (shipped):** **Dedicated deepen batch Phase 366** — E3837–E3847 (11 items) via `EnhancementBatchPhase366Registrar` (sovereign-allowlist-drift-batch-g-exception-agin…).
+
+
+**Wave 924 (shipped):** **Dedicated deepen batch Phase 367** — E3848–E3858 (11 items) via `EnhancementBatchPhase367Registrar` (sovereign-failover-tabletop-batch-h-quarantine-a…).
+
+
+**Wave 925 (shipped):** **Dedicated deepen batch Phase 368** — E3859–E3869 (11 items) via `EnhancementBatchPhase368Registrar` (sovereign-key-ceremony-checklist-batch-i-counsel…).
+
+
+**Wave 926 (shipped):** **Dedicated deepen batch Phase 369** — E3870–E3880 (11 items) via `EnhancementBatchPhase369Registrar` (sovereign-crl-freshness-batch-j-ga-readiness-fre…).
+
+
+**Wave 927 (shipped):** **Dedicated deepen batch Phase 370** — E3881–E3891 (11 items) via `EnhancementBatchPhase370Registrar` (sovereign-operator-runbook-batch-a-deepen-cues…).
+
+
+**Wave 928 (shipped):** **Dedicated deepen batch Phase 371** — E3892–E3902 (11 items) via `EnhancementBatchPhase371Registrar` (sovereign-delete-verify-batch-b-completeness-ci…).
+
+
+**Wave 929 (shipped):** **Dedicated deepen batch Phase 372** — E3903–E3913 (11 items) via `EnhancementBatchPhase372Registrar` (sovereign-exception-dual-control-batch-c-dual-co…).
+
+
+**Wave 930 (shipped):** **Dedicated deepen batch Phase 373** — E3914–E3924 (11 items) via `EnhancementBatchPhase373Registrar` (sovereign-sbom-quarantine-batch-d-auditor-replay…).
+
+
+**Wave 931 (shipped):** **Dedicated deepen batch Phase 374** — E3925–E3935 (11 items) via `EnhancementBatchPhase374Registrar` (sovereign-localization-faq-batch-e-release-train…).
+
+
+**Wave 932 (shipped):** **Dedicated deepen batch Phase 375** — E3936–E3946 (11 items) via `EnhancementBatchPhase375Registrar` (sovereign-retention-calendar-batch-f-kpi-sparkli…).
+
+
+**Wave 933 (shipped):** **Dedicated deepen batch Phase 376** — E3947–E3957 (11 items) via `EnhancementBatchPhase376Registrar` (sovereign-certificate-rotate-batch-g-exception-a…).
+
+
+**Wave 934 (shipped):** **Dedicated deepen batch Phase 377** — E3958–E3968 (11 items) via `EnhancementBatchPhase377Registrar` (sovereign-multi-site-rollup-batch-h-quarantine-a…).
+
+
+**Wave 935 (shipped):** **Dedicated deepen batch Phase 378** — E3969–E3979 (11 items) via `EnhancementBatchPhase378Registrar` (sovereign-buyer-diligence-batch-i-counsel-q-a-st…).
+
+
+**Wave 936 (shipped):** **Dedicated deepen batch Phase 379** — E3980–E3990 (11 items) via `EnhancementBatchPhase379Registrar` (sovereign-kpi-sparkline-batch-j-ga-readiness-fre…).
+
+
+**Wave 937 (shipped):** **Dedicated deepen batch Phase 380** — E3991–E4001 (11 items) via `EnhancementBatchPhase380Registrar` (sovereign-release-freeze-batch-a-deepen-cues…).
+
+
+**Wave 938 (shipped):** **Dedicated deepen batch Phase 381** — E4002–E4012 (11 items) via `EnhancementBatchPhase381Registrar` (aspm-finding-ownership-batch-b-completeness-ci…).
+
+
+**Wave 939 (shipped):** **Dedicated deepen batch Phase 382** — E4013–E4023 (11 items) via `EnhancementBatchPhase382Registrar` (aspm-duplicate-cluster-batch-c-dual-control-queu…).
+
+
+**Wave 940 (shipped):** **Dedicated deepen batch Phase 383** — E4024–E4034 (11 items) via `EnhancementBatchPhase383Registrar` (aspm-sla-pause-batch-d-auditor-replay-pack…).
+
+
+**Wave 941 (shipped):** **Dedicated deepen batch Phase 384** — E4035–E4045 (11 items) via `EnhancementBatchPhase384Registrar` (aspm-suppression-expiry-batch-e-release-train-fr…).
+
+
+**Wave 942 (shipped):** **Dedicated deepen batch Phase 385** — E4046–E4056 (11 items) via `EnhancementBatchPhase385Registrar` (aspm-severity-override-batch-f-kpi-sparkline-exp…).
+
+
+**Wave 943 (shipped):** **Dedicated deepen batch Phase 386** — E4057–E4067 (11 items) via `EnhancementBatchPhase386Registrar` (aspm-ticket-sync-batch-g-exception-aging-board…).
+
+
+**Wave 944 (shipped):** **Dedicated deepen batch Phase 387** — E4068–E4078 (11 items) via `EnhancementBatchPhase387Registrar` (aspm-fingerprint-collision-batch-h-quarantine-al…).
+
+
+**Wave 945 (shipped):** **Dedicated deepen batch Phase 388** — E4079–E4089 (11 items) via `EnhancementBatchPhase388Registrar` (aspm-risk-accept-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 946 (shipped):** **Dedicated deepen batch Phase 389** — E4090–E4100 (11 items) via `EnhancementBatchPhase389Registrar` (aspm-backlog-burn-down-batch-j-ga-readiness-free…).
+
+
+**Wave 947 (shipped):** **Dedicated deepen batch Phase 390** — E4101–E4111 (11 items) via `EnhancementBatchPhase390Registrar` (aspm-auto-close-review-batch-a-deepen-cues…).
+
+
+**Wave 948 (shipped):** **Dedicated deepen batch Phase 391** — E4112–E4122 (11 items) via `EnhancementBatchPhase391Registrar` (aspm-tag-taxonomy-batch-b-completeness-ci…).
+
+
+**Wave 949 (shipped):** **Dedicated deepen batch Phase 392** — E4123–E4133 (11 items) via `EnhancementBatchPhase392Registrar` (aspm-enrichment-trust-batch-c-dual-control-queue…).
+
+
+**Wave 950 (shipped):** **Dedicated deepen batch Phase 393** — E4134–E4144 (11 items) via `EnhancementBatchPhase393Registrar` (aspm-false-positive-loop-batch-d-auditor-replay-…).
+
+
+**Wave 951 (shipped):** **Dedicated deepen batch Phase 394** — E4145–E4155 (11 items) via `EnhancementBatchPhase394Registrar` (aspm-lineage-graph-batch-e-release-train-freeze…).
+
+
+**Wave 952 (shipped):** **Dedicated deepen batch Phase 395** — E4156–E4166 (11 items) via `EnhancementBatchPhase395Registrar` (aspm-owner-load-balance-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 953 (shipped):** **Dedicated deepen batch Phase 396** — E4167–E4177 (11 items) via `EnhancementBatchPhase396Registrar` (aspm-holiday-sla-batch-g-exception-aging-board…).
+
+
+**Wave 954 (shipped):** **Dedicated deepen batch Phase 397** — E4178–E4188 (11 items) via `EnhancementBatchPhase397Registrar` (aspm-quarantine-aging-batch-h-quarantine-alerts…).
+
+
+**Wave 955 (shipped):** **Dedicated deepen batch Phase 398** — E4189–E4199 (11 items) via `EnhancementBatchPhase398Registrar` (aspm-family-sku-rollup-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 956 (shipped):** **Dedicated deepen batch Phase 399** — E4200–E4210 (11 items) via `EnhancementBatchPhase399Registrar` (aspm-ci-explainability-batch-j-ga-readiness-free…).
+
+
+**Wave 957 (shipped):** **Dedicated deepen batch Phase 400** — E4211–E4221 (11 items) via `EnhancementBatchPhase400Registrar` (aspm-reopen-narrative-batch-a-deepen-cues…).
+
+
+**Wave 958 (shipped):** **Dedicated deepen batch Phase 401** — E4222–E4232 (11 items) via `EnhancementBatchPhase401Registrar` (aspm-mttd-board-batch-b-completeness-ci…).
+
+
+**Wave 959 (shipped):** **Dedicated deepen batch Phase 402** — E4233–E4243 (11 items) via `EnhancementBatchPhase402Registrar` (aspm-release-freeze-batch-c-dual-control-queue…).
+
+
+**Wave 960 (shipped):** **Dedicated deepen batch Phase 403** — E4244–E4254 (11 items) via `EnhancementBatchPhase403Registrar` (aspm-triage-raci-batch-d-auditor-replay-pack…).
+
+
+**Wave 961 (shipped):** **Dedicated deepen batch Phase 404** — E4255–E4265 (11 items) via `EnhancementBatchPhase404Registrar` (sbom-sca-sbom-diff-noise-batch-e-release-train-f…).
+
+
+**Wave 962 (shipped):** **Dedicated deepen batch Phase 405** — E4266–E4276 (11 items) via `EnhancementBatchPhase405Registrar` (sbom-sca-vex-freshness-batch-f-kpi-sparkline-exp…).
+
+
+**Wave 963 (shipped):** **Dedicated deepen batch Phase 406** — E4277–E4287 (11 items) via `EnhancementBatchPhase406Registrar` (sbom-sca-license-conflict-batch-g-exception-agin…).
+
+
+**Wave 964 (shipped):** **Dedicated deepen batch Phase 407** — E4288–E4298 (11 items) via `EnhancementBatchPhase407Registrar` (sbom-sca-publish-cadence-batch-h-quarantine-aler…).
+
+
+**Wave 965 (shipped):** **Dedicated deepen batch Phase 408** — E4299–E4309 (11 items) via `EnhancementBatchPhase408Registrar` (sbom-sca-reachability-explain-batch-i-counsel-q-…).
+
+
+**Wave 966 (shipped):** **Dedicated deepen batch Phase 409** — E4310–E4320 (11 items) via `EnhancementBatchPhase409Registrar` (sbom-sca-component-alias-batch-j-ga-readiness-fr…).
+
+
+**Wave 967 (shipped):** **Dedicated deepen batch Phase 410** — E4321–E4331 (11 items) via `EnhancementBatchPhase410Registrar` (sbom-sca-spdx-validate-batch-a-deepen-cues…).
+
+
+**Wave 968 (shipped):** **Dedicated deepen batch Phase 411** — E4332–E4342 (11 items) via `EnhancementBatchPhase411Registrar` (sbom-sca-quarantine-parse-batch-b-completeness-c…).
+
+
+**Wave 969 (shipped):** **Dedicated deepen batch Phase 412** — E4343–E4353 (11 items) via `EnhancementBatchPhase412Registrar` (sbom-sca-roundtrip-format-batch-c-dual-control-q…).
+
+
+**Wave 970 (shipped):** **Dedicated deepen batch Phase 413** — E4354–E4364 (11 items) via `EnhancementBatchPhase413Registrar` (sbom-sca-hash-chain-verify-batch-d-auditor-repla…).
+
+
+**Wave 971 (shipped):** **Dedicated deepen batch Phase 414** — E4365–E4375 (11 items) via `EnhancementBatchPhase414Registrar` (sbom-sca-allowlist-drift-batch-e-release-train-f…).
+
+
+**Wave 972 (shipped):** **Dedicated deepen batch Phase 415** — E4376–E4386 (11 items) via `EnhancementBatchPhase415Registrar` (sbom-sca-supplier-attestation-batch-f-kpi-sparkl…).
+
+
+**Wave 973 (shipped):** **Dedicated deepen batch Phase 416** — E4387–E4397 (11 items) via `EnhancementBatchPhase416Registrar` (sbom-sca-portal-badge-batch-g-exception-aging-bo…).
+
+
+**Wave 974 (shipped):** **Dedicated deepen batch Phase 417** — E4398–E4408 (11 items) via `EnhancementBatchPhase417Registrar` (sbom-sca-vex-dual-control-batch-h-quarantine-ale…).
+
+
+**Wave 975 (shipped):** **Dedicated deepen batch Phase 418** — E4409–E4419 (11 items) via `EnhancementBatchPhase418Registrar` (sbom-sca-criticality-tier-batch-i-counsel-q-a-st…).
+
+
+**Wave 976 (shipped):** **Dedicated deepen batch Phase 419** — E4420–E4430 (11 items) via `EnhancementBatchPhase419Registrar` (sbom-sca-false-positive-loop-batch-j-ga-readines…).
+
+
+**Wave 977 (shipped):** **Dedicated deepen batch Phase 420** — E4431–E4441 (11 items) via `EnhancementBatchPhase420Registrar` (sbom-sca-family-product-rollup-batch-a-deepen-cu…).
+
+
+**Wave 978 (shipped):** **Dedicated deepen batch Phase 421** — E4442–E4452 (11 items) via `EnhancementBatchPhase421Registrar` (sbom-sca-embargo-timer-batch-b-completeness-ci…).
+
+
+**Wave 979 (shipped):** **Dedicated deepen batch Phase 422** — E4453–E4463 (11 items) via `EnhancementBatchPhase422Registrar` (sbom-sca-inheritance-graph-batch-c-dual-control-…).
+
+
+**Wave 980 (shipped):** **Dedicated deepen batch Phase 423** — E4464–E4474 (11 items) via `EnhancementBatchPhase423Registrar` (sbom-sca-import-conflict-batch-d-auditor-replay-…).
+
+
+**Wave 981 (shipped):** **Dedicated deepen batch Phase 424** — E4475–E4485 (11 items) via `EnhancementBatchPhase424Registrar` (sbom-sca-license-binder-batch-e-release-train-fr…).
+
+
+**Wave 982 (shipped):** **Dedicated deepen batch Phase 425** — E4486–E4496 (11 items) via `EnhancementBatchPhase425Registrar` (sbom-sca-cve-flood-batch-f-kpi-sparkline-export…).
+
+
+**Wave 983 (shipped):** **Dedicated deepen batch Phase 426** — E4497–E4507 (11 items) via `EnhancementBatchPhase426Registrar` (sbom-sca-release-freeze-batch-g-exception-aging-…).
+
+
+**Wave 984 (shipped):** **Dedicated deepen batch Phase 427** — E4508–E4518 (11 items) via `EnhancementBatchPhase427Registrar` (supply-provenance-edge-batch-h-quarantine-alerts…).
+
+
+**Wave 985 (shipped):** **Dedicated deepen batch Phase 428** — E4519–E4529 (11 items) via `EnhancementBatchPhase428Registrar` (supply-supplier-tier-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 986 (shipped):** **Dedicated deepen batch Phase 429** — E4530–E4540 (11 items) via `EnhancementBatchPhase429Registrar` (supply-graph-path-noise-batch-j-ga-readiness-fre…).
+
+
+**Wave 987 (shipped):** **Dedicated deepen batch Phase 430** — E4541–E4551 (11 items) via `EnhancementBatchPhase430Registrar` (supply-third-party-intake-batch-a-deepen-cues…).
+
+
+**Wave 988 (shipped):** **Dedicated deepen batch Phase 431** — E4552–E4562 (11 items) via `EnhancementBatchPhase431Registrar` (supply-concentration-heatmap-batch-b-completenes…).
+
+
+**Wave 989 (shipped):** **Dedicated deepen batch Phase 432** — E4563–E4573 (11 items) via `EnhancementBatchPhase432Registrar` (supply-exit-plan-drill-batch-c-dual-control-queu…).
+
+
+**Wave 990 (shipped):** **Dedicated deepen batch Phase 433** — E4574–E4584 (11 items) via `EnhancementBatchPhase433Registrar` (supply-inheritance-graph-batch-d-auditor-replay-…).
+
+
+**Wave 991 (shipped):** **Dedicated deepen batch Phase 434** — E4585–E4595 (11 items) via `EnhancementBatchPhase434Registrar` (supply-diligence-questionnaire-batch-e-release-t…).
+
+
+**Wave 992 (shipped):** **Dedicated deepen batch Phase 435** — E4596–E4606 (11 items) via `EnhancementBatchPhase435Registrar` (supply-path-deny-list-batch-f-kpi-sparkline-expo…).
+
+
+**Wave 993 (shipped):** **Dedicated deepen batch Phase 436** — E4607–E4617 (11 items) via `EnhancementBatchPhase436Registrar` (supply-collision-detector-batch-g-exception-agin…).
+
+
+**Wave 994 (shipped):** **Dedicated deepen batch Phase 437** — E4618–E4628 (11 items) via `EnhancementBatchPhase437Registrar` (supply-incident-link-batch-h-quarantine-alerts…).
+
+
+**Wave 995 (shipped):** **Dedicated deepen batch Phase 438** — E4629–E4639 (11 items) via `EnhancementBatchPhase438Registrar` (supply-sla-breach-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 996 (shipped):** **Dedicated deepen batch Phase 439** — E4640–E4650 (11 items) via `EnhancementBatchPhase439Registrar` (supply-reachability-tabletop-batch-j-ga-readines…).
+
+
+**Wave 997 (shipped):** **Dedicated deepen batch Phase 440** — E4651–E4661 (11 items) via `EnhancementBatchPhase440Registrar` (supply-portal-badge-batch-a-deepen-cues…).
+
+
+**Wave 998 (shipped):** **Dedicated deepen batch Phase 441** — E4662–E4672 (11 items) via `EnhancementBatchPhase441Registrar` (supply-multi-hop-limit-batch-b-completeness-ci…).
+
+
+**Wave 999 (shipped):** **Dedicated deepen batch Phase 442** — E4673–E4683 (11 items) via `EnhancementBatchPhase442Registrar` (supply-contract-clause-batch-c-dual-control-queu…).
+
+
+**Wave 1000 (shipped):** **Dedicated deepen batch Phase 443** — E4684–E4694 (11 items) via `EnhancementBatchPhase443Registrar` (supply-training-attestation-batch-d-auditor-repl…).
+
+
+**Wave 1001 (shipped):** **Dedicated deepen batch Phase 444** — E4695–E4705 (11 items) via `EnhancementBatchPhase444Registrar` (supply-kpi-board-batch-e-release-train-freeze…).
+
+
+**Wave 1002 (shipped):** **Dedicated deepen batch Phase 445** — E4706–E4716 (11 items) via `EnhancementBatchPhase445Registrar` (supply-offline-import-batch-f-kpi-sparkline-expo…).
+
+
+**Wave 1003 (shipped):** **Dedicated deepen batch Phase 446** — E4717–E4727 (11 items) via `EnhancementBatchPhase446Registrar` (supply-hash-ledger-batch-g-exception-aging-board…).
+
+
+**Wave 1004 (shipped):** **Dedicated deepen batch Phase 447** — E4728–E4738 (11 items) via `EnhancementBatchPhase447Registrar` (supply-tag-migrate-batch-h-quarantine-alerts…).
+
+
+**Wave 1005 (shipped):** **Dedicated deepen batch Phase 448** — E4739–E4749 (11 items) via `EnhancementBatchPhase448Registrar` (supply-criticality-ci-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1006 (shipped):** **Dedicated deepen batch Phase 449** — E4750–E4760 (11 items) via `EnhancementBatchPhase449Registrar` (supply-auditor-replay-batch-j-ga-readiness-freez…).
+
+
+**Wave 1007 (shipped):** **Dedicated deepen batch Phase 450** — E4761–E4771 (11 items) via `EnhancementBatchPhase450Registrar` (cspm-kspm-namespace-ownership-batch-a-deepen-cue…).
+
+
+**Wave 1008 (shipped):** **Dedicated deepen batch Phase 451** — E4772–E4782 (11 items) via `EnhancementBatchPhase451Registrar` (cspm-kspm-benchmark-gap-batch-b-completeness-ci…).
+
+
+**Wave 1009 (shipped):** **Dedicated deepen batch Phase 452** — E4783–E4793 (11 items) via `EnhancementBatchPhase452Registrar` (cspm-kspm-admission-dry-run-batch-c-dual-control…).
+
+
+**Wave 1010 (shipped):** **Dedicated deepen batch Phase 453** — E4794–E4804 (11 items) via `EnhancementBatchPhase453Registrar` (cspm-kspm-rbac-overprivilege-batch-d-auditor-rep…).
+
+
+**Wave 1011 (shipped):** **Dedicated deepen batch Phase 454** — E4805–E4815 (11 items) via `EnhancementBatchPhase454Registrar` (cspm-kspm-secret-age-policy-batch-e-release-trai…).
+
+
+**Wave 1012 (shipped):** **Dedicated deepen batch Phase 455** — E4816–E4826 (11 items) via `EnhancementBatchPhase455Registrar` (cspm-kspm-resource-quota-batch-f-kpi-sparkline-e…).
+
+
+**Wave 1013 (shipped):** **Dedicated deepen batch Phase 456** — E4827–E4837 (11 items) via `EnhancementBatchPhase456Registrar` (cspm-kspm-privileged-pod-batch-g-exception-aging…).
+
+
+**Wave 1014 (shipped):** **Dedicated deepen batch Phase 457** — E4838–E4848 (11 items) via `EnhancementBatchPhase457Registrar` (cspm-kspm-multi-account-rollup-batch-h-quarantin…).
+
+
+**Wave 1015 (shipped):** **Dedicated deepen batch Phase 458** — E4849–E4859 (11 items) via `EnhancementBatchPhase458Registrar` (cspm-kspm-image-provenance-batch-i-counsel-q-a-s…).
+
+
+**Wave 1016 (shipped):** **Dedicated deepen batch Phase 459** — E4860–E4870 (11 items) via `EnhancementBatchPhase459Registrar` (cspm-kspm-tag-migrate-batch-j-ga-readiness-freez…).
+
+
+**Wave 1017 (shipped):** **Dedicated deepen batch Phase 460** — E4871–E4881 (11 items) via `EnhancementBatchPhase460Registrar` (cspm-kspm-residency-pin-ci-batch-a-deepen-cues…).
+
+
+**Wave 1018 (shipped):** **Dedicated deepen batch Phase 461** — E4882–E4892 (11 items) via `EnhancementBatchPhase461Registrar` (cspm-kspm-quarantine-aging-batch-b-completeness-…).
+
+
+**Wave 1019 (shipped):** **Dedicated deepen batch Phase 462** — E4893–E4903 (11 items) via `EnhancementBatchPhase462Registrar` (cspm-kspm-asset-criticality-batch-c-dual-control…).
+
+
+**Wave 1020 (shipped):** **Dedicated deepen batch Phase 463** — E4904–E4914 (11 items) via `EnhancementBatchPhase463Registrar` (cspm-kspm-network-policy-gap-batch-d-auditor-rep…).
+
+
+**Wave 1021 (shipped):** **Dedicated deepen batch Phase 464** — E4915–E4925 (11 items) via `EnhancementBatchPhase464Registrar` (cspm-kspm-waive-dual-control-batch-e-release-tra…).
+
+
+**Wave 1022 (shipped):** **Dedicated deepen batch Phase 465** — E4926–E4936 (11 items) via `EnhancementBatchPhase465Registrar` (cspm-kspm-export-budget-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 1023 (shipped):** **Dedicated deepen batch Phase 466** — E4937–E4947 (11 items) via `EnhancementBatchPhase466Registrar` (cspm-kspm-tabletop-scoring-batch-g-exception-agi…).
+
+
+**Wave 1024 (shipped):** **Dedicated deepen batch Phase 467** — E4948–E4958 (11 items) via `EnhancementBatchPhase467Registrar` (cspm-kspm-platform-raci-batch-h-quarantine-alert…).
+
+
+**Wave 1025 (shipped):** **Dedicated deepen batch Phase 468** — E4959–E4969 (11 items) via `EnhancementBatchPhase468Registrar` (cspm-kspm-false-positive-loop-batch-i-counsel-q-…).
+
+
+**Wave 1026 (shipped):** **Dedicated deepen batch Phase 469** — E4970–E4980 (11 items) via `EnhancementBatchPhase469Registrar` (cspm-kspm-change-cab-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1027 (shipped):** **Dedicated deepen batch Phase 470** — E4981–E4991 (11 items) via `EnhancementBatchPhase470Registrar` (cspm-kspm-psa-migration-batch-a-deepen-cues…).
+
+
+**Wave 1028 (shipped):** **Dedicated deepen batch Phase 471** — E4992–E5002 (11 items) via `EnhancementBatchPhase471Registrar` (cspm-kspm-mock-drill-batch-b-completeness-ci…).
+
+
+**Wave 1029 (shipped):** **Dedicated deepen batch Phase 472** — E5003–E5013 (11 items) via `EnhancementBatchPhase472Registrar` (runtime-aspm-correlation-batch-c-dual-control-qu…).
+
+
+**Wave 1030 (shipped):** **Dedicated deepen batch Phase 473** — E5014–E5024 (11 items) via `EnhancementBatchPhase473Registrar` (runtime-alert-flood-batch-d-auditor-replay-pack…).
+
+
+**Wave 1031 (shipped):** **Dedicated deepen batch Phase 474** — E5025–E5035 (11 items) via `EnhancementBatchPhase474Registrar` (runtime-process-lineage-batch-e-release-train-fr…).
+
+
+**Wave 1032 (shipped):** **Dedicated deepen batch Phase 475** — E5036–E5046 (11 items) via `EnhancementBatchPhase475Registrar` (runtime-correlation-confidence-batch-f-kpi-spark…).
+
+
+**Wave 1033 (shipped):** **Dedicated deepen batch Phase 476** — E5047–E5057 (11 items) via `EnhancementBatchPhase476Registrar` (runtime-syscall-noise-batch-g-exception-aging-bo…).
+
+
+**Wave 1034 (shipped):** **Dedicated deepen batch Phase 477** — E5058–E5068 (11 items) via `EnhancementBatchPhase477Registrar` (runtime-acknowledge-queue-batch-h-quarantine-ale…).
+
+
+**Wave 1035 (shipped):** **Dedicated deepen batch Phase 478** — E5069–E5079 (11 items) via `EnhancementBatchPhase478Registrar` (runtime-enrichment-trust-batch-i-counsel-q-a-stu…).
+
+
+**Wave 1036 (shipped):** **Dedicated deepen batch Phase 479** — E5080–E5090 (11 items) via `EnhancementBatchPhase479Registrar` (runtime-namespace-playbook-batch-j-ga-readiness-…).
+
+
+**Wave 1037 (shipped):** **Dedicated deepen batch Phase 480** — E5091–E5101 (11 items) via `EnhancementBatchPhase480Registrar` (runtime-offline-import-batch-a-deepen-cues…).
+
+
+**Wave 1038 (shipped):** **Dedicated deepen batch Phase 481** — E5102–E5112 (11 items) via `EnhancementBatchPhase481Registrar` (runtime-exception-aging-batch-b-completeness-ci…).
+
+
+**Wave 1039 (shipped):** **Dedicated deepen batch Phase 482** — E5113–E5123 (11 items) via `EnhancementBatchPhase482Registrar` (runtime-portal-badge-batch-c-dual-control-queue…).
+
+
+**Wave 1040 (shipped):** **Dedicated deepen batch Phase 483** — E5124–E5134 (11 items) via `EnhancementBatchPhase483Registrar` (runtime-export-budget-batch-d-auditor-replay-pac…).
+
+
+**Wave 1041 (shipped):** **Dedicated deepen batch Phase 484** — E5135–E5145 (11 items) via `EnhancementBatchPhase484Registrar` (runtime-counsel-binder-batch-e-release-train-fre…).
+
+
+**Wave 1042 (shipped):** **Dedicated deepen batch Phase 485** — E5146–E5156 (11 items) via `EnhancementBatchPhase485Registrar` (runtime-holiday-sla-batch-f-kpi-sparkline-export…).
+
+
+**Wave 1043 (shipped):** **Dedicated deepen batch Phase 486** — E5157–E5167 (11 items) via `EnhancementBatchPhase486Registrar` (runtime-false-positive-loop-batch-g-exception-ag…).
+
+
+**Wave 1044 (shipped):** **Dedicated deepen batch Phase 487** — E5168–E5178 (11 items) via `EnhancementBatchPhase487Registrar` (runtime-retention-calendar-batch-h-quarantine-al…).
+
+
+**Wave 1045 (shipped):** **Dedicated deepen batch Phase 488** — E5179–E5189 (11 items) via `EnhancementBatchPhase488Registrar` (runtime-owner-load-balance-batch-i-counsel-q-a-s…).
+
+
+**Wave 1046 (shipped):** **Dedicated deepen batch Phase 489** — E5190–E5200 (11 items) via `EnhancementBatchPhase489Registrar` (runtime-multi-language-notice-batch-j-ga-readine…).
+
+
+**Wave 1047 (shipped):** **Dedicated deepen batch Phase 490** — E5201–E5211 (11 items) via `EnhancementBatchPhase490Registrar` (runtime-after-action-batch-a-deepen-cues…).
+
+
+**Wave 1048 (shipped):** **Dedicated deepen batch Phase 491** — E5212–E5222 (11 items) via `EnhancementBatchPhase491Registrar` (runtime-quarantine-aging-batch-b-completeness-ci…).
+
+
+**Wave 1049 (shipped):** **Dedicated deepen batch Phase 492** — E5223–E5233 (11 items) via `EnhancementBatchPhase492Registrar` (runtime-family-app-rollup-batch-c-dual-control-q…).
+
+
+**Wave 1050 (shipped):** **Dedicated deepen batch Phase 493** — E5234–E5244 (11 items) via `EnhancementBatchPhase493Registrar` (runtime-buyer-diligence-batch-d-auditor-replay-p…).
+
+
+**Wave 1051 (shipped):** **Dedicated deepen batch Phase 494** — E5245–E5255 (11 items) via `EnhancementBatchPhase494Registrar` (runtime-backlog-burn-down-batch-e-release-train-…).
+
+
+**Wave 1052 (shipped):** **Dedicated deepen batch Phase 495** — E5256–E5266 (11 items) via `EnhancementBatchPhase495Registrar` (ci-dx-pr-annotation-noise-batch-f-kpi-sparkline-…).
+
+
+**Wave 1053 (shipped):** **Dedicated deepen batch Phase 496** — E5267–E5277 (11 items) via `EnhancementBatchPhase496Registrar` (ci-dx-cache-warm-batch-g-exception-aging-board…).
+
+
+**Wave 1054 (shipped):** **Dedicated deepen batch Phase 497** — E5278–E5288 (11 items) via `EnhancementBatchPhase497Registrar` (ci-dx-fix-hint-library-batch-h-quarantine-alerts…).
+
+
+**Wave 1055 (shipped):** **Dedicated deepen batch Phase 498** — E5289–E5299 (11 items) via `EnhancementBatchPhase498Registrar` (ci-dx-gate-explainability-batch-i-counsel-q-a-st…).
+
+
+**Wave 1056 (shipped):** **Dedicated deepen batch Phase 499** — E5300–E5310 (11 items) via `EnhancementBatchPhase499Registrar` (ci-dx-flaky-gate-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1057 (shipped):** **Dedicated deepen batch Phase 500** — E5311–E5321 (11 items) via `EnhancementBatchPhase500Registrar` (ci-dx-monorepo-rollup-batch-a-deepen-cues…).
+
+
+**Wave 1058 (shipped):** **Dedicated deepen batch Phase 501** — E5322–E5332 (11 items) via `EnhancementBatchPhase501Registrar` (ci-dx-runner-health-batch-b-completeness-ci…).
+
+
+**Wave 1059 (shipped):** **Dedicated deepen batch Phase 502** — E5333–E5343 (11 items) via `EnhancementBatchPhase502Registrar` (ci-dx-developer-sla-batch-c-dual-control-queue…).
+
+
+**Wave 1060 (shipped):** **Dedicated deepen batch Phase 503** — E5344–E5354 (11 items) via `EnhancementBatchPhase503Registrar` (ci-dx-fix-verify-evidence-batch-d-auditor-replay…).
+
+
+**Wave 1061 (shipped):** **Dedicated deepen batch Phase 504** — E5355–E5365 (11 items) via `EnhancementBatchPhase504Registrar` (ci-dx-ownership-suggest-batch-e-release-train-fr…).
+
+
+**Wave 1062 (shipped):** **Dedicated deepen batch Phase 505** — E5366–E5376 (11 items) via `EnhancementBatchPhase505Registrar` (ci-dx-training-attestation-batch-f-kpi-sparkline…).
+
+
+**Wave 1063 (shipped):** **Dedicated deepen batch Phase 506** — E5377–E5387 (11 items) via `EnhancementBatchPhase506Registrar` (ci-dx-exception-aging-batch-g-exception-aging-bo…).
+
+
+**Wave 1064 (shipped):** **Dedicated deepen batch Phase 507** — E5388–E5398 (11 items) via `EnhancementBatchPhase507Registrar` (ci-dx-tabletop-inject-batch-h-quarantine-alerts…).
+
+
+**Wave 1065 (shipped):** **Dedicated deepen batch Phase 508** — E5399–E5409 (11 items) via `EnhancementBatchPhase508Registrar` (ci-dx-portal-badge-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1066 (shipped):** **Dedicated deepen batch Phase 509** — E5410–E5420 (11 items) via `EnhancementBatchPhase509Registrar` (ci-dx-export-budget-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1067 (shipped):** **Dedicated deepen batch Phase 510** — E5421–E5431 (11 items) via `EnhancementBatchPhase510Registrar` (ci-dx-false-positive-loop-batch-a-deepen-cues…).
+
+
+**Wave 1068 (shipped):** **Dedicated deepen batch Phase 511** — E5432–E5442 (11 items) via `EnhancementBatchPhase511Registrar` (ci-dx-retention-calendar-batch-b-completeness-ci…).
+
+
+**Wave 1069 (shipped):** **Dedicated deepen batch Phase 512** — E5443–E5453 (11 items) via `EnhancementBatchPhase512Registrar` (ci-dx-multi-language-batch-c-dual-control-queue…).
+
+
+**Wave 1070 (shipped):** **Dedicated deepen batch Phase 513** — E5454–E5464 (11 items) via `EnhancementBatchPhase513Registrar` (ci-dx-app-team-raci-batch-d-auditor-replay-pack…).
+
+
+**Wave 1071 (shipped):** **Dedicated deepen batch Phase 514** — E5465–E5475 (11 items) via `EnhancementBatchPhase514Registrar` (ci-dx-tag-migrate-batch-e-release-train-freeze…).
+
+
+**Wave 1072 (shipped):** **Dedicated deepen batch Phase 515** — E5476–E5486 (11 items) via `EnhancementBatchPhase515Registrar` (ci-dx-checksum-ledger-batch-f-kpi-sparkline-expo…).
+
+
+**Wave 1073 (shipped):** **Dedicated deepen batch Phase 516** — E5487–E5497 (11 items) via `EnhancementBatchPhase516Registrar` (ci-dx-after-action-batch-g-exception-aging-board…).
+
+
+**Wave 1074 (shipped):** **Dedicated deepen batch Phase 517** — E5498–E5508 (11 items) via `EnhancementBatchPhase517Registrar` (ci-dx-fix-hint-a-b-batch-h-quarantine-alerts…).
+
+
+**Wave 1075 (shipped):** **Dedicated deepen batch Phase 518** — E5509–E5519 (11 items) via `EnhancementBatchPhase518Registrar` (policy-policy-pack-pin-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1076 (shipped):** **Dedicated deepen batch Phase 519** — E5520–E5530 (11 items) via `EnhancementBatchPhase519Registrar` (policy-failon-explain-batch-j-ga-readiness-freez…).
+
+
+**Wave 1077 (shipped):** **Dedicated deepen batch Phase 520** — E5531–E5541 (11 items) via `EnhancementBatchPhase520Registrar` (policy-rego-noise-batch-a-deepen-cues…).
+
+
+**Wave 1078 (shipped):** **Dedicated deepen batch Phase 521** — E5542–E5552 (11 items) via `EnhancementBatchPhase521Registrar` (policy-alias-collision-batch-b-completeness-ci…).
+
+
+**Wave 1079 (shipped):** **Dedicated deepen batch Phase 522** — E5553–E5563 (11 items) via `EnhancementBatchPhase522Registrar` (policy-waive-analytics-batch-c-dual-control-queu…).
+
+
+**Wave 1080 (shipped):** **Dedicated deepen batch Phase 523** — E5564–E5574 (11 items) via `EnhancementBatchPhase523Registrar` (policy-enh-range-planner-batch-d-auditor-replay-…).
+
+
+**Wave 1081 (shipped):** **Dedicated deepen batch Phase 524** — E5575–E5585 (11 items) via `EnhancementBatchPhase524Registrar` (policy-pack-import-conflict-batch-e-release-trai…).
+
+
+**Wave 1082 (shipped):** **Dedicated deepen batch Phase 525** — E5586–E5596 (11 items) via `EnhancementBatchPhase525Registrar` (policy-kyverno-conflict-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 1083 (shipped):** **Dedicated deepen batch Phase 526** — E5597–E5607 (11 items) via `EnhancementBatchPhase526Registrar` (policy-gate-holiday-sla-batch-g-exception-aging-…).
+
+
+**Wave 1084 (shipped):** **Dedicated deepen batch Phase 527** — E5608–E5618 (11 items) via `EnhancementBatchPhase527Registrar` (policy-portal-badge-batch-h-quarantine-alerts…).
+
+
+**Wave 1085 (shipped):** **Dedicated deepen batch Phase 528** — E5619–E5629 (11 items) via `EnhancementBatchPhase528Registrar` (policy-export-budget-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1086 (shipped):** **Dedicated deepen batch Phase 529** — E5630–E5640 (11 items) via `EnhancementBatchPhase529Registrar` (policy-counsel-binder-batch-j-ga-readiness-freez…).
+
+
+**Wave 1087 (shipped):** **Dedicated deepen batch Phase 530** — E5641–E5651 (11 items) via `EnhancementBatchPhase530Registrar` (policy-exception-aging-batch-a-deepen-cues…).
+
+
+**Wave 1088 (shipped):** **Dedicated deepen batch Phase 531** — E5652–E5662 (11 items) via `EnhancementBatchPhase531Registrar` (policy-multi-language-batch-b-completeness-ci…).
+
+
+**Wave 1089 (shipped):** **Dedicated deepen batch Phase 532** — E5663–E5673 (11 items) via `EnhancementBatchPhase532Registrar` (policy-platform-raci-batch-c-dual-control-queue…).
+
+
+**Wave 1090 (shipped):** **Dedicated deepen batch Phase 533** — E5674–E5684 (11 items) via `EnhancementBatchPhase533Registrar` (policy-tag-migrate-batch-d-auditor-replay-pack…).
+
+
+**Wave 1091 (shipped):** **Dedicated deepen batch Phase 534** — E5685–E5695 (11 items) via `EnhancementBatchPhase534Registrar` (policy-checksum-ledger-batch-e-release-train-fre…).
+
+
+**Wave 1092 (shipped):** **Dedicated deepen batch Phase 535** — E5696–E5706 (11 items) via `EnhancementBatchPhase535Registrar` (policy-training-attestation-batch-f-kpi-sparklin…).
+
+
+**Wave 1093 (shipped):** **Dedicated deepen batch Phase 536** — E5707–E5717 (11 items) via `EnhancementBatchPhase536Registrar` (policy-after-action-batch-g-exception-aging-boar…).
+
+
+**Wave 1094 (shipped):** **Dedicated deepen batch Phase 537** — E5718–E5728 (11 items) via `EnhancementBatchPhase537Registrar` (policy-quarantine-aging-batch-h-quarantine-alert…).
+
+
+**Wave 1095 (shipped):** **Dedicated deepen batch Phase 538** — E5729–E5739 (11 items) via `EnhancementBatchPhase538Registrar` (policy-buyer-diligence-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1096 (shipped):** **Dedicated deepen batch Phase 539** — E5740–E5750 (11 items) via `EnhancementBatchPhase539Registrar` (policy-runtime-correlation-batch-j-ga-readiness-…).
+
+
+**Wave 1097 (shipped):** **Dedicated deepen batch Phase 540** — E5751–E5761 (11 items) via `EnhancementBatchPhase540Registrar` (portal-public-badge-stale-batch-a-deepen-cues…).
+
+
+**Wave 1098 (shipped):** **Dedicated deepen batch Phase 541** — E5762–E5772 (11 items) via `EnhancementBatchPhase541Registrar` (portal-language-pack-batch-b-completeness-ci…).
+
+
+**Wave 1099 (shipped):** **Dedicated deepen batch Phase 542** — E5773–E5783 (11 items) via `EnhancementBatchPhase542Registrar` (portal-customer-notice-batch-c-dual-control-queu…).
+
+
+**Wave 1100 (shipped):** **Dedicated deepen batch Phase 543** — E5784–E5794 (11 items) via `EnhancementBatchPhase543Registrar` (portal-doc-qr-freshness-batch-d-auditor-replay-p…).
+
+
+**Wave 1101 (shipped):** **Dedicated deepen batch Phase 544** — E5795–E5805 (11 items) via `EnhancementBatchPhase544Registrar` (portal-cvd-public-status-batch-e-release-train-f…).
+
+
+**Wave 1102 (shipped):** **Dedicated deepen batch Phase 545** — E5806–E5816 (11 items) via `EnhancementBatchPhase545Registrar` (portal-sbom-publish-link-batch-f-kpi-sparkline-e…).
+
+
+**Wave 1103 (shipped):** **Dedicated deepen batch Phase 546** — E5817–E5827 (11 items) via `EnhancementBatchPhase546Registrar` (portal-support-badge-sync-batch-g-exception-agin…).
+
+
+**Wave 1104 (shipped):** **Dedicated deepen batch Phase 547** — E5828–E5838 (11 items) via `EnhancementBatchPhase547Registrar` (portal-visit-sparkline-batch-h-quarantine-alerts…).
+
+
+**Wave 1105 (shipped):** **Dedicated deepen batch Phase 548** — E5839–E5849 (11 items) via `EnhancementBatchPhase548Registrar` (portal-offline-cache-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1106 (shipped):** **Dedicated deepen batch Phase 549** — E5850–E5860 (11 items) via `EnhancementBatchPhase549Registrar` (portal-sku-family-rollup-batch-j-ga-readiness-fr…).
+
+
+**Wave 1107 (shipped):** **Dedicated deepen batch Phase 550** — E5861–E5871 (11 items) via `EnhancementBatchPhase550Registrar` (portal-tabletop-inject-batch-a-deepen-cues…).
+
+
+**Wave 1108 (shipped):** **Dedicated deepen batch Phase 551** — E5872–E5882 (11 items) via `EnhancementBatchPhase551Registrar` (portal-faq-localization-batch-b-completeness-ci…).
+
+
+**Wave 1109 (shipped):** **Dedicated deepen batch Phase 552** — E5883–E5893 (11 items) via `EnhancementBatchPhase552Registrar` (portal-export-budget-batch-c-dual-control-queue…).
+
+
+**Wave 1110 (shipped):** **Dedicated deepen batch Phase 553** — E5894–E5904 (11 items) via `EnhancementBatchPhase553Registrar` (portal-counsel-stubs-batch-d-auditor-replay-pack…).
+
+
+**Wave 1111 (shipped):** **Dedicated deepen batch Phase 554** — E5905–E5915 (11 items) via `EnhancementBatchPhase554Registrar` (portal-false-positive-loop-batch-e-release-train…).
+
+
+**Wave 1112 (shipped):** **Dedicated deepen batch Phase 555** — E5916–E5926 (11 items) via `EnhancementBatchPhase555Registrar` (portal-retention-calendar-batch-f-kpi-sparkline-…).
+
+
+**Wave 1113 (shipped):** **Dedicated deepen batch Phase 556** — E5927–E5937 (11 items) via `EnhancementBatchPhase556Registrar` (portal-portal-ops-raci-batch-g-exception-aging-b…).
+
+
+**Wave 1114 (shipped):** **Dedicated deepen batch Phase 557** — E5938–E5948 (11 items) via `EnhancementBatchPhase557Registrar` (portal-tag-migrate-batch-h-quarantine-alerts…).
+
+
+**Wave 1115 (shipped):** **Dedicated deepen batch Phase 558** — E5949–E5959 (11 items) via `EnhancementBatchPhase558Registrar` (portal-checksum-ledger-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1116 (shipped):** **Dedicated deepen batch Phase 559** — E5960–E5970 (11 items) via `EnhancementBatchPhase559Registrar` (portal-training-attestation-batch-j-ga-readiness…).
+
+
+**Wave 1117 (shipped):** **Dedicated deepen batch Phase 560** — E5971–E5981 (11 items) via `EnhancementBatchPhase560Registrar` (portal-quarantine-aging-batch-a-deepen-cues…).
+
+
+**Wave 1118 (shipped):** **Dedicated deepen batch Phase 561** — E5982–E5992 (11 items) via `EnhancementBatchPhase561Registrar` (portal-buyer-diligence-batch-b-completeness-ci…).
+
+
+**Wave 1119 (shipped):** **Dedicated deepen batch Phase 562** — E5993–E6003 (11 items) via `EnhancementBatchPhase562Registrar` (portal-readiness-freeze-batch-c-dual-control-que…).
+
+
+**Wave 1120 (shipped):** **Dedicated deepen batch Phase 563** — E6004–E6014 (11 items) via `EnhancementBatchPhase563Registrar` (counsel-binder-version-pin-batch-d-auditor-repla…).
+
+
+**Wave 1121 (shipped):** **Dedicated deepen batch Phase 564** — E6015–E6025 (11 items) via `EnhancementBatchPhase564Registrar` (counsel-authority-q-a-batch-e-release-train-free…).
+
+
+**Wave 1122 (shipped):** **Dedicated deepen batch Phase 565** — E6026–E6036 (11 items) via `EnhancementBatchPhase565Registrar` (counsel-privilege-log-batch-f-kpi-sparkline-expo…).
+
+
+**Wave 1123 (shipped):** **Dedicated deepen batch Phase 566** — E6037–E6047 (11 items) via `EnhancementBatchPhase566Registrar` (counsel-handoff-zip-batch-g-exception-aging-boar…).
+
+
+**Wave 1124 (shipped):** **Dedicated deepen batch Phase 567** — E6048–E6058 (11 items) via `EnhancementBatchPhase567Registrar` (counsel-work-product-marker-batch-h-quarantine-a…).
+
+
+**Wave 1125 (shipped):** **Dedicated deepen batch Phase 568** — E6059–E6069 (11 items) via `EnhancementBatchPhase568Registrar` (counsel-matter-rollup-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1126 (shipped):** **Dedicated deepen batch Phase 569** — E6070–E6080 (11 items) via `EnhancementBatchPhase569Registrar` (counsel-redaction-checklist-batch-j-ga-readiness…).
+
+
+**Wave 1127 (shipped):** **Dedicated deepen batch Phase 570** — E6081–E6091 (11 items) via `EnhancementBatchPhase570Registrar` (counsel-nis2-dora-selector-batch-a-deepen-cues…).
+
+
+**Wave 1128 (shipped):** **Dedicated deepen batch Phase 571** — E6092–E6102 (11 items) via `EnhancementBatchPhase571Registrar` (counsel-chain-of-custody-batch-b-completeness-ci…).
+
+
+**Wave 1129 (shipped):** **Dedicated deepen batch Phase 572** — E6103–E6113 (11 items) via `EnhancementBatchPhase572Registrar` (counsel-approve-dual-control-batch-c-dual-contro…).
+
+
+**Wave 1130 (shipped):** **Dedicated deepen batch Phase 573** — E6114–E6124 (11 items) via `EnhancementBatchPhase573Registrar` (counsel-tabletop-inject-batch-d-auditor-replay-p…).
+
+
+**Wave 1131 (shipped):** **Dedicated deepen batch Phase 574** — E6125–E6135 (11 items) via `EnhancementBatchPhase574Registrar` (counsel-export-retention-batch-e-release-train-f…).
+
+
+**Wave 1132 (shipped):** **Dedicated deepen batch Phase 575** — E6136–E6146 (11 items) via `EnhancementBatchPhase575Registrar` (counsel-portal-badge-batch-f-kpi-sparkline-expor…).
+
+
+**Wave 1133 (shipped):** **Dedicated deepen batch Phase 576** — E6147–E6157 (11 items) via `EnhancementBatchPhase576Registrar` (counsel-false-positive-loop-batch-g-exception-ag…).
+
+
+**Wave 1134 (shipped):** **Dedicated deepen batch Phase 577** — E6158–E6168 (11 items) via `EnhancementBatchPhase577Registrar` (counsel-multi-language-batch-h-quarantine-alerts…).
+
+
+**Wave 1135 (shipped):** **Dedicated deepen batch Phase 578** — E6169–E6179 (11 items) via `EnhancementBatchPhase578Registrar` (counsel-liaison-raci-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1136 (shipped):** **Dedicated deepen batch Phase 579** — E6180–E6190 (11 items) via `EnhancementBatchPhase579Registrar` (counsel-tag-migrate-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1137 (shipped):** **Dedicated deepen batch Phase 580** — E6191–E6201 (11 items) via `EnhancementBatchPhase580Registrar` (counsel-training-attestation-batch-a-deepen-cues…).
+
+
+**Wave 1138 (shipped):** **Dedicated deepen batch Phase 581** — E6202–E6212 (11 items) via `EnhancementBatchPhase581Registrar` (counsel-after-action-batch-b-completeness-ci…).
+
+
+**Wave 1139 (shipped):** **Dedicated deepen batch Phase 582** — E6213–E6223 (11 items) via `EnhancementBatchPhase582Registrar` (counsel-quarantine-aging-batch-c-dual-control-qu…).
+
+
+**Wave 1140 (shipped):** **Dedicated deepen batch Phase 583** — E6224–E6234 (11 items) via `EnhancementBatchPhase583Registrar` (counsel-buyer-diligence-batch-d-auditor-replay-p…).
+
+
+**Wave 1141 (shipped):** **Dedicated deepen batch Phase 584** — E6235–E6245 (11 items) via `EnhancementBatchPhase584Registrar` (counsel-holiday-sla-batch-e-release-train-freeze…).
+
+
+**Wave 1142 (shipped):** **Dedicated deepen batch Phase 585** — E6246–E6256 (11 items) via `EnhancementBatchPhase585Registrar` (counsel-readiness-freeze-batch-f-kpi-sparkline-e…).
+
+
+**Wave 1143 (shipped):** **Dedicated deepen batch Phase 586** — E6257–E6267 (11 items) via `EnhancementBatchPhase586Registrar` (mssp-lite-tenant-template-share-batch-g-exceptio…).
+
+
+**Wave 1144 (shipped):** **Dedicated deepen batch Phase 587** — E6268–E6278 (11 items) via `EnhancementBatchPhase587Registrar` (mssp-lite-isolation-checklist-batch-h-quarantine…).
+
+
+**Wave 1145 (shipped):** **Dedicated deepen batch Phase 588** — E6279–E6289 (11 items) via `EnhancementBatchPhase588Registrar` (mssp-lite-quota-budget-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1146 (shipped):** **Dedicated deepen batch Phase 589** — E6290–E6300 (11 items) via `EnhancementBatchPhase589Registrar` (mssp-lite-onboard-kpi-batch-j-ga-readiness-freez…).
+
+
+**Wave 1147 (shipped):** **Dedicated deepen batch Phase 590** — E6301–E6311 (11 items) via `EnhancementBatchPhase590Registrar` (mssp-lite-air-gap-profile-batch-a-deepen-cues…).
+
+
+**Wave 1148 (shipped):** **Dedicated deepen batch Phase 591** — E6312–E6322 (11 items) via `EnhancementBatchPhase591Registrar` (mssp-lite-residency-per-tenant-batch-b-completen…).
+
+
+**Wave 1149 (shipped):** **Dedicated deepen batch Phase 592** — E6323–E6333 (11 items) via `EnhancementBatchPhase592Registrar` (mssp-lite-invite-dual-control-batch-c-dual-contr…).
+
+
+**Wave 1150 (shipped):** **Dedicated deepen batch Phase 593** — E6334–E6344 (11 items) via `EnhancementBatchPhase593Registrar` (mssp-lite-managed-ops-raci-batch-d-auditor-repla…).
+
+
+**Wave 1151 (shipped):** **Dedicated deepen batch Phase 594** — E6345–E6355 (11 items) via `EnhancementBatchPhase594Registrar` (mssp-lite-template-conflict-batch-e-release-trai…).
+
+
+**Wave 1152 (shipped):** **Dedicated deepen batch Phase 595** — E6356–E6366 (11 items) via `EnhancementBatchPhase595Registrar` (mssp-lite-rollup-sparkline-batch-f-kpi-sparkline…).
+
+
+**Wave 1153 (shipped):** **Dedicated deepen batch Phase 596** — E6367–E6377 (11 items) via `EnhancementBatchPhase596Registrar` (mssp-lite-tabletop-inject-batch-g-exception-agin…).
+
+
+**Wave 1154 (shipped):** **Dedicated deepen batch Phase 597** — E6378–E6388 (11 items) via `EnhancementBatchPhase597Registrar` (mssp-lite-export-budget-batch-h-quarantine-alert…).
+
+
+**Wave 1155 (shipped):** **Dedicated deepen batch Phase 598** — E6389–E6399 (11 items) via `EnhancementBatchPhase598Registrar` (mssp-lite-portal-badge-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1156 (shipped):** **Dedicated deepen batch Phase 599** — E6400–E6410 (11 items) via `EnhancementBatchPhase599Registrar` (mssp-lite-false-positive-loop-batch-j-ga-readine…).
+
+
+**Wave 1157 (shipped):** **Dedicated deepen batch Phase 600** — E6411–E6421 (11 items) via `EnhancementBatchPhase600Registrar` (mssp-lite-multi-language-batch-a-deepen-cues…).
+
+
+**Wave 1158 (shipped):** **Dedicated deepen batch Phase 601** — E6422–E6432 (11 items) via `EnhancementBatchPhase601Registrar` (mssp-lite-tag-migrate-batch-b-completeness-ci…).
+
+
+**Wave 1159 (shipped):** **Dedicated deepen batch Phase 602** — E6433–E6443 (11 items) via `EnhancementBatchPhase602Registrar` (mssp-lite-checksum-ledger-batch-c-dual-control-q…).
+
+
+**Wave 1160 (shipped):** **Dedicated deepen batch Phase 603** — E6444–E6454 (11 items) via `EnhancementBatchPhase603Registrar` (mssp-lite-training-attestation-batch-d-auditor-r…).
+
+
+**Wave 1161 (shipped):** **Dedicated deepen batch Phase 604** — E6455–E6465 (11 items) via `EnhancementBatchPhase604Registrar` (mssp-lite-after-action-batch-e-release-train-fre…).
+
+
+**Wave 1162 (shipped):** **Dedicated deepen batch Phase 605** — E6466–E6476 (11 items) via `EnhancementBatchPhase605Registrar` (mssp-lite-quarantine-aging-batch-f-kpi-sparkline…).
+
+
+**Wave 1163 (shipped):** **Dedicated deepen batch Phase 606** — E6477–E6487 (11 items) via `EnhancementBatchPhase606Registrar` (mssp-lite-buyer-diligence-batch-g-exception-agin…).
+
+
+**Wave 1164 (shipped):** **Dedicated deepen batch Phase 607** — E6488–E6498 (11 items) via `EnhancementBatchPhase607Registrar` (mssp-lite-holiday-sla-batch-h-quarantine-alerts…).
+
+
+**Wave 1165 (shipped):** **Dedicated deepen batch Phase 608** — E6499–E6509 (11 items) via `EnhancementBatchPhase608Registrar` (mssp-lite-readiness-freeze-batch-i-counsel-q-a-s…).
+
+
+**Wave 1166 (shipped):** **Dedicated deepen batch Phase 609** — E6510–E6520 (11 items) via `EnhancementBatchPhase609Registrar` (ops-platform-runbook-freshness-batch-j-ga-readin…).
+
+
+**Wave 1167 (shipped):** **Dedicated deepen batch Phase 610** — E6521–E6531 (11 items) via `EnhancementBatchPhase610Registrar` (ops-platform-connector-health-batch-a-deepen-cue…).
+
+
+**Wave 1168 (shipped):** **Dedicated deepen batch Phase 611** — E6532–E6542 (11 items) via `EnhancementBatchPhase611Registrar` (ops-platform-backup-verify-batch-b-completeness-…).
+
+
+**Wave 1169 (shipped):** **Dedicated deepen batch Phase 612** — E6543–E6553 (11 items) via `EnhancementBatchPhase612Registrar` (ops-platform-error-budget-batch-c-dual-control-q…).
+
+
+**Wave 1170 (shipped):** **Dedicated deepen batch Phase 613** — E6554–E6564 (11 items) via `EnhancementBatchPhase613Registrar` (ops-platform-secret-rotate-batch-d-auditor-repla…).
+
+
+**Wave 1171 (shipped):** **Dedicated deepen batch Phase 614** — E6565–E6575 (11 items) via `EnhancementBatchPhase614Registrar` (ops-platform-capacity-planner-batch-e-release-tr…).
+
+
+**Wave 1172 (shipped):** **Dedicated deepen batch Phase 615** — E6576–E6586 (11 items) via `EnhancementBatchPhase615Registrar` (ops-platform-rollback-dry-run-batch-f-kpi-sparkl…).
+
+
+**Wave 1173 (shipped):** **Dedicated deepen batch Phase 616** — E6587–E6597 (11 items) via `EnhancementBatchPhase616Registrar` (ops-platform-on-call-rota-batch-g-exception-agin…).
+
+
+**Wave 1174 (shipped):** **Dedicated deepen batch Phase 617** — E6598–E6608 (11 items) via `EnhancementBatchPhase617Registrar` (ops-platform-config-drift-batch-h-quarantine-ale…).
+
+
+**Wave 1175 (shipped):** **Dedicated deepen batch Phase 618** — E6609–E6619 (11 items) via `EnhancementBatchPhase618Registrar` (ops-platform-tabletop-inject-batch-i-counsel-q-a…).
+
+
+**Wave 1176 (shipped):** **Dedicated deepen batch Phase 619** — E6620–E6630 (11 items) via `EnhancementBatchPhase619Registrar` (ops-platform-export-budget-batch-j-ga-readiness-…).
+
+
+**Wave 1177 (shipped):** **Dedicated deepen batch Phase 620** — E6631–E6641 (11 items) via `EnhancementBatchPhase620Registrar` (ops-platform-false-positive-loop-batch-a-deepen-…).
+
+
+**Wave 1178 (shipped):** **Dedicated deepen batch Phase 621** — E6642–E6652 (11 items) via `EnhancementBatchPhase621Registrar` (ops-platform-retention-calendar-batch-b-complete…).
+
+
+**Wave 1179 (shipped):** **Dedicated deepen batch Phase 622** — E6653–E6663 (11 items) via `EnhancementBatchPhase622Registrar` (ops-platform-multi-language-batch-c-dual-control…).
+
+
+**Wave 1180 (shipped):** **Dedicated deepen batch Phase 623** — E6664–E6674 (11 items) via `EnhancementBatchPhase623Registrar` (ops-platform-platform-raci-batch-d-auditor-repla…).
+
+
+**Wave 1181 (shipped):** **Dedicated deepen batch Phase 624** — E6675–E6685 (11 items) via `EnhancementBatchPhase624Registrar` (ops-platform-tag-migrate-batch-e-release-train-f…).
+
+
+**Wave 1182 (shipped):** **Dedicated deepen batch Phase 625** — E6686–E6696 (11 items) via `EnhancementBatchPhase625Registrar` (ops-platform-checksum-ledger-batch-f-kpi-sparkli…).
+
+
+**Wave 1183 (shipped):** **Dedicated deepen batch Phase 626** — E6697–E6707 (11 items) via `EnhancementBatchPhase626Registrar` (ops-platform-training-attestation-batch-g-except…).
+
+
+**Wave 1184 (shipped):** **Dedicated deepen batch Phase 627** — E6708–E6718 (11 items) via `EnhancementBatchPhase627Registrar` (ops-platform-after-action-batch-h-quarantine-ale…).
+
+
+**Wave 1185 (shipped):** **Dedicated deepen batch Phase 628** — E6719–E6729 (11 items) via `EnhancementBatchPhase628Registrar` (ops-platform-quarantine-aging-batch-i-counsel-q-…).
+
+
+**Wave 1186 (shipped):** **Dedicated deepen batch Phase 629** — E6730–E6740 (11 items) via `EnhancementBatchPhase629Registrar` (ops-platform-buyer-diligence-batch-j-ga-readines…).
+
+
+**Wave 1187 (shipped):** **Dedicated deepen batch Phase 630** — E6741–E6751 (11 items) via `EnhancementBatchPhase630Registrar` (ops-platform-readiness-freeze-batch-a-deepen-cue…).
+
+
+**Wave 1188 (shipped):** **Dedicated deepen batch Phase 631** — E6752–E6762 (11 items) via `EnhancementBatchPhase631Registrar` (integrations-ticket-field-map-batch-b-completene…).
+
+
+**Wave 1189 (shipped):** **Dedicated deepen batch Phase 632** — E6763–E6773 (11 items) via `EnhancementBatchPhase632Registrar` (integrations-notify-flood-batch-c-dual-control-q…).
+
+
+**Wave 1190 (shipped):** **Dedicated deepen batch Phase 633** — E6774–E6784 (11 items) via `EnhancementBatchPhase633Registrar` (integrations-forge-webhook-batch-d-auditor-repla…).
+
+
+**Wave 1191 (shipped):** **Dedicated deepen batch Phase 634** — E6785–E6795 (11 items) via `EnhancementBatchPhase634Registrar` (integrations-custom-field-catalog-batch-e-releas…).
+
+
+**Wave 1192 (shipped):** **Dedicated deepen batch Phase 635** — E6796–E6806 (11 items) via `EnhancementBatchPhase635Registrar` (integrations-channel-allowlist-batch-f-kpi-spark…).
+
+
+**Wave 1193 (shipped):** **Dedicated deepen batch Phase 636** — E6807–E6817 (11 items) via `EnhancementBatchPhase636Registrar` (integrations-secret-redact-batch-g-exception-agi…).
+
+
+**Wave 1194 (shipped):** **Dedicated deepen batch Phase 637** — E6818–E6828 (11 items) via `EnhancementBatchPhase637Registrar` (integrations-pr-annotation-batch-h-quarantine-al…).
+
+
+**Wave 1195 (shipped):** **Dedicated deepen batch Phase 638** — E6829–E6839 (11 items) via `EnhancementBatchPhase638Registrar` (integrations-sync-conflict-batch-i-counsel-q-a-s…).
+
+
+**Wave 1196 (shipped):** **Dedicated deepen batch Phase 639** — E6840–E6850 (11 items) via `EnhancementBatchPhase639Registrar` (integrations-delivery-lag-batch-j-ga-readiness-f…).
+
+
+**Wave 1197 (shipped):** **Dedicated deepen batch Phase 640** — E6851–E6861 (11 items) via `EnhancementBatchPhase640Registrar` (integrations-tabletop-inject-batch-a-deepen-cues…).
+
+
+**Wave 1198 (shipped):** **Dedicated deepen batch Phase 641** — E6862–E6872 (11 items) via `EnhancementBatchPhase641Registrar` (integrations-export-budget-batch-b-completeness-…).
+
+
+**Wave 1199 (shipped):** **Dedicated deepen batch Phase 642** — E6873–E6883 (11 items) via `EnhancementBatchPhase642Registrar` (integrations-portal-badge-batch-c-dual-control-q…).
+
+
+**Wave 1200 (shipped):** **Dedicated deepen batch Phase 643** — E6884–E6894 (11 items) via `EnhancementBatchPhase643Registrar` (integrations-false-positive-loop-batch-d-auditor…).
+
+
+**Wave 1201 (shipped):** **Dedicated deepen batch Phase 644** — E6895–E6905 (11 items) via `EnhancementBatchPhase644Registrar` (integrations-retention-calendar-batch-e-release-…).
+
+
+**Wave 1202 (shipped):** **Dedicated deepen batch Phase 645** — E6906–E6916 (11 items) via `EnhancementBatchPhase645Registrar` (integrations-multi-language-batch-f-kpi-sparklin…).
+
+
+**Wave 1203 (shipped):** **Dedicated deepen batch Phase 646** — E6917–E6927 (11 items) via `EnhancementBatchPhase646Registrar` (integrations-responder-raci-batch-g-exception-ag…).
+
+
+**Wave 1204 (shipped):** **Dedicated deepen batch Phase 647** — E6928–E6938 (11 items) via `EnhancementBatchPhase647Registrar` (integrations-tag-migrate-batch-h-quarantine-aler…).
+
+
+**Wave 1205 (shipped):** **Dedicated deepen batch Phase 648** — E6939–E6949 (11 items) via `EnhancementBatchPhase648Registrar` (integrations-checksum-ledger-batch-i-counsel-q-a…).
+
+
+**Wave 1206 (shipped):** **Dedicated deepen batch Phase 649** — E6950–E6960 (11 items) via `EnhancementBatchPhase649Registrar` (integrations-training-attestation-batch-j-ga-rea…).
+
+
+**Wave 1207 (shipped):** **Dedicated deepen batch Phase 650** — E6961–E6971 (11 items) via `EnhancementBatchPhase650Registrar` (integrations-quarantine-aging-batch-a-deepen-cue…).
+
+
+**Wave 1208 (shipped):** **Dedicated deepen batch Phase 651** — E6972–E6982 (11 items) via `EnhancementBatchPhase651Registrar` (integrations-buyer-diligence-batch-b-completenes…).
+
+
+**Wave 1209 (shipped):** **Dedicated deepen batch Phase 652** — E6983–E6993 (11 items) via `EnhancementBatchPhase652Registrar` (integrations-holiday-sla-batch-c-dual-control-qu…).
+
+
+**Wave 1210 (shipped):** **Dedicated deepen batch Phase 653** — E6994–E7004 (11 items) via `EnhancementBatchPhase653Registrar` (integrations-readiness-freeze-batch-d-auditor-re…).
+
+
+**Wave 1211 (shipped):** **Dedicated deepen batch Phase 654** — E7005–E7015 (11 items) via `EnhancementBatchPhase654Registrar` (data-export-custody-hash-chain-batch-e-release-t…).
+
+
+**Wave 1212 (shipped):** **Dedicated deepen batch Phase 655** — E7016–E7026 (11 items) via `EnhancementBatchPhase655Registrar` (data-export-replay-window-batch-f-kpi-sparkline-…).
+
+
+**Wave 1213 (shipped):** **Dedicated deepen batch Phase 656** — E7027–E7037 (11 items) via `EnhancementBatchPhase656Registrar` (data-export-export-redaction-batch-g-exception-a…).
+
+
+**Wave 1214 (shipped):** **Dedicated deepen batch Phase 657** — E7038–E7048 (11 items) via `EnhancementBatchPhase657Registrar` (data-export-restore-integrity-batch-h-quarantine…).
+
+
+**Wave 1215 (shipped):** **Dedicated deepen batch Phase 658** — E7049–E7059 (11 items) via `EnhancementBatchPhase658Registrar` (data-export-format-roundtrip-batch-i-counsel-q-a…).
+
+
+**Wave 1216 (shipped):** **Dedicated deepen batch Phase 659** — E7060–E7070 (11 items) via `EnhancementBatchPhase659Registrar` (data-export-retention-exception-batch-j-ga-readi…).
+
+
+**Wave 1217 (shipped):** **Dedicated deepen batch Phase 660** — E7071–E7081 (11 items) via `EnhancementBatchPhase660Registrar` (data-export-volume-sparkline-batch-a-deepen-cues…).
+
+
+**Wave 1218 (shipped):** **Dedicated deepen batch Phase 661** — E7082–E7092 (11 items) via `EnhancementBatchPhase661Registrar` (data-export-snapshot-drift-batch-b-completeness-…).
+
+
+**Wave 1219 (shipped):** **Dedicated deepen batch Phase 662** — E7093–E7103 (11 items) via `EnhancementBatchPhase662Registrar` (data-export-archivists-raci-batch-c-dual-control…).
+
+
+**Wave 1220 (shipped):** **Dedicated deepen batch Phase 663** — E7104–E7114 (11 items) via `EnhancementBatchPhase663Registrar` (data-export-release-dual-control-batch-d-auditor…).
+
+
+**Wave 1221 (shipped):** **Dedicated deepen batch Phase 664** — E7115–E7125 (11 items) via `EnhancementBatchPhase664Registrar` (data-export-tabletop-inject-batch-e-release-trai…).
+
+
+**Wave 1222 (shipped):** **Dedicated deepen batch Phase 665** — E7126–E7136 (11 items) via `EnhancementBatchPhase665Registrar` (data-export-size-budget-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 1223 (shipped):** **Dedicated deepen batch Phase 666** — E7137–E7147 (11 items) via `EnhancementBatchPhase666Registrar` (data-export-portal-badge-batch-g-exception-aging…).
+
+
+**Wave 1224 (shipped):** **Dedicated deepen batch Phase 667** — E7148–E7158 (11 items) via `EnhancementBatchPhase667Registrar` (data-export-false-positive-loop-batch-h-quaranti…).
+
+
+**Wave 1225 (shipped):** **Dedicated deepen batch Phase 668** — E7159–E7169 (11 items) via `EnhancementBatchPhase668Registrar` (data-export-multi-language-batch-i-counsel-q-a-s…).
+
+
+**Wave 1226 (shipped):** **Dedicated deepen batch Phase 669** — E7170–E7180 (11 items) via `EnhancementBatchPhase669Registrar` (data-export-tag-migrate-batch-j-ga-readiness-fre…).
+
+
+**Wave 1227 (shipped):** **Dedicated deepen batch Phase 670** — E7181–E7191 (11 items) via `EnhancementBatchPhase670Registrar` (data-export-training-attestation-batch-a-deepen-…).
+
+
+**Wave 1228 (shipped):** **Dedicated deepen batch Phase 671** — E7192–E7202 (11 items) via `EnhancementBatchPhase671Registrar` (data-export-after-action-batch-b-completeness-ci…).
+
+
+**Wave 1229 (shipped):** **Dedicated deepen batch Phase 672** — E7203–E7213 (11 items) via `EnhancementBatchPhase672Registrar` (data-export-quarantine-aging-batch-c-dual-contro…).
+
+
+**Wave 1230 (shipped):** **Dedicated deepen batch Phase 673** — E7214–E7224 (11 items) via `EnhancementBatchPhase673Registrar` (data-export-buyer-diligence-batch-d-auditor-repl…).
+
+
+**Wave 1231 (shipped):** **Dedicated deepen batch Phase 674** — E7225–E7235 (11 items) via `EnhancementBatchPhase674Registrar` (data-export-holiday-sla-batch-e-release-train-fr…).
+
+
+**Wave 1232 (shipped):** **Dedicated deepen batch Phase 675** — E7236–E7246 (11 items) via `EnhancementBatchPhase675Registrar` (data-export-offline-verify-batch-f-kpi-sparkline…).
+
+
+**Wave 1233 (shipped):** **Dedicated deepen batch Phase 676** — E7247–E7257 (11 items) via `EnhancementBatchPhase676Registrar` (data-export-readiness-freeze-batch-g-exception-a…).
+
+
+**Wave 1234 (shipped):** **Dedicated deepen batch Phase 677** — E7258–E7268 (11 items) via `EnhancementBatchPhase677Registrar` (ui-ux-keyboard-path-batch-h-quarantine-alerts…).
+
+
+**Wave 1235 (shipped):** **Dedicated deepen batch Phase 678** — E7269–E7279 (11 items) via `EnhancementBatchPhase678Registrar` (ui-ux-wizard-abandon-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1236 (shipped):** **Dedicated deepen batch Phase 679** — E7280–E7290 (11 items) via `EnhancementBatchPhase679Registrar` (ui-ux-contrast-ci-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1237 (shipped):** **Dedicated deepen batch Phase 680** — E7291–E7301 (11 items) via `EnhancementBatchPhase680Registrar` (ui-ux-focus-trap-batch-a-deepen-cues…).
+
+
+**Wave 1238 (shipped):** **Dedicated deepen batch Phase 681** — E7302–E7312 (11 items) via `EnhancementBatchPhase681Registrar` (ui-ux-empty-state-batch-b-completeness-ci…).
+
+
+**Wave 1239 (shipped):** **Dedicated deepen batch Phase 682** — E7313–E7323 (11 items) via `EnhancementBatchPhase682Registrar` (ui-ux-progress-resume-batch-c-dual-control-queue…).
+
+
+**Wave 1240 (shipped):** **Dedicated deepen batch Phase 683** — E7324–E7334 (11 items) via `EnhancementBatchPhase683Registrar` (ui-ux-density-preference-batch-d-auditor-replay-…).
+
+
+**Wave 1241 (shipped):** **Dedicated deepen batch Phase 684** — E7335–E7345 (11 items) via `EnhancementBatchPhase684Registrar` (ui-ux-theme-template-batch-e-release-train-freez…).
+
+
+**Wave 1242 (shipped):** **Dedicated deepen batch Phase 685** — E7346–E7356 (11 items) via `EnhancementBatchPhase685Registrar` (ui-ux-wcag-gap-batch-f-kpi-sparkline-export…).
+
+
+**Wave 1243 (shipped):** **Dedicated deepen batch Phase 686** — E7357–E7367 (11 items) via `EnhancementBatchPhase686Registrar` (ui-ux-dual-control-step-batch-g-exception-aging-…).
+
+
+**Wave 1244 (shipped):** **Dedicated deepen batch Phase 687** — E7368–E7378 (11 items) via `EnhancementBatchPhase687Registrar` (ui-ux-tabletop-inject-batch-h-quarantine-alerts…).
+
+
+**Wave 1245 (shipped):** **Dedicated deepen batch Phase 688** — E7379–E7389 (11 items) via `EnhancementBatchPhase688Registrar` (ui-ux-export-budget-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1246 (shipped):** **Dedicated deepen batch Phase 689** — E7390–E7400 (11 items) via `EnhancementBatchPhase689Registrar` (ui-ux-portal-badge-batch-j-ga-readiness-freeze…).
+
+
+**Wave 1247 (shipped):** **Dedicated deepen batch Phase 690** — E7401–E7411 (11 items) via `EnhancementBatchPhase690Registrar` (ui-ux-retention-calendar-batch-a-deepen-cues…).
+
+
+**Wave 1248 (shipped):** **Dedicated deepen batch Phase 691** — E7412–E7422 (11 items) via `EnhancementBatchPhase691Registrar` (ui-ux-multi-language-batch-b-completeness-ci…).
+
+
+**Wave 1249 (shipped):** **Dedicated deepen batch Phase 692** — E7423–E7433 (11 items) via `EnhancementBatchPhase692Registrar` (ui-ux-product-ops-raci-batch-c-dual-control-queu…).
+
+
+**Wave 1250 (shipped):** **Dedicated deepen batch Phase 693** — E7434–E7444 (11 items) via `EnhancementBatchPhase693Registrar` (ui-ux-tag-migrate-batch-d-auditor-replay-pack…).
+
+
+**Wave 1251 (shipped):** **Dedicated deepen batch Phase 694** — E7445–E7455 (11 items) via `EnhancementBatchPhase694Registrar` (ui-ux-checksum-ledger-batch-e-release-train-free…).
+
+
+**Wave 1252 (shipped):** **Dedicated deepen batch Phase 695** — E7456–E7466 (11 items) via `EnhancementBatchPhase695Registrar` (ui-ux-training-attestation-batch-f-kpi-sparkline…).
+
+
+**Wave 1253 (shipped):** **Dedicated deepen batch Phase 696** — E7467–E7477 (11 items) via `EnhancementBatchPhase696Registrar` (ui-ux-after-action-batch-g-exception-aging-board…).
+
+
+**Wave 1254 (shipped):** **Dedicated deepen batch Phase 697** — E7478–E7488 (11 items) via `EnhancementBatchPhase697Registrar` (ui-ux-quarantine-aging-batch-h-quarantine-alerts…).
+
+
+**Wave 1255 (shipped):** **Dedicated deepen batch Phase 698** — E7489–E7499 (11 items) via `EnhancementBatchPhase698Registrar` (ui-ux-buyer-diligence-batch-i-counsel-q-a-stubs…).
+
+
+**Wave 1256 (shipped):** **Dedicated deepen batch Phase 699** — E7500–E7510 (11 items) via `EnhancementBatchPhase699Registrar` (ui-ux-readiness-freeze-batch-j-ga-readiness-free…).
+
+
+**Wave 1257 (shipped):** **Dedicated deepen batch Phase 700** — E7511–E7521 (11 items) via `EnhancementBatchPhase700Registrar` (perf-scale-lab-capacity-batch-a-deepen-cues…).
+
+
+**Wave 1258 (shipped):** **Dedicated deepen batch Phase 701** — E7522–E7532 (11 items) via `EnhancementBatchPhase701Registrar` (perf-scale-latency-p99-batch-b-completeness-ci…).
+
+
+**Wave 1259 (shipped):** **Dedicated deepen batch Phase 702** — E7533–E7543 (11 items) via `EnhancementBatchPhase702Registrar` (perf-scale-queue-depth-batch-c-dual-control-queu…).
+
+
+**Wave 1260 (shipped):** **Dedicated deepen batch Phase 703** — E7544–E7554 (11 items) via `EnhancementBatchPhase703Registrar` (perf-scale-cache-hit-rate-batch-d-auditor-replay…).
+
+
+**Wave 1261 (shipped):** **Dedicated deepen batch Phase 704** — E7555–E7565 (11 items) via `EnhancementBatchPhase704Registrar` (perf-scale-db-pool-batch-e-release-train-freeze…).
+
+
+**Wave 1262 (shipped):** **Dedicated deepen batch Phase 705** — E7566–E7576 (11 items) via `EnhancementBatchPhase705Registrar` (perf-scale-batch-window-batch-f-kpi-sparkline-ex…).
+
+
+**Wave 1263 (shipped):** **Dedicated deepen batch Phase 706** — E7577–E7587 (11 items) via `EnhancementBatchPhase706Registrar` (perf-scale-horizontal-lab-batch-g-exception-agin…).
+
+
+**Wave 1264 (shipped):** **Dedicated deepen batch Phase 707** — E7588–E7598 (11 items) via `EnhancementBatchPhase707Registrar` (perf-scale-cost-board-lite-batch-h-quarantine-al…).
+
+
+**Wave 1265 (shipped):** **Dedicated deepen batch Phase 708** — E7599–E7609 (11 items) via `EnhancementBatchPhase708Registrar` (perf-scale-burn-alert-narrative-batch-i-counsel-…).
+
+
+**Wave 1266 (shipped):** **Dedicated deepen batch Phase 709** — E7610–E7620 (11 items) via `EnhancementBatchPhase709Registrar` (perf-scale-breach-dual-control-batch-j-ga-readin…).
+
+
+**Wave 1267 (shipped):** **Dedicated deepen batch Phase 710** — E7621–E7631 (11 items) via `EnhancementBatchPhase710Registrar` (perf-scale-export-budget-batch-a-deepen-cues…).
+
+
+**Wave 1268 (shipped):** **Dedicated deepen batch Phase 711** — E7632–E7642 (11 items) via `EnhancementBatchPhase711Registrar` (perf-scale-portal-badge-batch-b-completeness-ci…).
+
+
+**Wave 1269 (shipped):** **Dedicated deepen batch Phase 712** — E7643–E7653 (11 items) via `EnhancementBatchPhase712Registrar` (perf-scale-false-positive-loop-batch-c-dual-cont…).
+
+
+**Wave 1270 (shipped):** **Dedicated deepen batch Phase 713** — E7654–E7664 (11 items) via `EnhancementBatchPhase713Registrar` (perf-scale-retention-calendar-batch-d-auditor-re…).
+
+
+**Wave 1271 (shipped):** **Dedicated deepen batch Phase 714** — E7665–E7675 (11 items) via `EnhancementBatchPhase714Registrar` (perf-scale-multi-language-batch-e-release-train-…).
+
+
+**Wave 1272 (shipped):** **Dedicated deepen batch Phase 715** — E7676–E7686 (11 items) via `EnhancementBatchPhase715Registrar` (perf-scale-sre-raci-batch-f-kpi-sparkline-export…).
+
+
+**Wave 1273 (shipped):** **Dedicated deepen batch Phase 716** — E7687–E7697 (11 items) via `EnhancementBatchPhase716Registrar` (perf-scale-tag-migrate-batch-g-exception-aging-b…).
+
+
+**Wave 1274 (shipped):** **Dedicated deepen batch Phase 717** — E7698–E7708 (11 items) via `EnhancementBatchPhase717Registrar` (perf-scale-checksum-ledger-batch-h-quarantine-al…).
+
+
+**Wave 1275 (shipped):** **Dedicated deepen batch Phase 718** — E7709–E7719 (11 items) via `EnhancementBatchPhase718Registrar` (perf-scale-training-attestation-batch-i-counsel-…).
+
+
+**Wave 1276 (shipped):** **Dedicated deepen batch Phase 719** — E7720–E7730 (11 items) via `EnhancementBatchPhase719Registrar` (perf-scale-after-action-batch-j-ga-readiness-fre…).
+
+
+**Wave 1277 (shipped):** **Dedicated deepen batch Phase 720** — E7731–E7741 (11 items) via `EnhancementBatchPhase720Registrar` (perf-scale-buyer-diligence-batch-a-deepen-cues…).
+
+
+**Wave 1278 (shipped):** **Dedicated deepen batch Phase 721** — E7742–E7752 (11 items) via `EnhancementBatchPhase721Registrar` (perf-scale-readiness-freeze-batch-b-completeness…).
+
+
+**Wave 1279 (shipped):** **Dedicated deepen batch Phase 722** — E7753–E7763 (11 items) via `EnhancementBatchPhase722Registrar` (eval-buyer-rfp-annex-fill-batch-c-dual-control-q…).
+
+
+**Wave 1280 (shipped):** **Dedicated deepen batch Phase 723** — E7764–E7774 (11 items) via `EnhancementBatchPhase723Registrar` (eval-buyer-scorecard-sparkline-batch-d-auditor-r…).
+
+
+**Wave 1281 (shipped):** **Dedicated deepen batch Phase 724** — E7775–E7785 (11 items) via `EnhancementBatchPhase724Registrar` (eval-buyer-procurement-faq-batch-e-release-train…).
+
+
+**Wave 1282 (shipped):** **Dedicated deepen batch Phase 725** — E7786–E7796 (11 items) via `EnhancementBatchPhase725Registrar` (eval-buyer-roi-calculator-batch-f-kpi-sparkline-…).
+
+
+**Wave 1283 (shipped):** **Dedicated deepen batch Phase 726** — E7797–E7807 (11 items) via `EnhancementBatchPhase726Registrar` (eval-buyer-reference-call-batch-g-exception-agin…).
+
+
+**Wave 1284 (shipped):** **Dedicated deepen batch Phase 727** — E7808–E7818 (11 items) via `EnhancementBatchPhase727Registrar` (eval-buyer-export-control-faq-batch-h-quarantine…).
+
+
+**Wave 1285 (shipped):** **Dedicated deepen batch Phase 728** — E7819–E7829 (11 items) via `EnhancementBatchPhase728Registrar` (eval-buyer-bug-bounty-scope-batch-i-counsel-q-a-…).
+
+
+**Wave 1286 (shipped):** **Dedicated deepen batch Phase 729** — E7830–E7840 (11 items) via `EnhancementBatchPhase729Registrar` (eval-buyer-public-sector-annex-batch-j-ga-readin…).
+
+
+**Wave 1287 (shipped):** **Dedicated deepen batch Phase 730** — E7841–E7851 (11 items) via `EnhancementBatchPhase730Registrar` (eval-buyer-cycle-time-kpi-batch-a-deepen-cues…).
+
+
+**Wave 1288 (shipped):** **Dedicated deepen batch Phase 731** — E7852–E7862 (11 items) via `EnhancementBatchPhase731Registrar` (eval-buyer-sign-dual-control-batch-b-completenes…).
+
+
+**Wave 1289 (shipped):** **Dedicated deepen batch Phase 732** — E7863–E7873 (11 items) via `EnhancementBatchPhase732Registrar` (eval-buyer-tabletop-inject-batch-c-dual-control-…).
+
+
+**Wave 1290 (shipped):** **Dedicated deepen batch Phase 733** — E7874–E7884 (11 items) via `EnhancementBatchPhase733Registrar` (eval-buyer-export-budget-batch-d-auditor-replay-…).
+
+
+**Wave 1291 (shipped):** **Dedicated deepen batch Phase 734** — E7885–E7895 (11 items) via `EnhancementBatchPhase734Registrar` (eval-buyer-portal-badge-batch-e-release-train-fr…).
+
+
+**Wave 1292 (shipped):** **Dedicated deepen batch Phase 735** — E7896–E7906 (11 items) via `EnhancementBatchPhase735Registrar` (eval-buyer-false-positive-loop-batch-f-kpi-spark…).
+
+
+**Wave 1293 (shipped):** **Dedicated deepen batch Phase 736** — E7907–E7917 (11 items) via `EnhancementBatchPhase736Registrar` (eval-buyer-retention-calendar-batch-g-exception-…).
+
+
+**Wave 1294 (shipped):** **Dedicated deepen batch Phase 737** — E7918–E7928 (11 items) via `EnhancementBatchPhase737Registrar` (eval-buyer-multi-language-batch-h-quarantine-ale…).
+
+
+**Wave 1295 (shipped):** **Dedicated deepen batch Phase 738** — E7929–E7939 (11 items) via `EnhancementBatchPhase738Registrar` (eval-buyer-diligence-raci-batch-i-counsel-q-a-st…).
+
+
+**Wave 1296 (shipped):** **Dedicated deepen batch Phase 739** — E7940–E7950 (11 items) via `EnhancementBatchPhase739Registrar` (eval-buyer-tag-migrate-batch-j-ga-readiness-free…).
+
+
+**Wave 1297 (shipped):** **Dedicated deepen batch Phase 740** — E7951–E7961 (11 items) via `EnhancementBatchPhase740Registrar` (eval-buyer-training-attestation-batch-a-deepen-c…).
+
+
+**Wave 1298 (shipped):** **Dedicated deepen batch Phase 741** — E7962–E7972 (11 items) via `EnhancementBatchPhase741Registrar` (eval-buyer-after-action-batch-b-completeness-ci…).
+
+
+**Wave 1299 (shipped):** **Dedicated deepen batch Phase 742** — E7973–E7983 (11 items) via `EnhancementBatchPhase742Registrar` (eval-buyer-quarantine-aging-batch-c-dual-control…).
+
+
+**Wave 1300 (shipped):** **Dedicated deepen batch Phase 743** — E7984–E7994 (11 items) via `EnhancementBatchPhase743Registrar` (eval-buyer-holiday-sla-batch-d-auditor-replay-pa…).
+
+
+**Wave 1301 (shipped):** **Dedicated deepen batch Phase 744** — E7995–E8000 (6 items) via `EnhancementBatchPhase744Registrar` (eval-buyer-readiness-freeze-batch-e-release-trai…).
+
+
+**Wave 1302 (shipped):** **Enhancement next-5000 complete** — E3001–E8000 dedicated deepen; catalog total 8000; `allListsComplete=true`.
+
+
+**Wave 1303 (shipped):** **Batch enhance-all (8000)** — `POST /api/v1/enhancements/batch/enhance-all` + `batch/status` walk E0001–E8000 in chunks (evaluate-range + deepen coverage); demo `wave1303-enhancement-batch-enhance-all-demo.sh`; offline `scripts/enhance_all_batches.py`.
+
+
+
+**Wave 1304 (shipped):** **EVAL competitive matrix** — `POST /api/v1/enhancements/eval/competitive-matrix`.
+
+**Wave 1305 (shipped):** **EVAL buyer diligence** — `POST /api/v1/enhancements/eval/buyer-diligence`.
+
+**Wave 1306 (shipped):** **EVAL ROI calculator** — `POST /api/v1/enhancements/eval/roi-calculator`.
+
+**Wave 1307 (shipped):** **EVAL PoC checklist** — `POST /api/v1/enhancements/eval/poc-checklist`.
+
+**Wave 1308 (shipped):** **GA readiness** — `POST /api/v1/enhancements/ga/readiness` (enhance-all + catalog/domain gates).
+
+**Wave 1309 (shipped):** **EVAL_BUYER board** — `POST /api/v1/ops/enhancements/eval-buyer/board`.
+
+**Wave 1310 (shipped):** **Gate `failOn:EVAL|BUYER`** — CI heuristic over EVAL_BUYER board (API wave remains 530).
+
+**Wave 1311 (shipped):** **UI deepen25** — EuCompliancePage EVAL_BUYER actions.
+
+**Wave 1312–1317 (shipped):** **HonestGaps + docs Phase 17** — `ENHANCEMENT_EVAL_BUYER_LITE` / `EU_GATE_EVAL_BUYER_LITE` + `wave1304-1317-enhancement-eval-buyer-phase17-demo.sh`.
+
+
+
+**Wave 1318 (shipped):** **NIS2 entity classifier wizard** — `POST /api/v1/compliance/nis2/entity/classifier-wizard` (E0051).
+
+**Wave 1319 (shipped):** **NIS2 registry locale pack** — `POST /api/v1/compliance/nis2/entity/registry-locale-pack` (E0052).
+
+**Wave 1320 (shipped):** **NIS2 Art.21 maturity scorecard** — `POST /api/v1/compliance/nis2/art21/maturity-scorecard` (E0053).
+
+**Wave 1321 (shipped):** **NIS2 Art.23 SLA heatmaps** — `POST /api/v1/compliance/nis2/art23/sla-heatmaps` (E0054).
+
+**Wave 1322 (shipped):** **NIS2 authority locale templates** — `POST /api/v1/compliance/nis2/authority/locale-templates` (E0055).
+
+**Wave 1323 (shipped):** **NIS2 CSIRT directory import** — `POST /api/v1/compliance/nis2/csirt/directory-import` (E0056).
+
+**Wave 1324 (shipped):** **NIS2 supply-chain binder** — `POST /api/v1/compliance/nis2/entity/supply-chain-binder` (E0057).
+
+**Wave 1326 (shipped):** **NIS2 cross-border entity rollup** — `POST /api/v1/compliance/nis2/entity/cross-border-rollup` (E0059).
+
+**Wave 1328 (shipped):** **NIS2 mgmt accountability attest** — `POST /api/v1/compliance/nis2/mgmt/accountability-attest` (E0063).
+
+**Wave 1329 (shipped):** **NIS2 entity continuity board** — `POST /api/v1/ops/nis2-entity/board`.
+
+**Wave 1330 (shipped):** **Gate `failOn:CLASSIF|ART23|CSIRT|XBORDER`** — CI heuristic (API wave remains 530).
+
+**Wave 1331 (shipped):** **HonestGaps + UI deepen26 + docs Phase 18** — `wave1318-1331-nis2-entity-continuity-phase18-demo.sh`.
+
+
+
+**Wave 1332 (shipped):** **DORA ICT risk register** — `POST /api/v1/compliance/dora/ict/risk-register` (E0101).
+
+**Wave 1333 (shipped):** **DORA TLPT scope planner** — `POST /api/v1/compliance/dora/tlpt/scope-planner` (E0102).
+
+**Wave 1334 (shipped):** **DORA TPP concentration board** — `POST /api/v1/compliance/dora/tpp/concentration-board` (E0104).
+
+**Wave 1335 (shipped):** **DORA TPP exit checklist** — `POST /api/v1/compliance/dora/tpp/exit-checklist` (E0105).
+
+**Wave 1336 (shipped):** **DORA major ICT incident pack** — `POST /api/v1/compliance/dora/incident/major-pack` (E0107).
+
+**Wave 1337 (shipped):** **DORA resilience testing calendar** — `POST /api/v1/compliance/dora/resilience/testing-calendar` (E0108).
+
+**Wave 1338 (shipped):** **DORA TLPT readiness scorer** — `POST /api/v1/compliance/dora/tlpt/readiness-scorer` (E0109).
+
+**Wave 1339 (shipped):** **DORA information register export** — `POST /api/v1/compliance/dora/register/information-export` (E0111).
+
+**Wave 1340 (shipped):** **DORA multi-entity rollup** — `POST /api/v1/compliance/dora/entity/multi-rollup` (E0113).
+
+**Wave 1342 (shipped):** **DORA BIA template pack** — `POST /api/v1/compliance/dora/bia/template-pack` (E0115).
+
+**Wave 1343 (shipped):** **DORA ICT continuity board** — `POST /api/v1/ops/dora-ict/board`.
+
+**Wave 1344 (shipped):** **Gate `failOn:ICTREG|TPP|MAJOR|RESIL`** — CI heuristic (API wave remains 530; avoids legacy TLPT alias clash).
+
+**Wave 1345 (shipped):** **HonestGaps + UI deepen27 + docs Phase 19** — `wave1332-1345-dora-ict-continuity-phase19-demo.sh`.
+
+**Wave 1346 (shipped):** **Sovereign residency policy DSL** — `POST /api/v1/compliance/sovereign/residency/policy-dsl` (E0151).
+
+**Wave 1347 (shipped):** **Sovereign TIA wizard** — `POST /api/v1/compliance/sovereign/tia/wizard` (E0152).
+
+**Wave 1348 (shipped):** **Schrems-style checklist** — `POST /api/v1/compliance/sovereign/schrems/checklist` (E0153).
+
+**Wave 1349 (shipped):** **EU storage locality probe** — `POST /api/v1/compliance/sovereign/storage/locality-probe` (E0154).
+
+**Wave 1350 (shipped):** **Backup region attestation** — `POST /api/v1/compliance/sovereign/backup/region-attestation` (E0155).
+
+**Wave 1351 (shipped):** **Air-gap USB manifest** — `POST /api/v1/compliance/sovereign/airgap/usb-manifest` (E0156).
+
+**Wave 1352 (shipped):** **Offline CVE freshness SLO** — `POST /api/v1/compliance/sovereign/offline/cve-freshness` (E0157).
+
+**Wave 1353 (shipped):** **Offline OSV checksum verify** — `POST /api/v1/compliance/sovereign/offline/osv-checksum` (E0158).
+
+**Wave 1354 (shipped):** **CMK rotate cues** — `POST /api/v1/compliance/sovereign/cmk/rotate-cues` (E0160; not HSM product).
+
+**Wave 1355 (shipped):** **Egress allowlist auditor** — `POST /api/v1/compliance/sovereign/egress/allowlist-auditor` (E0162).
+
+**Wave 1356 (shipped):** **Sovereign mode kill-switch** — `POST /api/v1/compliance/sovereign/mode/kill-switch` (E0161).
+
+**Wave 1357 (shipped):** **Sovereign continuity board** — `POST /api/v1/ops/sovereign/board`.
+
+**Wave 1358 (shipped):** **Gate `failOn:LOCALITY|SCHREMS|EGRESS|OFFFEED`** — CI heuristic (API wave remains 530; avoids OPS/AIRGAP alias clash).
+
+**Wave 1359 (shipped):** **HonestGaps + UI deepen28 + docs Phase 20** — `wave1346-1359-sovereign-continuity-phase20-demo.sh`.
+
+**Wave 1360 (shipped):** **ASPM universal parser SPI** — `POST /api/v1/compliance/aspm/parser/universal-spi` (E0201).
+
+**Wave 1361 (shipped):** **ASPM fingerprint v2** — `POST /api/v1/compliance/aspm/fingerprint/v2` (E0203).
+
+**Wave 1362 (shipped):** **ASPM severity rule DSL** — `POST /api/v1/compliance/aspm/severity/rule-dsl` (E0205).
+
+**Wave 1363 (shipped):** **ASPM bulk risk acceptance** — `POST /api/v1/compliance/aspm/risk/bulk-acceptance` (E0206).
+
+**Wave 1364 (shipped):** **ASPM duplicate merge** — `POST /api/v1/compliance/aspm/duplicate/merge` (E0208).
+
+**Wave 1365 (shipped):** **ASPM reimport idempotency** — `POST /api/v1/compliance/aspm/reimport/idempotency` (E0209).
+
+**Wave 1366 (shipped):** **ASPM active-set semantics** — `POST /api/v1/compliance/aspm/active-set/semantics` (E0210).
+
+**Wave 1367 (shipped):** **ASPM ownership inheritance** — `POST /api/v1/compliance/aspm/ownership/inheritance` (E0212).
+
+**Wave 1368 (shipped):** **ASPM finding SLA clocks** — `POST /api/v1/compliance/aspm/sla/clocks` (E0216).
+
+**Wave 1369 (shipped):** **ASPM assignment queues** — `POST /api/v1/compliance/aspm/assignment/queues` (E0217).
+
+**Wave 1370 (shipped):** **ASPM auto-triage playbooks** — `POST /api/v1/compliance/aspm/triage/playbooks` (E0238; not SOAR).
+
+**Wave 1371 (shipped):** **ASPM finding lifecycle board** — `POST /api/v1/ops/aspm-lifecycle/board`.
+
+**Wave 1372 (shipped):** **Gate `failOn:TRIAGE|DEDUPE|OWNR|FSLA`** — CI heuristic (API wave remains 530; avoids legacy ASPM alias clash with Phase 10).
+
+**Wave 1373 (shipped):** **HonestGaps + UI deepen29 + docs Phase 21** — `wave1360-1373-aspm-finding-lifecycle-phase21-demo.sh`.
+
+**Wave 1374 (shipped):** **SBOM BOM inventory graph** — `POST /api/v1/compliance/sbom/inventory/graph` (E0251).
+
+**Wave 1375 (shipped):** **CycloneDX VDR authoring** — `POST /api/v1/compliance/sbom/vdr/cyclonedx-author` (E0252).
+
+**Wave 1376 (shipped):** **CSAF VEX round-trip** — `POST /api/v1/compliance/sbom/vex/csaf-roundtrip` (E0253).
+
+**Wave 1377 (shipped):** **OpenVEX author preview** — `POST /api/v1/compliance/sbom/vex/openvex-preview` (E0254).
+
+**Wave 1378 (shipped):** **Component hash integrity** — `POST /api/v1/compliance/sbom/component/hash-integrity` (E0255).
+
+**Wave 1379 (shipped):** **License CEL pack** — `POST /api/v1/compliance/sbom/license/cel-pack` (E0256).
+
+**Wave 1380 (shipped):** **Multi-feed provenance** — `POST /api/v1/compliance/sbom/feed/multi-provenance` (E0257).
+
+**Wave 1381 (shipped):** **Affected-projects-by-CVE** — `POST /api/v1/compliance/sbom/cve/affected-projects` (E0258).
+
+**Wave 1382 (shipped):** **SBOM freshness portal badges** — `POST /api/v1/compliance/sbom/freshness/portal-badges` (E0263).
+
+**Wave 1383 (shipped):** **SBOM signing checklist** — `POST /api/v1/compliance/sbom/signing/checklist` (E0268; not Rekor).
+
+**Wave 1384 (shipped):** **VEX not_affected suppress audit** — `POST /api/v1/compliance/sbom/vex/not-affected-suppress` (E0269).
+
+**Wave 1385 (shipped):** **SBOM/VEX continuity board** — `POST /api/v1/ops/sbom-vex/board`.
+
+**Wave 1386 (shipped):** **Gate `failOn:BOMINV|VDR|CSAF|CELIC`** — CI heuristic (API wave remains 530; avoids legacy SBOM/VEX/LICENSE alias clash).
+
+**Wave 1387 (shipped):** **HonestGaps + UI deepen30 + docs Phase 22** — `wave1374-1387-sbom-vex-continuity-phase22-demo.sh`.
+
+**Wave 1388 (shipped):** **GUAC collector adapter** — `POST /api/v1/compliance/supply/guac/collector-adapter` (E0301).
+
+**Wave 1389 (shipped):** **Blast-radius who-ships-X** — `POST /api/v1/compliance/supply/blast-radius/query` (E0302).
+
+**Wave 1390 (shipped):** **SLSA level tracker** — `POST /api/v1/compliance/supply/slsa/level-tracker` (E0303).
+
+**Wave 1391 (shipped):** **in-toto/DSSE attestation store** — `POST /api/v1/compliance/supply/attestation/intoto-store` (E0304).
+
+**Wave 1392 (shipped):** **Cosign keyring policy** — `POST /api/v1/compliance/supply/cosign/keyring-policy` (E0305; not Rekor).
+
+**Wave 1393 (shipped):** **Scorecard trend** — `POST /api/v1/compliance/supply/scorecard/trend` (E0306).
+
+**Wave 1394 (shipped):** **AllStar posture sync** — `POST /api/v1/compliance/supply/allstar/posture-sync` (E0307).
+
+**Wave 1395 (shipped):** **zizmor Actions bridge** — `POST /api/v1/compliance/supply/zizmor/actions-bridge` (E0308).
+
+**Wave 1396 (shipped):** **Release attestation checklist** — `POST /api/v1/compliance/supply/release/attestation-checklist` (E0310).
+
+**Wave 1397 (shipped):** **Provenance missing alert** — `POST /api/v1/compliance/supply/provenance/missing-alert` (E0312).
+
+**Wave 1398 (shipped):** **Sigstore offline verify** — `POST /api/v1/compliance/supply/sigstore/offline-verify` (E0318; not Rekor).
+
+**Wave 1399 (shipped):** **Supply-chain continuity board** — `POST /api/v1/ops/supply-chain/board`.
+
+**Wave 1400 (shipped):** **Gate `failOn:GUAC|BLAST|ALLSTAR|ZIZMOR`** — CI heuristic (API wave remains 530; avoids SCORECARD/SLSA/RELEASE clash).
+
+**Wave 1401 (shipped):** **HonestGaps + UI deepen31 + docs Phase 23** — `wave1388-1401-supply-chain-continuity-phase23-demo.sh`.
+
+**Wave 1402 (shipped):** **Scout Suite import** — `POST /api/v1/compliance/cspm/scout/import` (E0351).
+
+**Wave 1403 (shipped):** **Steampipe SQL library** — `POST /api/v1/compliance/cspm/steampipe/sql-library` (E0352).
+
+**Wave 1404 (shipped):** **OpenSCAP baseline ingest** — `POST /api/v1/compliance/cspm/openscap/baseline-ingest` (E0353).
+
+**Wave 1405 (shipped):** **Prowler evaluate path** — `POST /api/v1/compliance/cspm/prowler/evaluate-path` (E0354).
+
+**Wave 1406 (shipped):** **Kubescape cluster mode** — `POST /api/v1/compliance/kspm/kubescape/cluster-mode` (E0355).
+
+**Wave 1407 (shipped):** **Asset change timeline** — `POST /api/v1/compliance/cspm/asset/change-timeline` (E0356).
+
+**Wave 1408 (shipped):** **Public exposure watcher** — `POST /api/v1/compliance/cspm/exposure/public-watcher` (E0357).
+
+**Wave 1409 (shipped):** **Toxic combo library** — `POST /api/v1/compliance/cspm/toxic-combo/library` (E0359).
+
+**Wave 1410 (shipped):** **CIS/NIST mapping pack** — `POST /api/v1/compliance/cspm/mapping/cis-nist` (E0362).
+
+**Wave 1411 (shipped):** **Admission report-only collector** — `POST /api/v1/compliance/kspm/admission/report-only` (E0363; not live webhook).
+
+**Wave 1412 (shipped):** **Namespace isolation board** — `POST /api/v1/compliance/kspm/namespace/isolation-board` (E0366).
+
+**Wave 1413 (shipped):** **CSPM/KSPM continuity board** — `POST /api/v1/ops/cspm-kspm/board`.
+
+**Wave 1414 (shipped):** **Gate `failOn:SCOUT|STEAM|TOXIC|ADMITR`** — CI heuristic (API wave remains 530; avoids CSPM/KSPM/PROWLER clash).
+
+**Wave 1415 (shipped):** **HonestGaps + UI deepen32 + docs Phase 24** — `wave1402-1415-cspm-kspm-continuity-phase24-demo.sh`.
+
+
 ### OSS vs Wiz/Falcon niche
 
 VulnScan is a **self-hosted control plane** that orchestrates open-source sensors (Trivy, Grype, Semgrep, Kubescape, KICS, Gatekeeper/Kyverno, Falco, Syft, Cosign) into EU regulatory evidence (CRA, NIS2, DORA) — **not** a Wiz/Falcon/Prisma CNAPP SaaS clone. Catalog sync + evaluate-lite bridges produce in-memory findings and evidence cues for dossiers, authority packs, and leadership scorecards. Hard skips remain: live KSPM cluster scan SaaS, Checkov replacement SaaS, live admission webhook product, Falco daemon, Dependency-Track SaaS, Sigstore Rekor transparency, eIDAS/HSM, ENISA live filing, SOAR.

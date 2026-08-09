@@ -6,6 +6,7 @@ import com.vulnscan.core.domain.FindingCategory;
 import com.vulnscan.core.domain.ScanTargetType;
 import com.vulnscan.core.domain.Severity;
 import com.vulnscan.core.spi.FindingDraft;
+import com.vulnscan.core.spi.ImportFormatParser;
 import com.vulnscan.core.spi.ScanRequest;
 import com.vulnscan.core.spi.ScanResult;
 import com.vulnscan.core.spi.VulnerabilityScanner;
@@ -16,7 +17,9 @@ import com.vulnscan.engine.external.KubeHunterRunner;
 import com.vulnscan.engine.external.KubescapeCatalogSyncService;
 import com.vulnscan.engine.external.ProwlerRunner;
 import com.vulnscan.engine.external.TrivyJsonParser;
+import com.vulnscan.engine.importfmt.ImportParserRegistry;
 import com.vulnscan.engine.runtime.RuntimeIngestService;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -46,6 +49,7 @@ public class ImportScanner implements VulnerabilityScanner {
     private final KubeHunterRunner kubeHunterRunner;
     private final KubescapeCatalogSyncService kubescapeCatalogSync;
     private final RuntimeIngestService runtimeIngestService;
+    private final ObjectProvider<ImportParserRegistry> parserRegistryProvider;
 
     public ImportScanner(TrivyJsonParser trivyJsonParser,
                          GrypeRunner grypeRunner,
@@ -54,7 +58,8 @@ public class ImportScanner implements VulnerabilityScanner {
                          KubeBenchRunner kubeBenchRunner,
                          KubeHunterRunner kubeHunterRunner,
                          KubescapeCatalogSyncService kubescapeCatalogSync,
-                         RuntimeIngestService runtimeIngestService) {
+                         RuntimeIngestService runtimeIngestService,
+                         ObjectProvider<ImportParserRegistry> parserRegistryProvider) {
         this.trivyJsonParser = trivyJsonParser;
         this.grypeRunner = grypeRunner;
         this.checkovRunner = checkovRunner;
@@ -63,6 +68,7 @@ public class ImportScanner implements VulnerabilityScanner {
         this.kubeHunterRunner = kubeHunterRunner;
         this.kubescapeCatalogSync = kubescapeCatalogSync;
         this.runtimeIngestService = runtimeIngestService;
+        this.parserRegistryProvider = parserRegistryProvider;
     }
 
     @Override
@@ -78,8 +84,26 @@ public class ImportScanner implements VulnerabilityScanner {
     public ScanResult scan(ScanRequest request) {
         List<FindingDraft> findings = new ArrayList<>();
         try {
-            String json = Files.readString(Path.of(request.target()));
+            Path path = Path.of(request.target());
+            byte[] bytes = Files.readAllBytes(path);
+            String json = new String(bytes, StandardCharsets.UTF_8);
             String format = request.option("format", detect(json)).toLowerCase(Locale.ROOT);
+            boolean useSpi = Boolean.parseBoolean(request.option("useSpi", "false"));
+            ImportParserRegistry registry = parserRegistryProvider.getIfAvailable();
+            if (useSpi && registry != null) {
+                ImportFormatParser spi = registry.resolve(format);
+                if (spi != null) {
+                    findings.addAll(spi.parse(bytes, Map.of("format", format)));
+                    findings.add(0, new FindingDraft()
+                            .setTitle("Imported " + Math.max(0, findings.size()) + " findings via SPI (" + format + ")")
+                            .setSeverity(Severity.INFO)
+                            .setCategory(FindingCategory.INFO)
+                            .setLocation(request.target())
+                            .setEngineUsed("import-spi:" + format)
+                            .setRawTool("import-parser-spi"));
+                    return ScanResult.of(findings, "import-parser-spi");
+                }
+            }
             findings.addAll(switch (format) {
                 case "sarif" -> parseSarif(json);
                 case "trivy-json", "trivy" -> trivyJsonParser.parseImageOrFsReport(json, "import:trivy");

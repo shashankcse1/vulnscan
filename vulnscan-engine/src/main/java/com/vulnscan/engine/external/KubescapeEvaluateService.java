@@ -48,12 +48,18 @@ public class KubescapeEvaluateService {
         String framework = body == null || body.get("framework") == null
                 ? "NSA" : String.valueOf(body.get("framework")).trim().toUpperCase(Locale.ROOT);
 
-        ensureCatalog(tenantId, actor, forceSeed);
+        String preferred = body != null && body.get("mode") != null
+                ? String.valueOf(body.get("mode")).trim().toUpperCase(Locale.ROOT) : "CATALOG";
+        boolean wantLive = "LIVE".equals(preferred) || "CLUSTER".equals(preferred) || "BINARY".equals(preferred);
+
+        ensureCatalog(tenantId, actor, forceSeed || wantLive);
 
         String mode = "catalog-eval";
         Map<String, Object> binaryHint = tryBinaryScan(framework);
         if (Boolean.TRUE.equals(binaryHint.get("attempted")) && Boolean.TRUE.equals(binaryHint.get("success"))) {
-            mode = "binary-scan";
+            mode = wantLive ? "live-cluster" : "binary-scan";
+        } else if (wantLive) {
+            mode = "live-fallback-catalog";
         }
 
         List<Map<String, Object>> controls = listControlsForFramework(tenantId, framework);
@@ -82,14 +88,18 @@ public class KubescapeEvaluateService {
         out.put("dryRun", dryRun);
         out.put("framework", framework);
         out.put("mode", mode);
+        out.put("preferredMode", preferred);
         out.put("evaluated", controls.size());
         out.put("passed", pass);
         out.put("failed", failed.size());
         out.put("failedControls", failed);
         out.put("findings", findings);
         out.put("binaryScan", binaryHint);
-        out.put("wave", 294);
-        out.put("cue", CUE);
+        // Wave 382 deepens LIVE/cluster mode; catalog-only callers keep Wave 294 identity
+        out.put("wave", wantLive ? 382 : 294);
+        out.put("cue", wantLive
+                ? "Kubescape LIVE evaluate lite — optional cluster binary + catalog fallback; not Wiz KSPM / not ARMO SaaS"
+                : CUE);
         return out;
     }
 

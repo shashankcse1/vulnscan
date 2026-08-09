@@ -8,6 +8,9 @@ data/
 .DS_Store
 *.log
 .env
+.env.*
+!.env.example
+deploy/keycloak/.env.sso
 *.db
 *.db.mv.db
 *.trace.db

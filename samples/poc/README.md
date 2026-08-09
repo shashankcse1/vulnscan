@@ -1390,8 +1390,180 @@ Trivy/Grype→CRA Art.20 SBOM obligations, Gatekeeper/Kyverno→NIS2 Art.21, Had
 ```
 Terrascan/tfsec/Gitleaks/TruffleHog→CRA Art.13, evidence-gate `failOn:ART20`/`SCA`, Nuclei→NIS2 Art.23 early-warning. HonestGaps: `TERRASCAN_EVAL_ART13_LITE`, `TFSEC_EVAL_ART13_LITE`, `GITLEAKS_EVAL_ART13_LITE`, `EU_GATE_ART20_SCA_LITE`, `NUCLEI_NIS2_EARLY_WARNING_LITE`, `TRUFFLEHOG_EVAL_ART13_LITE`.
 
+### Wave 336–342 EU OSS evidence deepen V pack
+```bash
+./samples/poc/wave336-342-eu-oss-evidence-deepen5-demo.sh
+```
+kube-hunter/osquery/Falco→NIS2 Art.21, Wazuh→Art.23 early-warning, evidence-gate `failOn:ART21`, OpenVEX→CRA Art.20. HonestGaps: `KUBE_HUNTER_ART21_LITE`, `OSQUERY_ART21_LITE`, `WAZUH_NIS2_EARLY_WARNING_LITE`, `EU_GATE_ART21_LITE`, `FALCO_EVAL_ART21_LITE`, `OPENVEX_ART20_LITE`.
 
+### Wave 343–349 ASPM parity Phase 0 pack
+```bash
+./samples/poc/wave343-349-aspm-parity-phase0-demo.sh
+```
+Auto-resolve on reimport, accepted-risk expiry+reopen, branch/version scoped findings, OpenVEX author-from-finding, SBOM delta alerts, import parser SPI (10 formats). HonestGaps: `FINDING_AUTO_RESOLVE_LITE`, `ACCEPTED_RISK_EXPIRY_LITE`, `BRANCH_SCOPED_FINDINGS_LITE`, `OPENVEX_AUTHOR_LITE`, `SBOM_DELTA_ALERT_LITE`, `IMPORT_PARSER_SPI_LITE`.
 
+### Wave 350–356 SBOM/SCA Phase 1 pack
+```bash
+./samples/poc/wave350-356-sbom-sca-phase1-demo.sh
+```
+BOM inventory + SPDX export, VDR export, CSAF VEX I/O, hash integrity, component policy CEL-lite, finding blast-radius, evidence-gate `failOn:SBOM|VEX`. HonestGaps: `BOM_INVENTORY_SPDX_LITE`, `VDR_EXPORT_LITE`, `CSAF_VEX_IO_LITE`, `SBOM_HASH_INTEGRITY_LITE`, `COMPONENT_POLICY_CEL_LITE`, `FINDING_BLAST_SBOM_VEX_GATE_LITE`.
+
+### Wave 357–363 SBOM/SCA Phase 1b pack
+```bash
+./samples/poc/wave357-363-sbom-sca-phase1b-demo.sh
+```
+License groups, SPDX↔CycloneDX convert, freshness SLO, multi-feed provenance, SBOM explorer, evidence-gate `failOn:LICENSE`. HonestGaps: `LICENSE_GROUPS_LITE`, `SPDX_CDX_CONVERT_LITE`, `SBOM_FRESHNESS_SLO_LITE`, `MULTI_FEED_PROVENANCE_LITE`, `SBOM_EXPLORER_LITE`, `EU_GATE_LICENSE_LITE`.
+
+### Wave 364–370 Supply-chain Phase 2 pack
+```bash
+./samples/poc/wave364-370-supply-chain-phase2-demo.sh
+```
+GUAC-lite collector, OpenSSF Scorecard, AllStar, SLSA level tracker, attestation store lab, release checklist. HonestGaps: `GUAC_COLLECTOR_LITE`, `OPENSF_SCORECARD_LITE`, `ALLSTAR_POLICY_LITE`, `SLSA_LEVEL_TRACKER_LITE`, `ATTESTATION_STORE_LAB_LITE`, `RELEASE_CHECKLIST_LITE`.
+
+### Wave 371–377 Supply-chain Phase 2b pack
+```bash
+./samples/poc/wave371-377-supply-chain-phase2b-demo.sh
+```
+Chainguard→Art.13, zizmor GHA, attack-path canvas, Scorecard→Art.13, GUAC blast-radius, evidence-gate `failOn:SCORECARD|SLSA|RELEASE`. HonestGaps: `CHAINGUARD_ART13_BOARD_LITE`, `ZIZMOR_GHA_EVAL_LITE`, `ATTACK_PATH_CANVAS_LITE`, `SCORECARD_ART13_EVIDENCE_LITE`, `GUAC_BLAST_RADIUS_LITE`, `EU_GATE_SCORECARD_SLSA_RELEASE_LITE`.
+
+### Wave 378–391 CSPM Phase 3 pack
+```bash
+./samples/poc/wave378-391-cspm-phase3-demo.sh
+```
+Scout/Steampipe/OpenSCAP, Prowler+Kubescape LIVE, asset timeline, ASM watch, toxic-combo library, control map, admission report-only, CSPM board, canvas export, evidence-gate `failOn:CSPM|KSPM`. HonestGaps: `SCOUTSUITE_EVAL_LITE` … `EU_GATE_CSPM_KSPM_LITE`.
+
+### Wave 392–405 Runtime Phase 4 pack
+```bash
+./samples/poc/wave392-405-runtime-phase4-demo.sh
+```
+Wazuh→Art.21, Falco CI gate, osquery jobs, join scores, kill-chain, eBPF ingest, container drift, suppression sync, STIX, ATT&CK heatmap, incident timeline, runtime board, evidence-gate `failOn:RUNTIME|CDR|FALCO`, CDR playbook templates. HonestGaps: `WAZUH_EVAL_ART21_LITE` … `EU_GATE_RUNTIME_CDR_LITE`.
+
+### Wave 406–419 CI/DX Phase 5 pack
+```bash
+./samples/poc/wave406-419-ci-dx-phase5-demo.sh
+```
+Pipeline plan (GH/GitLab), PR annotate, path-owners, SCA cache, policy packs, break-glass, Fix-PR metrics, SCA reachability deepen, push-protection forge, DX SDK status, webhook outbox, CI/DX board, evidence-gate `failOn:CI|DX|PIPELINE`. HonestGaps: `CI_PIPELINE_PLAN_LITE` … `EU_GATE_CI_DX_PIPELINE_LITE`.
+
+### Wave 420–433 EU productization Phase 6 pack
+```bash
+./samples/poc/wave420-433-eu-productization-phase6-demo.sh
+```
+Completeness scorer + wizard, Art.11 binder, DORA TLPT campaigns, NIS2 CSIRT templates, auditor replay, counsel i18n completeness, MSSP PDF white-label, eDelivery sim, portal board, multi-entity rollup, productization board, evidence-gate `failOn:DOC|PORTAL|AUTHORITY|TLPT`. HonestGaps: `EU_EVIDENCE_COMPLETENESS_LITE` … `EU_GATE_DOC_PORTAL_AUTHORITY_TLPT_LITE`.
+
+### Wave 434–447 Scale & polish Phase 7 pack
+```bash
+./samples/poc/wave434-447-scale-polish-phase7-demo.sh
+```
+Scale suite, keyset/batch, backup/restore, multi-region health, Excel/CodeCharta, Slack/Teams digest deepen, finding notes, Faraday import deepen, list SLO, scale/polish board, evidence-gate `failOn:SCALE|BACKUP|HEALTH|EXPORT`. HonestGaps: `FINDINGS_SCALE_SUITE_LITE` … `EU_GATE_SCALE_BACKUP_HEALTH_EXPORT_LITE`.
+
+### Wave 448–461 Operator platform Phase 8 pack
+```bash
+./samples/poc/wave448-461-operator-platform-phase8-demo.sh
+```
+Reference kit, air-gap completeness, audit export, Prometheus catalog, rate-limit board, tenant isolation probe, capsule verify-batch deepen, golden-path SLA, week-ops calendar, policy drift, finding dedupe, operator board, evidence-gate `failOn:OPS|AIRGAP|ISOLATION|METRICS`. HonestGaps: `REFERENCE_KIT_SELF_CHECK_LITE` … `EU_GATE_OPS_AIRGAP_ISOLATION_METRICS_LITE`.
+
+### Wave 462–475 Integration health Phase 9 pack
+```bash
+./samples/poc/wave462-475-integration-health-phase9-demo.sh
+```
+Connector health, retention, capability matrix, DR runbook, secrets rotation, RBAC matrix, config drift, self-scan CVE, shipped OSS licenses, support bundle, upgrade readiness, integration board, evidence-gate `failOn:CONNECTOR|RETENTION|RBAC|UPGRADE`. HonestGaps: `CONNECTOR_HEALTH_BOARD_LITE` … `EU_GATE_CONNECTOR_RETENTION_RBAC_UPGRADE_LITE`.
+
+### Wave 476–489 EU Sovereign Trust Phase 10 pack
+```bash
+./samples/poc/wave476-489-eu-sovereign-trust-phase10-demo.sh
+```
+Data residency, transfer-impact, soft-boundary, backup custody, webhook SLO, parser coverage, ASPM correlation, portal freshness, entity residency rollup, RFP pack, scorecard bridge, sovereign board, evidence-gate `failOn:RESIDENCY|BOUNDARY|WEBHOOK|ASPM`. HonestGaps: `DATA_RESIDENCY_POLICY_LITE` … `EU_GATE_RESIDENCY_BOUNDARY_WEBHOOK_ASPM_LITE`.
+
+### Wave 490–503 EU Continuous Assurance Phase 11 pack
+```bash
+./samples/poc/wave490-503-eu-continuous-assurance-phase11-demo.sh
+```
+Assurance pulse, SLA board, counsel/QES/authority/auditor handoff, readiness trends, continuous portal, article↔counsel bridge, golden-path assurance, capsule handoff verify, assurance board, evidence-gate `failOn:ASSURANCE|COUNSEL|HANDOFF|TREND`. HonestGaps: `CONTINUOUS_ASSURANCE_PULSE_LITE` … `EU_GATE_ASSURANCE_COUNSEL_HANDOFF_TREND_LITE`.
+
+### Wave 504–517 CRA Manufacturer Continuity Phase 12 pack
+```bash
+./samples/poc/wave504-517-cra-manufacturer-phase12-demo.sh
+```
+Art.13 checklist, Art.11 calendar, support countdown, product class, DoC locale/revision, CVD intake/embargo, Art.14 publish, Art.21 templates, manufacturer RACI, CRA mfg board, evidence-gate `failOn:ART13|CVD|DOCSHELL|SUPPORT` (E0001–E0015). HonestGaps: `CRA_ART13_CHECKLIST_LITE` … `EU_GATE_ART13_CVD_DOCSHELL_SUPPORT_LITE`.
+
+### Wave 518–531 Enhancement backlog catalog Phase 13 (all 1000)
+```bash
+./samples/poc/wave518-531-enhancement-backlog-catalog-phase13-demo.sh
+```
+Catalog sync/evaluate/range/domains/priority/progress/activate/gaps/CI/board for **E0001–E1000** (superseded totals by Phase 14).
+
+### Wave 1402–1415 CSPM/KSPM Continuity Phase 24
+```bash
+./samples/poc/wave1402-1415-cspm-kspm-continuity-phase24-demo.sh
+```
+Scout/Steampipe, toxic combo, admission report-only, continuity board, gate `failOn:SCOUT|STEAM|TOXIC|ADMITR` (E0351–E0366 niche).
+
+### Wave 1388–1401 Supply-Chain Continuity Phase 23
+```bash
+./samples/poc/wave1388-1401-supply-chain-continuity-phase23-demo.sh
+```
+GUAC adapter, blast-radius, AllStar/zizmor, continuity board, gate `failOn:GUAC|BLAST|ALLSTAR|ZIZMOR` (E0301–E0318 niche).
+
+### Wave 1374–1387 SBOM/VEX Continuity Phase 22
+```bash
+./samples/poc/wave1374-1387-sbom-vex-continuity-phase22-demo.sh
+```
+BOM inventory graph, CycloneDX VDR, CSAF/OpenVEX, continuity board, gate `failOn:BOMINV|VDR|CSAF|CELIC` (E0251–E0269 niche).
+
+### Wave 1360–1373 ASPM Finding Lifecycle Phase 21
+```bash
+./samples/poc/wave1360-1373-aspm-finding-lifecycle-phase21-demo.sh
+```
+Universal parser SPI, fingerprint v2, SLA clocks, triage playbooks, lifecycle board, gate `failOn:TRIAGE|DEDUPE|OWNR|FSLA` (E0201–E0217 niche).
+
+### Wave 1346–1359 Sovereign Continuity Phase 20
+```bash
+./samples/poc/wave1346-1359-sovereign-continuity-phase20-demo.sh
+```
+Residency DSL, TIA wizard, air-gap USB, offline CVE freshness, sovereign continuity board, gate `failOn:LOCALITY|SCHREMS|EGRESS|OFFFEED` (E0151–E0165 niche).
+
+### Wave 1332–1345 DORA ICT Continuity Phase 19
+```bash
+./samples/poc/wave1332-1345-dora-ict-continuity-phase19-demo.sh
+```
+ICT register, TPP concentration/exit, major incident, TLPT readiness, ICT continuity board, gate `failOn:ICTREG|TPP|MAJOR|RESIL` (E0101–E0115 niche).
+
+### Wave 1318–1331 NIS2 Entity Continuity Phase 18
+```bash
+./samples/poc/wave1318-1331-nis2-entity-continuity-phase18-demo.sh
+```
+Classifier, Art.23 SLA, CSIRT directory, cross-border rollup, entity continuity board, gate `failOn:CLASSIF|ART23|CSIRT|XBORDER` (E0051–E0065 niche).
+
+### Wave 1304–1317 Enhancement EVAL_BUYER Phase 17
+```bash
+./samples/poc/wave1304-1317-enhancement-eval-buyer-phase17-demo.sh
+```
+Competitive matrix, buyer diligence, ROI, PoC checklist, GA readiness, EVAL_BUYER board, gate `failOn:EVAL|BUYER`.
+
+### Wave 1303 Enhancement batch enhance-all (E0001–E8000)
+```bash
+./samples/poc/wave1303-enhancement-batch-enhance-all-demo.sh
+python3 scripts/enhance_all_batches.py --batch-size 100
+```
+Walks all **8000** niche cues in batches (evaluate-range + deepen coverage). `POST /api/v1/enhancements/batch/enhance-all` + `batch/status`.
+
+### Wave 833–846 Enhancement backlog catalog Phase 16 (E0001–E8000)
+```bash
+./samples/poc/wave833-846-enhancement-backlog-catalog-phase16-demo.sh
+```
+Catalog sync/evaluate/range/domains/board/gate for **E0001–E8000** (+5000). Gate `failOn:ENH` (API wave 530). List: `docs/ENHANCEMENTS_8000.md`. Loop deepen: `scripts/ship_enhancement_batch.py`.
+
+### Wave 727–740 Enhancement backlog catalog Phase 15 (E0001–E3000)
+```bash
+./samples/poc/wave727-740-enhancement-backlog-catalog-phase15-demo.sh
+```
+Catalog sync/evaluate/range/domains/priority/progress/activate/gaps/CI/board for **E0001–E3000**. Gate `failOn:ENH` (API wave 530). Wave-3 list: `docs/ENHANCEMENTS_3000.md`. Loop deepen: `scripts/ship_enhancement_batch.py`.
+
+### Wave 622–635 Enhancement backlog catalog Phase 14 (E0001–E2000)
+```bash
+./samples/poc/wave622-635-enhancement-backlog-catalog-phase14-demo.sh
+```
+Catalog sync/evaluate/range/domains/priority/progress/activate/gaps/CI/board for **E0001–E2000**. Gate `failOn:ENH` (API wave 530). Progress: `docs/ENHANCEMENTS_PROGRESS.json`. Wave-2 list: `docs/ENHANCEMENTS_2000.md`. Loop deepen: `scripts/ship_enhancement_batch.py`.
 
 
 ## CRA EU Declaration of Conformity (Wave 146)

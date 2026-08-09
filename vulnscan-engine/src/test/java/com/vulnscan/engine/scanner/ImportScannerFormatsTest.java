@@ -12,9 +12,11 @@ import com.vulnscan.engine.external.KubescapeCatalogSyncService;
 import com.vulnscan.engine.external.ProcessRunner;
 import com.vulnscan.engine.external.ProwlerRunner;
 import com.vulnscan.engine.external.TrivyJsonParser;
+import com.vulnscan.engine.importfmt.ImportParserRegistry;
 import com.vulnscan.engine.runtime.RuntimeIngestService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.beans.factory.ObjectProvider;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -140,6 +142,9 @@ class ImportScannerFormatsTest {
                 .thenReturn(Map.of("found", false));
         KubeHunterRunner realKubeHunter = new KubeHunterRunner(
                 mock(ProcessRunner.class), new VulnScanProperties(), khCatalog);
+        @SuppressWarnings("unchecked")
+        ObjectProvider<ImportParserRegistry> parsers = mock(ObjectProvider.class);
+        when(parsers.getIfAvailable()).thenReturn(null);
         ImportScanner scanner = new ImportScanner(
                 mock(TrivyJsonParser.class),
                 mock(GrypeRunner.class),
@@ -148,7 +153,8 @@ class ImportScannerFormatsTest {
                 mock(KubeBenchRunner.class),
                 realKubeHunter,
                 mock(KubescapeCatalogSyncService.class),
-                mock(RuntimeIngestService.class));
+                mock(RuntimeIngestService.class),
+                parsers);
         Path f = tmp.resolve("kube-hunter.json");
         Files.writeString(f, kubeHunterSampleJson());
         var result = scanner.scan(new ScanRequest(UUID.randomUUID(), f.toString(), Map.of("format", "kube-hunter")));
@@ -185,6 +191,9 @@ class ImportScannerFormatsTest {
     }
 
     private static ImportScanner scanner(ProwlerRunner prowler, KubeBenchRunner bench, RuntimeIngestService runtime) {
+        @SuppressWarnings("unchecked")
+        ObjectProvider<ImportParserRegistry> parsers = mock(ObjectProvider.class);
+        when(parsers.getIfAvailable()).thenReturn(null);
         return new ImportScanner(
                 mock(TrivyJsonParser.class),
                 mock(GrypeRunner.class),
@@ -193,6 +202,7 @@ class ImportScannerFormatsTest {
                 bench,
                 mock(KubeHunterRunner.class),
                 mock(KubescapeCatalogSyncService.class),
-                runtime);
+                runtime,
+                parsers);
     }
 }

@@ -1386,6 +1386,27 @@ export function SettingsPage() {
             type="button"
             onClick={async () => {
               try {
+                const ev = await PoliciesApi.openVexArt20Evidence({
+                  forceSeed: true,
+                  dryRun: true,
+                })
+                const e = ev.craArt20Evidence || ev
+                setEnterpriseMsg(
+                  `OpenVEX→Art.20 wave=${e.wave} mapped=${e.mappedObligations ?? 0}` +
+                    ` statements=${e.actionableStatements ?? 0}`,
+                )
+              } catch (e) {
+                setEnterpriseMsg(String(e.message || e))
+              }
+            }}
+          >
+            OpenVEX→Art.20
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
                 const lists = await PoliciesApi.spdxListsSync({
                   forceSeed: true,
                   dryRun: false,
@@ -1952,6 +1973,27 @@ export function SettingsPage() {
             type="button"
             onClick={async () => {
               try {
+                const ev = await PoliciesApi.kubeHunterArt21Evidence({
+                  forceSeed: true,
+                  dryRun: true,
+                })
+                const e = ev.nis2Art21Evidence || ev
+                setEnterpriseMsg(
+                  `kube-hunter→Art.21 wave=${e.wave} mapped=${e.mappedMeasures ?? 0}` +
+                    ` failed=${e.failedControls ?? 0}`,
+                )
+              } catch (e) {
+                setEnterpriseMsg(String(e.message || e))
+              }
+            }}
+          >
+            kube-hunter→Art.21
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
                 const providers = await PoliciesApi.prowlerProvidersSync({
                   forceSeed: true,
                   dryRun: false,
@@ -2102,6 +2144,27 @@ export function SettingsPage() {
             }}
           >
             Falco pull-mapped
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
+                const ev = await PoliciesApi.falcoArt21Evidence({
+                  forceSeed: true,
+                  dryRun: true,
+                })
+                const e = ev.nis2Art21Evidence || ev
+                setEnterpriseMsg(
+                  `Falco→Art.21 wave=${e.wave} mapped=${e.mappedMeasures ?? 0}` +
+                    ` failed=${e.failedControls ?? 0}`,
+                )
+              } catch (e) {
+                setEnterpriseMsg(String(e.message || e))
+              }
+            }}
+          >
+            Falco→Art.21
           </button>
           <button
             className="btn"
@@ -4089,6 +4152,27 @@ export function SettingsPage() {
             type="button"
             onClick={async () => {
               try {
+                const ev = await PoliciesApi.osqueryArt21Evidence({
+                  forceSeed: true,
+                  dryRun: true,
+                })
+                const e = ev.nis2Art21Evidence || ev
+                setEnterpriseMsg(
+                  `osquery→Art.21 wave=${e.wave} mapped=${e.mappedMeasures ?? 0}` +
+                    ` failed=${e.failedControls ?? 0}`,
+                )
+              } catch (e) {
+                setEnterpriseMsg(String(e.message || e))
+              }
+            }}
+          >
+            osquery→Art.21
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
                 const packs = await PoliciesApi.wazuhPacksSync({
                   forceSeed: true,
                   dryRun: false,
@@ -4135,6 +4219,27 @@ export function SettingsPage() {
             }}
           >
             Wazuh pull-mapped
+          </button>
+          <button
+            className="btn"
+            type="button"
+            onClick={async () => {
+              try {
+                const ev = await PoliciesApi.wazuhNis2EarlyWarning({
+                  forceSeed: true,
+                  dryRun: true,
+                })
+                const e = ev.nis2EarlyWarning || ev
+                setEnterpriseMsg(
+                  `Wazuh Art.23 early-warning wave=${e.wave}` +
+                    ` warnings=${e.earlyWarningCount ?? 0}`,
+                )
+              } catch (e) {
+                setEnterpriseMsg(String(e.message || e))
+              }
+            }}
+          >
+            Wazuh→Art.23 early-warning
           </button>
           <button
             className="btn"
