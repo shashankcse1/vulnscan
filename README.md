@@ -8,6 +8,16 @@ Licensed under the [MIT License](LICENSE).
 
 Secrets scanning finds credentials **hardcoded or printed/logged in source** (e.g. `System.out.println(password)`, `console.log(apiKey)`). It is **not** a vault/secret-management product.
 
+### Community
+
+| Resource | Link |
+|----------|------|
+| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Code of conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| Security policy | [SECURITY.md](SECURITY.md) |
+| License | [LICENSE](LICENSE) (MIT) |
+| Continuity usage | [docs/CONTINUITY_USAGE.md](docs/CONTINUITY_USAGE.md) |
+
 ### Who it’s for / not for
 
 | Sell as | Do not sell as |
@@ -432,3 +442,7 @@ See `docs/DESIGN.md` for architecture and competitive positioning.
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). By participating, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities per [SECURITY.md](SECURITY.md).

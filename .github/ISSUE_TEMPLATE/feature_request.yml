@@ -1,0 +1,50 @@
+name: Feature request
+description: Propose an enhancement aligned with VulnScan’s self-hosted control plane
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem first. Prefer capabilities that fit the self-hosted EU evidence / AppSec control plane (see README and `docs/CONTINUITY_USAGE.md`).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What pain point or gap are you solving?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: APIs, UI, demos, or gate aliases you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other approaches.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Scanners / imports
+        - EU compliance / continuity
+        - ASPM / findings
+        - SBOM / VEX / supply chain
+        - CSPM / KSPM / runtime
+        - UI / DX / CI
+        - Docs / samples
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope honesty
+      options:
+        - label: I am not requesting commercial CNAPP SaaS pixel-parity, live authority filing, or HSM/eIDAS/Rekor products
+          required: true

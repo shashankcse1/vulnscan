@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/shashankcse1/vulnscan/security/advisories/new
+    about: Report security issues privately via GitHub Security Advisories (see SECURITY.md).
+  - name: Continuity pack usage
+    url: https://github.com/shashankcse1/vulnscan/blob/main/docs/CONTINUITY_USAGE.md
+    about: How to run Phases 17–24 demos, boards, and evidence gates.

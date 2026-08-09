@@ -1,0 +1,22 @@
+name: Documentation
+description: Report unclear docs or request usage guide improvements
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Doc location
+      description: Path or URL (e.g. README.md, docs/CONTINUITY_USAGE.md)
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What’s wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
