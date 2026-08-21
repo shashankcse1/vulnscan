@@ -3694,6 +3694,34 @@ Honest scope for all days: **self-hosted control plane** over inventory/findings
 
 **Wave 1415 (shipped):** **HonestGaps + UI deepen32 + docs Phase 24** — `wave1402-1415-cspm-kspm-continuity-phase24-demo.sh`.
 
+**Wave 1416 (shipped):** **Wazuh → Art.21 bridge** — `POST /api/v1/compliance/runtime/wazuh/art21-bridge` (E0401).
+
+**Wave 1417 (shipped):** **Falco rule CI gate** — `POST /api/v1/compliance/runtime/falco/rule-ci-gate` (E0402; not daemon product).
+
+**Wave 1418 (shipped):** **Osquery job queue** — `POST /api/v1/compliance/runtime/osquery/job-queue` (E0403).
+
+**Wave 1419 (shipped):** **Runtime↔finding join** — `POST /api/v1/compliance/runtime/finding/join-confidence` (E0404).
+
+**Wave 1420 (shipped):** **Process→image→CVE kill-chain** — `POST /api/v1/compliance/runtime/kill-chain/process-image-cve` (E0405).
+
+**Wave 1421 (shipped):** **eBPF sensor contract** — `POST /api/v1/compliance/runtime/ebpf/sensor-contract` (E0406).
+
+**Wave 1422 (shipped):** **Container drift vs SBOM** — `POST /api/v1/compliance/runtime/drift/container-sbom` (E0407).
+
+**Wave 1423 (shipped):** **STIX/TAXII lite export** — `POST /api/v1/compliance/runtime/stix/taxii-export` (E0409).
+
+**Wave 1424 (shipped):** **MITRE ATT&CK heatmap** — `POST /api/v1/compliance/runtime/mitre/attack-heatmap` (E0410).
+
+**Wave 1425 (shipped):** **Incident timeline builder** — `POST /api/v1/compliance/runtime/incident/timeline-builder` (E0411).
+
+**Wave 1426 (shipped):** **CDR playbook templates** — `POST /api/v1/compliance/runtime/cdr/playbook-templates` (E0412; not SOAR).
+
+**Wave 1427 (shipped):** **Runtime/CDR continuity board** — `POST /api/v1/ops/runtime-cdr/board`.
+
+**Wave 1428 (shipped):** **Gate `failOn:WAZUH|OSQUERY|ATTCK|DRIFT`** — CI heuristic (API wave remains 530; avoids RUNTIME/CDR/FALCO clash).
+
+**Wave 1429 (shipped):** **HonestGaps + UI deepen33 + docs Phase 25** — `wave1416-1429-runtime-cdr-continuity-phase25-demo.sh`.
+
 
 ### OSS vs Wiz/Falcon niche
 

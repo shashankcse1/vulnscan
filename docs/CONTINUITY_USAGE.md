@@ -29,6 +29,7 @@ Optional: rebuild UI into server static assets with `mvn -pl vulnscan-server -Ds
 | 22 | 1374–1387 | SBOM / VEX continuity | `BOMINV`,`VDR`,`CSAF`,`CELIC` | `samples/poc/wave1374-1387-sbom-vex-continuity-phase22-demo.sh` |
 | 23 | 1388–1401 | Supply-chain continuity | `GUAC`,`BLAST`,`ALLSTAR`,`ZIZMOR` | `samples/poc/wave1388-1401-supply-chain-continuity-phase23-demo.sh` |
 | 24 | 1402–1415 | CSPM / KSPM continuity | `SCOUT`,`STEAM`,`TOXIC`,`ADMITR` | `samples/poc/wave1402-1415-cspm-kspm-continuity-phase24-demo.sh` |
+| 25 | 1416–1429 | Runtime / CDR continuity | `WAZUH`,`OSQUERY`,`ATTCK`,`DRIFT` | `samples/poc/wave1416-1429-runtime-cdr-continuity-phase25-demo.sh` |
 
 API gate wave remains **530** for all packs (CI heuristic envelope).
 

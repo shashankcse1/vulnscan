@@ -1895,6 +1895,43 @@ export function EuCompliancePage() {
     }
   }
 
+  async function runRuntimeWazuh() {
+    const fn = apiFn('runtimeWazuhArt21Bridge')
+    if (!fn) return
+    const res = await runAction('Runtime Wazuh Art.21 bridge', () => fn({ dryRun: true }))
+    if (res) {
+      const e = res.runtimeWazuhArt21Bridge || res
+      setMsg(`Runtime Wazuh alerts=${e.alerts ?? 0} passed=${e.passed} · wave ${e.wave ?? 1416}`)
+    }
+  }
+  async function runRuntimeCdrBoard() {
+    const fn = apiFn('runtimeCdrContinuityBoard')
+    if (!fn) return
+    const res = await runAction('Runtime/CDR continuity board', () => fn({ dryRun: true }))
+    if (res) {
+      const e = res.runtimeCdrContinuityBoard || res
+      setMsg(`Runtime/CDR board sensors=${e.sensorCount ?? 0} failed=${e.totalFailed ?? 0} · wave ${e.wave ?? 1427}`)
+    }
+  }
+  async function runRuntimeCdrGate() {
+    const fn = apiFn('euEvidenceGateRuntimeCdr')
+    if (!fn) return
+    const res = await runAction('WAZUH|OSQUERY|ATTCK|DRIFT gate', () => fn({
+      failOn: ['WAZUH', 'OSQUERY', 'ATTCK', 'DRIFT'], maxGaps: 999, dryRun: true,
+      maxRuntimeCdrFails: 999, minRuntimeCdrSensors: 1,
+    }))
+    if (res) {
+      const e = res.euEvidenceGate || res
+      setMsg(`Runtime/CDR gate passed=${e.passed} gaps=${e.gapCount ?? 0} · wave ${e.wave ?? 530}`)
+    }
+  }
+
+  const deepen33Actions = [
+    { label: 'Runtime Wazuh Art.21 bridge', fn: runRuntimeWazuh, ok: apiFn('runtimeWazuhArt21Bridge') },
+    { label: 'Runtime/CDR continuity board', fn: runRuntimeCdrBoard, ok: apiFn('runtimeCdrContinuityBoard') },
+    { label: 'WAZUH|OSQUERY|ATTCK|DRIFT gate', fn: runRuntimeCdrGate, ok: apiFn('euEvidenceGateRuntimeCdr') },
+  ].filter((a) => a.ok)
+
   const deepen32Actions = [
     { label: 'CSPM Scout Suite import', fn: runCspmScout, ok: apiFn('cspmScoutSuiteImport') },
     { label: 'CSPM/KSPM continuity board', fn: runCspmKspmBoard, ok: apiFn('cspmKspmContinuityBoard') },
@@ -2270,7 +2307,7 @@ export function EuCompliancePage() {
             ...deepen5Actions, ...deepen6Actions, ...deepen7Actions, ...deepen8Actions, ...deepen9Actions,
             ...deepen10Actions, ...deepen11Actions, ...deepen12Actions, ...deepen13Actions, ...deepen14Actions,
             ...deepen15Actions, ...deepen16Actions, ...deepen17Actions, ...deepen18Actions, ...deepen19Actions,
-            ...deepen20Actions, ...deepen21Actions, ...deepen22Actions, ...deepen23Actions, ...deepen24Actions, ...deepen25Actions, ...deepen26Actions, ...deepen27Actions, ...deepen28Actions, ...deepen29Actions, ...deepen30Actions, ...deepen31Actions, ...deepen32Actions].map((a) => (
+            ...deepen20Actions, ...deepen21Actions, ...deepen22Actions, ...deepen23Actions, ...deepen24Actions, ...deepen25Actions, ...deepen26Actions, ...deepen27Actions, ...deepen28Actions, ...deepen29Actions, ...deepen30Actions, ...deepen31Actions, ...deepen32Actions, ...deepen33Actions].map((a) => (
             <button key={a.label} className="btn" type="button" disabled={busy} onClick={a.fn}>{a.label}</button>
           ))}
         </div>

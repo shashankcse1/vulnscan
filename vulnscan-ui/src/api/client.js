@@ -3729,6 +3729,21 @@ export const PoliciesApi = {
     maxCspmKspmFails: 999, minCspmKspmSensors: 1,
   }) =>
     api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
+  runtimeWazuhArt21Bridge: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/runtime/wazuh/art21-bridge', { method: 'POST', body: JSON.stringify(body) }),
+  runtimeMitreAttackHeatmap: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/runtime/mitre/attack-heatmap', { method: 'POST', body: JSON.stringify(body) }),
+  runtimeContainerDriftSbom: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/runtime/drift/container-sbom', { method: 'POST', body: JSON.stringify(body) }),
+  runtimeCdrPlaybookTemplates: (body = { dryRun: true }) =>
+    api('/api/v1/compliance/runtime/cdr/playbook-templates', { method: 'POST', body: JSON.stringify(body) }),
+  runtimeCdrContinuityBoard: (body = { dryRun: true }) =>
+    api('/api/v1/ops/runtime-cdr/board', { method: 'POST', body: JSON.stringify(body) }),
+  euEvidenceGateRuntimeCdr: (body = {
+    failOn: ['WAZUH', 'OSQUERY', 'ATTCK', 'DRIFT'], maxGaps: 999, dryRun: true,
+    maxRuntimeCdrFails: 999, minRuntimeCdrSensors: 1,
+  }) =>
+    api('/api/v1/compliance/eu/evidence-gap-gate/evaluate', { method: 'POST', body: JSON.stringify(body) }),
   nis2EntityClassifierWizard: (body = { dryRun: true }) =>
     api('/api/v1/compliance/nis2/entity/classifier-wizard', { method: 'POST', body: JSON.stringify(body) }),
   nis2Art23SlaHeatmaps: (body = { dryRun: true }) =>

@@ -903,7 +903,13 @@ public class LeadershipScorecardService {
         gaps.add(gap("CSPM_KSPM_CONTINUITY_BOARD_LITE", "lite",
                 "CSPM/KSPM continuity board aggregates SCOUT|STEAM|TOXIC|ADMITR — not live admission webhook."));
         gaps.add(gap("EU_GATE_SCOUT_STEAM_TOXIC_ADMITR_LITE", "lite",
-                "EU evidence gate failOn SCOUT|STEAM|TOXIC|ADMITR is CI heuristic — not Wiz / not Falco daemon."));
+                "EU evidence gate failOn SCOUT|STEAM|TOXIC|ADMITR is CI heuristic — not commercial CNAPP SaaS / not Falco daemon."));
+        gaps.add(gap("RUNTIME_CDR_CONTINUITY_LITE", "lite",
+                "Runtime/CDR continuity deepen is Wazuh/osquery/ATT&CK/drift cues — not Falco daemon product / not SOAR."));
+        gaps.add(gap("RUNTIME_CDR_CONTINUITY_BOARD_LITE", "lite",
+                "Runtime/CDR continuity board aggregates WAZUH|OSQUERY|ATTCK|DRIFT — not SOC SaaS."));
+        gaps.add(gap("EU_GATE_WAZUH_OSQUERY_ATTCK_DRIFT_LITE", "lite",
+                "EU evidence gate failOn WAZUH|OSQUERY|ATTCK|DRIFT is CI heuristic — not live Falco daemon."));
 
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("gaps", gaps);

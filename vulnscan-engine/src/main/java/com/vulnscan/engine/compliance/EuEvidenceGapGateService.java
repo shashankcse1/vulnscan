@@ -15,6 +15,7 @@ import com.vulnscan.engine.ops.AspmFindingLifecycleEvidenceBoardService;
 import com.vulnscan.engine.ops.SbomVexContinuityEvidenceBoardService;
 import com.vulnscan.engine.ops.SovereignContinuityEvidenceBoardService;
 import com.vulnscan.engine.ops.CspmKspmContinuityEvidenceBoardService;
+import com.vulnscan.engine.ops.RuntimeCdrContinuityEvidenceBoardService;
 import com.vulnscan.engine.ops.SupplyChainContinuityEvidenceBoardService;
 import com.vulnscan.engine.ops.OperatorEvidenceBoardService;
 import com.vulnscan.engine.ops.ScalePolishEvidenceBoardService;
@@ -52,7 +53,8 @@ public class EuEvidenceGapGateService {
                     + " + ART13/CVD/DOCSHELL/SUPPORT + ENH + EVAL/BUYER + CLASSIF/ART23/CSIRT/XBORDER"
                     + " + ICTREG/TPP/MAJOR/RESIL + LOCALITY/SCHREMS/EGRESS/OFFFEED"
                     + " + TRIAGE/DEDUPE/OWNR/FSLA + BOMINV/VDR/CSAF/CELIC"
-                    + " + GUAC/BLAST/ALLSTAR/ZIZMOR + SCOUT/STEAM/TOXIC/ADMITR;"
+                    + " + GUAC/BLAST/ALLSTAR/ZIZMOR + SCOUT/STEAM/TOXIC/ADMITR"
+                    + " + WAZUH/OSQUERY/ATTCK/DRIFT;"
                     + " not SOAR / not notified-body / not ENISA / not Gartner / not GHAS / not DR SaaS";
 
     private final ObjectProvider<CraNis2EvidenceService> craNis2Provider;
@@ -85,6 +87,7 @@ public class EuEvidenceGapGateService {
     private final ObjectProvider<SbomVexContinuityEvidenceBoardService> sbomVexContinuityBoardProvider;
     private final ObjectProvider<SupplyChainContinuityEvidenceBoardService> supplyChainContinuityBoardProvider;
     private final ObjectProvider<CspmKspmContinuityEvidenceBoardService> cspmKspmContinuityBoardProvider;
+    private final ObjectProvider<RuntimeCdrContinuityEvidenceBoardService> runtimeCdrContinuityBoardProvider;
     private final AuditService auditService;
 
     public EuEvidenceGapGateService(ObjectProvider<CraNis2EvidenceService> craNis2Provider,
@@ -117,6 +120,7 @@ public class EuEvidenceGapGateService {
                                     ObjectProvider<SbomVexContinuityEvidenceBoardService> sbomVexContinuityBoardProvider,
                                     ObjectProvider<SupplyChainContinuityEvidenceBoardService> supplyChainContinuityBoardProvider,
                                     ObjectProvider<CspmKspmContinuityEvidenceBoardService> cspmKspmContinuityBoardProvider,
+                                    ObjectProvider<RuntimeCdrContinuityEvidenceBoardService> runtimeCdrContinuityBoardProvider,
                                     AuditService auditService) {
         this.craNis2Provider = craNis2Provider;
         this.articleProvider = articleProvider;
@@ -148,6 +152,7 @@ public class EuEvidenceGapGateService {
         this.sbomVexContinuityBoardProvider = sbomVexContinuityBoardProvider;
         this.supplyChainContinuityBoardProvider = supplyChainContinuityBoardProvider;
         this.cspmKspmContinuityBoardProvider = cspmKspmContinuityBoardProvider;
+        this.runtimeCdrContinuityBoardProvider = runtimeCdrContinuityBoardProvider;
         this.auditService = auditService;
     }
 
@@ -1406,6 +1411,52 @@ public class EuEvidenceGapGateService {
                 if (failed > maxFails) {
                     gaps.add(Map.of("framework", framework, "gap",
                             "cspmKspmFailed=" + failed + " above maxCspmKspmFails=" + maxFails));
+                }
+            }
+        }
+
+        if (failOn.contains("WAZUH") || failOn.contains("OSQUERY") || failOn.contains("ATTCK")
+                || failOn.contains("DRIFT") || failOn.contains("ALL")) {
+            RuntimeCdrContinuityEvidenceBoardService boardSvc = runtimeCdrContinuityBoardProvider.getIfAvailable();
+            int maxFails = Integer.MAX_VALUE;
+            int minSensors = 1;
+            if (body != null && body.get("maxRuntimeCdrFails") != null) {
+                try {
+                    maxFails = Integer.parseInt(String.valueOf(body.get("maxRuntimeCdrFails")));
+                } catch (Exception ignored) {
+                    maxFails = Integer.MAX_VALUE;
+                }
+            }
+            if (body != null && body.get("minRuntimeCdrSensors") != null) {
+                try {
+                    minSensors = Integer.parseInt(String.valueOf(body.get("minRuntimeCdrSensors")));
+                } catch (Exception ignored) {
+                    minSensors = 1;
+                }
+            }
+            if (boardSvc == null) {
+                gaps.add(Map.of("framework", "WAZUH", "gap",
+                        "RuntimeCdrContinuityEvidenceBoardService unavailable"));
+            } else {
+                Map<String, Object> board = boardSvc.board(Map.of("dryRun", true), tenantId, actor);
+                Map<String, Object> fw = new LinkedHashMap<>();
+                fw.put("sensorCount", board.get("sensorCount"));
+                fw.put("totalFailed", board.get("totalFailed"));
+                fw.put("wave", board.get("wave"));
+                fw.put("passed", board.get("passed"));
+                frameworks.put("runtimeCdrContinuityBoard", fw);
+                int sensors = intVal(board.get("sensorCount"));
+                int failed = intVal(board.get("totalFailed"));
+                String framework = failOn.contains("OSQUERY") && !failOn.contains("WAZUH") ? "OSQUERY"
+                        : (failOn.contains("ATTCK") && !failOn.contains("WAZUH") ? "ATTCK"
+                        : (failOn.contains("DRIFT") && !failOn.contains("WAZUH") ? "DRIFT" : "WAZUH"));
+                if (sensors < minSensors) {
+                    gaps.add(Map.of("framework", framework, "gap",
+                            "runtimeCdrSensors=" + sensors + " below minRuntimeCdrSensors=" + minSensors));
+                }
+                if (failed > maxFails) {
+                    gaps.add(Map.of("framework", framework, "gap",
+                            "runtimeCdrFailed=" + failed + " above maxRuntimeCdrFails=" + maxFails));
                 }
             }
         }

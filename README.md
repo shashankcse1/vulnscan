@@ -28,7 +28,7 @@ Secrets scanning finds credentials **hardcoded or printed/logged in source** (e.
 
 PoCs should install preferred tools (Trivy, Semgrep/osv-scanner, Gitleaks). Builtins keep scans completing when tools are absent — they are not a substitute for commercial vuln databases alone. See `docs/DESIGN.md` §17.5.
 
-**Continuity packs (Phases 17–24):** usage steps, gate aliases, and demos → [`docs/CONTINUITY_USAGE.md`](docs/CONTINUITY_USAGE.md). Enhancement catalog (8000) is complete — see `docs/ENHANCEMENTS_ALL.md`.
+**Continuity packs (Phases 17–25):** usage steps, gate aliases, and demos → [`docs/CONTINUITY_USAGE.md`](docs/CONTINUITY_USAGE.md). Enhancement catalog (8000) is complete — see `docs/ENHANCEMENTS_ALL.md`.
 
 ## Security defaults
 

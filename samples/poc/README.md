@@ -1492,6 +1492,12 @@ Art.13 checklist, Art.11 calendar, support countdown, product class, DoC locale/
 ```
 Catalog sync/evaluate/range/domains/priority/progress/activate/gaps/CI/board for **E0001–E1000** (superseded totals by Phase 14).
 
+### Wave 1416–1429 Runtime/CDR Continuity Phase 25
+```bash
+./samples/poc/wave1416-1429-runtime-cdr-continuity-phase25-demo.sh
+```
+Wazuh Art.21 bridge, osquery queue, ATT&CK heatmap, container drift, continuity board, gate `failOn:WAZUH|OSQUERY|ATTCK|DRIFT` (E0401–E0412 niche).
+
 ### Wave 1402–1415 CSPM/KSPM Continuity Phase 24
 ```bash
 ./samples/poc/wave1402-1415-cspm-kspm-continuity-phase24-demo.sh
