@@ -68,6 +68,7 @@ public class RepositoryController {
     @GetMapping
     public List<RepositoryEntity> list(@RequestParam(required = false) String language,
                                        @RequestParam(required = false) String ecosystem) {
+        AuthContext.requireAtLeast(Role.VIEWER);
         if (language != null && !language.isBlank()) {
             return repositoryRepository.findByLanguagesContainingIgnoreCase(language);
         }
@@ -79,6 +80,7 @@ public class RepositoryController {
 
     @PostMapping("/discover")
     public Map<String, Object> discover(@RequestBody Map<String, Object> body) {
+        AuthContext.requireAtLeast(Role.ANALYST);
         String path = String.valueOf(body.getOrDefault("target", "."));
         targetValidator.validate(ScanTargetType.REPOSITORY, new ScanRequest(UUID.randomUUID(), path, Map.of()));
         RepoDiscoveryService.DiscoveryReport report = discoveryService.discoverFilesystem(Path.of(path));
@@ -91,6 +93,7 @@ public class RepositoryController {
 
     @PostMapping("/discover/github")
     public Map<String, Object> discoverGitHub(@RequestBody Map<String, Object> body) throws Exception {
+        AuthContext.requireAtLeast(Role.ANALYST);
         String org = String.valueOf(body.getOrDefault("org", body.getOrDefault("target", "")));
         if (org.isBlank() || "null".equals(org)) {
             throw new IllegalArgumentException("org is required (e.g. my-org or github.com/my-org)");
@@ -107,6 +110,7 @@ public class RepositoryController {
 
     @PostMapping("/discover/gitlab")
     public Map<String, Object> discoverGitLab(@RequestBody Map<String, Object> body) throws Exception {
+        AuthContext.requireAtLeast(Role.ANALYST);
         String group = String.valueOf(body.getOrDefault("group", body.getOrDefault("target", "")));
         if (group.isBlank() || "null".equals(group)) {
             throw new IllegalArgumentException("group is required");
@@ -122,6 +126,7 @@ public class RepositoryController {
 
     @PostMapping("/discover/bitbucket")
     public Map<String, Object> discoverBitbucket(@RequestBody Map<String, Object> body) throws Exception {
+        AuthContext.requireAtLeast(Role.ANALYST);
         String workspace = String.valueOf(body.getOrDefault("workspace", body.getOrDefault("target", "")));
         if (workspace.isBlank() || "null".equals(workspace)) {
             throw new IllegalArgumentException("workspace is required");
@@ -138,6 +143,7 @@ public class RepositoryController {
 
     @PostMapping("/discover/azure-devops")
     public Map<String, Object> discoverAzure(@RequestBody Map<String, Object> body) throws Exception {
+        AuthContext.requireAtLeast(Role.ANALYST);
         String org = String.valueOf(body.getOrDefault("org", body.getOrDefault("target", "")));
         if (org.isBlank() || "null".equals(org)) {
             throw new IllegalArgumentException("org or org/project is required");
