@@ -682,6 +682,7 @@ public class InventoryEdrIastController {
 
     @PostMapping("/iast/events")
     public Map<String, Object> iastIngest(@RequestBody List<Map<String, Object>> events) {
+        AuthContext.requireAtLeast(Role.ANALYST);
         return iastIngestService.ingest(events);
     }
 
